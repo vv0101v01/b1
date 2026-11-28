@@ -16,8 +16,9 @@ You can browse and install extra skills here:
   metadata.
 
 - This module's packages: `core`, `common`, `foundation/b1`…`b8`,
-  `topos/b9`…`b15`, `axioms`, `reports`, executables `cmd/main` and `cmd/tools`
-  (see `docs/STRUCTURE.md`).
+  `foundation/b12`, `foundation/b16`, `topos/b9`…`b15`, `axioms`, `reports`,
+  executables `cmd/main`, `cmd/tools`, and `cmd/synth` (see
+  `docs/STRUCTURE.md`).
   Root has no source files.
 
 - Cross-package names are imported per package in its `zz_deps.mbt`

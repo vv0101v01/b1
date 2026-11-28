@@ -80,14 +80,28 @@ pub fn b_sh_arr_eq(a, b) { @core.go_arr_eq(a, b) }
 4. `pub fn[T : Eq] f` 這種**泛型宣告**一開始沒被解析（`[` 卡在 `fn` 與名字之間），
    導致 `b_sh_arr_eq` 之類的函式在別的套件眼裡「不存在」。
 
-## 五、驗收
+## 五、批次十六減債、負向構造清除與去重
+
+1. **徹底刪除 5 項負面效果構造（0 殘留死碼）**：
+   - 刪除 `B16RedTerm`、`b16_red_step`、`b16_red_mahlo_trace`、`b16_red_mahlo_theorem`（紅 Mahlo 非正規化宇宙）；
+   - 刪除 `allow_m_elim` 與同時開啟內部子宇宙碼＋全域宇宙消去之負象限檢定；
+   - 刪除 `b16_em_total_on` 與 `b16_em_axiomatic_mahlo`（反單調全域全性前提），改為局部內稟封閉 `b16_em_subuniv_closed`；
+   - 刪除非獨立裁剪洩漏預宇宙 `b16_pre_universe`，改為 `Indpt` 內嵌門控 `b16_indpt_pre_universe -> Int32?`（非獨立一律回傳 `None`）；
+   - 刪除 `IRSelfNeg`（負向自指構造器）。
+2. **結構去重與核心生成器優化**：
+   - 抽出共用子遮罩枚舉器 `b16_submasks(mask)`，統一 `mahlo_ops.mbt`（6,561 組紅藍染色）、`explicit_pred.mbt`（78,732 組環境擴張）與 `ir_pi_reflect.mbt`（五刻畫全等檢驗）三處子集枚舉迴圈；
+   - 抽出 `b16_ir_decode_fam(a, bs)` 與 `b16_iird_alg_step`，消除 `IR` 與 `IIRD` 遞歸樣板重複；
+   - 實作最小 Horn-Club O(1) 駐留核 `b16_min_club_of`、二分搜尋 OCF 閉包 `b16_ocf_bsearch`、共享子樹 DAG 記憶化摺疊 `b16_iird_cata_memo` 及修正 $\xi < M$ 含未坍縮 $M$ 時的 Buchholz 基本序列分支一致性（`b16_ocf_has_mahlo`）。
+
+## 六、驗收
 
 | 檢查 | 結果 |
 |---|---|
 | `moon fmt --check` | 通過 |
 | `moon check --deny-warn` | 0 error、0 warning |
-| `moon test` | **236 / 236** |
-| `moon run cmd/main` | 298 行 `[PASS]`、0 行 `[FAIL]` |
+| `moon test` | **245 / 245** |
+| `moon run cmd/main` | **654** 行 `[PASS]`、0 行 `[FAIL]`（批次十六 `PASS = 48`） |
+| `moon run cmd/synth --target native -- --deep` | `[ALL PHASES PASS]`（合成 **199** 組演算法與宇宙規格） |
 | `deps --check` / `qualify --check` | 0 漂移 |
 | `audit` | 死碼 0 |
-| `dups` | 重複 0 |
+| `dups` | 重複 0（已掃描 1,362 函式） |

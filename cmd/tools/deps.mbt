@@ -41,7 +41,7 @@ fn is_keyword(s : String) -> Bool {
     "loop", "break", "continue", "return", "true", "false", "raise", "suberror",
     "async", "try", "catch", "guard", "extern", "derive", "nominal", "is", "not",
     "as", "with", "default", "static", "declare", "open", "self", "all", "noraise",
-    "init",
+    "init", "extend", "nobreak",
   ]
   let mut hit = false
   for k in kws {
@@ -112,12 +112,16 @@ pub fn pkg_rank(dir : String) -> Int32 {
     16
   } else if dir == "axioms" {
     17
-  } else if dir == "reports" {
+  } else if dir == "foundation/b16" {
     18
-  } else if dir == "cmd/main" {
+  } else if dir == "reports" {
     19
-  } else if dir == "cmd/tools" {
+  } else if dir == "cmd/main" {
     20
+  } else if dir == "cmd/tools" {
+    21
+  } else if dir == "cmd/synth" {
+    22
   } else {
     99
   }

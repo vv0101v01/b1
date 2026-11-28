@@ -21,6 +21,11 @@ foundation/      算術與表示論地基（批次一至八）
   b7/  B₄ 四值雙格、快葉射影循環卷積、哈肯–茲萬齊格快慢分離
   b8/  點函子、拉回、餘極限與層化、格羅滕迪克宇宙、莫里塔等價
   b12/ 批次十二：CZFM 不可達層級、哥德爾編碼與可證性、KPM／馬洛／塌縮、列維綱領、朗蘭茲約束
+  b16/ 批次十六：Mahlo 駐留算子／駐留反射紅／超限迭代／對角 Mahlo／Catalan 正則閉合不動點／Fodor 不可達強化、
+       Mahlo 序數坍縮（OCF）+ 康托正規形、外部／IIRD + 單一外部 Mahlo／開放內部／自主 Mahlo 宇宙、
+       顯式數學局部封閉 T₀(M)／嚴格獨立預宇宙／擴展直謂 Mahlo、嚴格正性 IR／Π-反射宇宙、
+       自主演算法合成與超優化引擎（CEGIS 位元並行／OCF 導引閉式超優化／前沿自動機／SCC-IIRD）
+       （6 檔：mahlo_ops／mahlo_ocf／universes_tt／explicit_pred／ir_pi_reflect／auto_synth）
 
 topos/           拓撲斯與高階範疇（批次九至十一）
   b9/  平展拓撲斯、預拓撲、篩／遺址、層化、柄、吉羅定理、分類拓撲斯
@@ -39,19 +44,19 @@ topos/           拓撲斯與高階範疇（批次九至十一）
 axioms/          全域公理與自洽性審計（批次十二的 GA-1／GA-2／GA-3）
   axioms.mbt     LCT／Mahlo／LC 公理清單、有限模型檢核、三完備與哥德爾殘餘標記
 
-reports/         十五批可執行報告（`render_report*`）與白盒測試（`*_wbtest.mbt`）
-cmd/main/        可執行入口：依序印出批次一至十五的完整報告
-tools/           維護腳本（見下）
+reports/         十六批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
+cmd/main/        可執行入口：依序印出批次一至十六的完整報告
+cmd/synth/       自主演算法合成與深度檢證戰役 CLI（`--deep` 模式自動合成 199 組演算法與宇宙規格）
+cmd/tools/       維護工具（見下）
 docs/
-  theorems/      各批定理全集 THEOREMS*.md（批次十三見 THEOREMS13.md、批次十四見 THEOREMS14.md、批次十五見 THEOREMS15.md）
+  theorems/      各批定理全集 THEOREMS*.md（批次十三至十六見 THEOREMS13.md … THEOREMS16.md）
   reports/       各批報告的歷史輸出快照 REPORT*_output.txt
 ```
 
 ## 套件依賴方向（無環）
 
 ```
-core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → axioms → reports → cmd/main
-        └ foundation/b12 ─────────────────────────────────┘
+core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → reports → cmd/main
 ```
 
 `reports` 依賴所有前置套件，`cmd/main` 只依賴 `reports`；反向依賴一律禁止
@@ -83,7 +88,7 @@ moon run cmd/tools --target native -- why topos/b14   # 為何要 import 某套�
 
 `deps` 的兩條設計約束：
 1. **層級即契約**：`pkg_rank()` 明列 core → common → b1 … b8 → b9 … b15 → b12 → axioms
-   → reports → cmd/main；只允許由高 rank 指向低 rank，因此 import 圖**不可能有環**。
+   → b16 → reports → cmd/main；只允許由高 rank 指向低 rank，因此 import 圖**不可能有環**。
 2. **語義比較**：`--check` 比較的是「alias＋名稱」的集合與「路徑＋別名」的集合，
    不是文字，所以 `moon fmt` 要怎麼斷行都不會造成假漂移。
 

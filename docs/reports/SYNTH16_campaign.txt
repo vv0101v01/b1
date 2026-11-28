@@ -1,0 +1,57 @@
+══════════════════════════════════════════════════════════════════════
+  MoonBit 批次十六 · 自主演算法合成、超優化與極限檢證戰役（A122–A125）
+  模式：DEEP EXTENDED CAMPAIGN
+══════════════════════════════════════════════════════════════════════
+
+▶ [Phase 1/5] CEGIS 位元並行駐留／多跳聯集／複合 Mahlo 演算法合成...
+  [CEGIS 聯集閉包發現] cascade α=8 (|core|=3 -> |C*|=6) => ((S & mask(238)) != 0) [rounds=4, cost=4]
+  [CEGIS 聯集閉包發現] cascade α=10 (|core|=4 -> |C*|=9) => ((S & mask(1022)) != 0) [rounds=4, cost=4]
+  [CEGIS 複合二階反射] tiered n=15 Stat_top(S)∧Stat_top(M(S)) => (((S & mask(14336)) != 0) && ((S & mask(3840)) != 0)) [rounds=6, masks=6]
+  => Phase 1 完成：成功合成 31 組精確 O(1) 位元演算法 | 評估 AST=104911 (商集保留=14793) | 矩陣快速冪全真檢證=390144 | ok=true
+
+▶ [Phase 2/5] Mahlo OCF + 康托正規形深層閉包生成與全序三元組壓力檢證...
+  => Phase 2 完成：標準 OCF 記號池=2586 枚 | 分層=[0:1, <ε₀:39, <Ω₁:501, <ψ_M(M):1334, <M:143, ≥M:568]
+     全序三元組檢驗=373248000 | Hardy 良基軌跡=540 (最長步數=218) | ok=true
+
+▶ [Phase 3/5] Mahlo OCF 序數複雜度導引之 24 族演算法合成與閉式降階超優化...
+  [T1_AutMahloTower] => ((3 * 2^(k)) - 1) | OCF μ=6 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T2_SingleClubSolovaySplit] => (1 + (3^(k) - (2^(k) << 1))) | OCF μ=8 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T3_ProperClubSubsets] => ((2^(k) - 1) << 1) | OCF μ=5 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T4_TernaryRBColorings] => 3^(k) | OCF μ=2 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T5_SymmetricTernaryPairs] => ((3^(k) - 1) / 2) | OCF μ=6 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T6_ShiftedCatalanClosures] => ((f(k-1) * ((1 + (k << 1)) << 1)) / (k + 2)) | OCF μ=ω+11 | kind=Recurrence | holdout_ok=true
+  [T7_StandardCatalan] => (((f(k-1) * ((k << 1) - 1)) << 1) / (k + 1)) | OCF μ=ω+11 | kind=Recurrence | holdout_ok=true
+  [T8_CentralBinomialLattice] => (((f(k-1) * ((k << 1) - 1)) << 1) / k) | OCF μ=ω+9 | kind=Recurrence | holdout_ok=true
+  [T9_OddBinomialLadder] => ((f(k-1) * ((1 + (k << 1)) << 1)) / (k + 1)) | OCF μ=ω+11 | kind=Recurrence | holdout_ok=true
+  [T10_ShiftedFactorials] => (f(k-1) * (k + 1)) | OCF μ=ω+5 | kind=Recurrence | holdout_ok=true
+  [T11_MersenneSubuniverses] => (2^(k) - 1) | OCF μ=4 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T12_PointedPowerMasks] => (1 + 2^(k)) | OCF μ=4 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T13_QuadStatePairSpace] => 2^((k << 1)) | OCF μ=3 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T14_TriangularProjections] => ((k + (k * k)) / 2) | OCF μ=7 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T15_SimplexIndexFibers] => ((2 + (k * (k + 3))) / 2) | OCF μ=9 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T16_Tier2MahloTower] => ((2^(k) * (1 + 4)) - 2) | OCF μ=8 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T17_Base3ShiftedTower] => ((3^(k) << 1) - 1) | OCF μ=5 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T18_DoubleFactorialOdd] => (f(k-1) * (1 + (k << 1))) | OCF μ=ω+6 | kind=Recurrence | holdout_ok=true
+  [T19_CenteredHexagonal] => (1 + (k * (3 * (k + 1)))) | OCF μ=9 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T20_TetrahedralFibers] => ((f(k-1) * (k + 3)) / k) | OCF μ=ω+7 | kind=Recurrence | holdout_ok=true
+  [T21_VonNeumannBallLattice] => (1 + ((k + (k * k)) << 1)) | OCF μ=8 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T22_CullenSubuniverseMasks] => (1 + (k * 2^(k))) | OCF μ=6 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T23_WoodallReflectionMasks] => (((2^(k) * (k + 1)) << 1) - 1) | OCF μ=9 | kind=ClosedForm(<ω) | holdout_ok=true
+  [T24_ScaledCatalanHalf] => ((f(k-1) * ((1 + (k << 1)) << 1)) / (k + 2)) | OCF μ=ω+11 | kind=Recurrence | holdout_ok=true
+  => Phase 3 完成：24 族命中=24/24 (O(1) 閉式降階=16 族) | 探索候選 AST=22344090 (商集等價類=6401660) | 外推全真=true
+
+▶ [Phase 4/5] 5 狀態前沿自動機轉移矩陣 DP（擴展至 4^24 對）與紅藍反射戰役...
+  [Frontier-DP n=9] 總配對=4^9 | Solovay 交集分裂對數=110848 | 最大前沿寬度=2
+  [Frontier-DP n=11] 總配對=4^11 | Solovay 交集分裂對數=1601120 | 最大前沿寬度=4
+  [Frontier-DP n=12] 總配對=4^12 | Solovay 交集分裂對數=9890048 | 最大前沿寬度=3
+  [Frontier-DP n=16] 總配對=4^16 | Solovay 交集分裂對數=3062515712 | 最大前沿寬度=3
+  [Frontier-DP n=20] 總配對=4^20 | Solovay 交集分裂對數=899150213120 | 最大前沿寬度=3
+  [Frontier-DP n=24] 總配對=4^24 | Solovay 交集分裂對數=247360012607488 | 最大前沿寬度=3
+  => Phase 4 完成：Horn 反射充要條件=true | 互斥紅藍著色全檢 (3^11)=177147 (駐留反射命中=177144) | ok=true
+
+▶ [Phase 5/5] 強連通互歸納-遞歸 IIRD 宇宙文法探索與單一外部 Mahlo 反射...
+  => Phase 5 完成：測試規格=144 | 強連通 SCC 嵌入單一外部 Mahlo 宇宙=144 族 | 峰值代數摺疊值=660 | DAG 記憶化節省遍歷節點數=15179 | ok=true
+
+══════════════════════════════════════════════════════════════════════
+  自主合成戰役總結：[ALL PHASES PASS] | 合成演算法總數=199
+══════════════════════════════════════════════════════════════════════

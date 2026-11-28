@@ -60,6 +60,11 @@ jobs:
             exit 1
           fi
           grep -c 'PASS' report_ci.txt
-          for n in 37 64 65 51 49 30 33 23 75; do
+          for n in 37 64 65 51 49 30 33 23 48 75; do
             grep -q "PASS = $n" report_ci.txt || echo "::warning::expected PASS = $n not found"
           done
+
+      - name: Autonomous synthesis engine check
+        run: |
+          moon run cmd/synth --target native | tee synth_ci.txt
+          grep -q '\[ALL PHASES PASS\]' synth_ci.txt

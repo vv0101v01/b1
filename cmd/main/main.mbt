@@ -160,4 +160,17 @@ fn main {
   )
   println("")
   println(@reports.report15())
+
+  println("")
+  println(
+    "批次十六：Mahlo 駐留算子／駐留反射紅／超限迭代／對角 Mahlo／正則閉合不動點／Fodor 不可達強化",
+  )
+  println(
+    "        → Mahlo 序數坍縮（OCF）+ 康托正規形／外部 Mahlo／一般歸納-遞歸 IIRD + 單一外部 Mahlo／開放內部 Mahlo／自主 Mahlo",
+  )
+  println(
+    "        → 顯式數學局部封閉 T₀(M)／嚴格獨立預宇宙／擴展直謂 Mahlo／嚴格正性 IR／Π-反射宇宙／自主演算法合成與超優化（T498–T525、A106–A125）",
+  )
+  println("")
+  println(@reports.report16())
 }

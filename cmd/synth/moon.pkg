@@ -1,0 +1,8 @@
+import {
+  "arena/langlands/foundation/b16",
+  "arena/langlands/topos/b14",
+  "moonbitlang/core/env",
+  "moonbitlang/x/fs",
+}
+
+pkgtype(kind: "executable")

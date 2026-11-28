@@ -9,6 +9,7 @@ _build/
 .DS_Store
 *.tmp
 report_ci.txt
+synth_ci.txt
 
 # MoonBit dependencies cache
 .mooncakes/
