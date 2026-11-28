@@ -26,6 +26,11 @@ foundation/      算術與表示論地基（批次一至八）
        顯式數學局部封閉 T₀(M)／嚴格獨立預宇宙／擴展直謂 Mahlo、嚴格正性 IR／Π-反射宇宙、
        自主演算法合成與超優化引擎（CEGIS 位元並行／OCF 導引閉式超優化／前沿自動機／SCC-IIRD）
        （6 檔：mahlo_ops／mahlo_ocf／universes_tt／explicit_pred／ir_pi_reflect／auto_synth）
+  b17/ 批次十七：對角 Mahlo 算子 M^Δ(X)、可容許／Π_n-反射／Π^1_n-不可描述譜系、Π_n-反射序數與稀疏化坍縮層級、
+       顯式數學命名類與宇宙封閉圖、子宇宙碼與解碼函數依賴圖式、擴展直謂顯式數學 Mahlo 宇宙 EM_EP(M)、
+       Bagaria 序數衍生拓撲與駐留反射結構、Π_n-反射向遞歸 Mahlo 歸約、分枝遞歸 Mahlo 消解、
+       Takeuti–Arai 序數圖表系統 Od(Π_N)、KPΠ_{N+1} 切消坍縮與 Π_{N+1}-保守性
+       （6 檔：diag_indesc／pi_collapse_topo／em_graphs_mahlo／pi_mahlo_resolve／od_pi_n／kppi_conservativity）
 
 topos/           拓撲斯與高階範疇（批次九至十一）
   b9/  平展拓撲斯、預拓撲、篩／遺址、層化、柄、吉羅定理、分類拓撲斯
@@ -44,19 +49,19 @@ topos/           拓撲斯與高階範疇（批次九至十一）
 axioms/          全域公理與自洽性審計（批次十二的 GA-1／GA-2／GA-3）
   axioms.mbt     LCT／Mahlo／LC 公理清單、有限模型檢核、三完備與哥德爾殘餘標記
 
-reports/         十六批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
-cmd/main/        可執行入口：依序印出批次一至十六的完整報告
+reports/         十七批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
+cmd/main/        可執行入口：依序印出批次一至十七的完整報告
 cmd/synth/       自主演算法合成與深度檢證戰役 CLI（`--deep` 模式自動合成 199 組演算法與宇宙規格）
 cmd/tools/       維護工具（見下）
 docs/
-  theorems/      各批定理全集 THEOREMS*.md（批次十三至十六見 THEOREMS13.md … THEOREMS16.md）
+  theorems/      各批定理全集 THEOREMS*.md（批次十三至十七見 THEOREMS13.md … THEOREMS17.md）
   reports/       各批報告的歷史輸出快照 REPORT*_output.txt
 ```
 
 ## 套件依賴方向（無環）
 
 ```
-core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → reports → cmd/main
+core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → reports → cmd/main
 ```
 
 `reports` 依賴所有前置套件，`cmd/main` 只依賴 `reports`；反向依賴一律禁止

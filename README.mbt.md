@@ -5,9 +5,9 @@
 本專案不「陳述」定理，而是把每一條定理降為**可執行的整數／有理數等式**：程式跑完若無 `[FAIL]`，
 定理即獲得計算見證；同時誠實標明哪些部分屬「框架假設」（超出有限模型、由文獻保證）。
 
-- 十六個批次、**T1–T525**（批次十三撤下 T449–T454 六條，現存 519 條）、**A1–A125** 條演算法、構造生成器與自主超優化引擎
+- 十七個批次、**T1–T555**（批次十三撤下 T449–T454 六條，現存 549 條）、**A1–A145** 條演算法、構造生成器與自主超優化引擎
 - 每個批次都有可執行報告：`moon run cmd/main` 逐條輸出 `[PASS]` / `[FAIL]`；另有自主演算法合成戰役 `moon run cmd/synth --target native -- --deep`
-- `moon test`：**245 / 245**（含各批白盒測試與報告契約測試）
+- `moon test`：**252 / 252**（含各批白盒測試與報告契約測試）
 - `moon check --deny-warn` 與 `moon fmt --check` 皆乾淨（CI 把關）
 - **倉庫零 Python**：依賴管路、死碼稽核、去重偵測全由 MoonBit 工具 `cmd/tools` 完成（見 `docs/DEBT.md`）
 - 死碼 0、逐字重複的函式體 0（`moon run cmd/tools --target native -- audit|dups`）
@@ -44,6 +44,7 @@ moon run cmd/main        # 印出批次一至十六的完整實驗報告
 | 十四 | 剛性拓撲／可容許覆蓋／譜空間／有限型拓撲／斯科特拓撲 → 左正合全子範疇／史崔特刻畫／2-單子性／可近範疇／正則範疇 → 反常 t-結構／中介擴張／相交上同調／格羅滕迪克對偶 → 𝔸¹-同倫不變性／動機上同調／函子幾何／下降資料 → 高階吉羅定理／∞-層化／有效群oid／穩定化／點空間 | T462–T484 | A86–A95 | **PASS = 33，FAIL = 0**（`docs/reports/REPORT14_output.txt`） |
 | 十五 | 補洞（批次十三／十四殘餘 13 項：歸納法 × 反證法） → 小生成集／預層有效歸納／Čech 度 2／真反常截斷／IC 的 3^b／K^M_n／K₀ 表現／π₂／高階直像＋內部邏輯／群值 Čech／LES＋d₂／twistor／擬分離 | T485–T497 | A96–A105 | **PASS = 23，FAIL = 0**（`docs/reports/REPORT15_output.txt`） |
 | 十六 | Mahlo 駐留算子／駐留反射紅／超限迭代／對角 Mahlo／正則閉合不動點／Fodor 不可達強化 → Mahlo 序數坍縮（OCF）+ 康托正規形 → 外部 Mahlo／一般歸納-遞歸 IIRD + 單一外部 Mahlo／開放內部 Mahlo／自主 Mahlo → 局部封閉 T₀(M)／嚴格獨立預宇宙／擴展直謂 Mahlo／嚴格正性 IR／Π-反射宇宙 → **CEGIS 位元合成／OCF 導引閉式超優化／前沿自動機 $4^{24}$ 計數／SCC-IIRD** | T498–T525 | A106–A125 | **PASS = 48，FAIL = 0**（`docs/reports/REPORT16_output.txt`） |
+| 十七 | 對角 Mahlo 算子 $M^\Delta(X)$ → 可容許、$\Pi_n$-反射與 $\Pi^1_n$-不可描述譜系 → $\Pi_n$-反射序數與坍縮層級 → 顯式數學命名類與宇宙封閉圖 → 子宇宙碼與解碼函數依賴圖式 → 擴展直謂顯式數學 Mahlo 宇宙 → Bagaria 序數衍生拓撲與駐留反射（二進位跨距下界 $2^m$） → $\Pi_n$-反射向遞歸 Mahlo 歸約与分枝遞歸 Mahlo 消解 → Takeuti–Arai 序數圖表系統 $\mathrm{Od}(\Pi_N)$ → $\mathsf{KP}\Pi_{N+1}$ 切消坍縮與 $\Pi_{N+1}$-保守性 | T526–T555 | A126–A145 | **PASS = 50，FAIL = 0**（`docs/reports/REPORT17_output.txt`） |
 
 每批的定理全集（含見證、反面見證計數、誠實性聲明）見 `THEOREMS*.md`。
 
@@ -54,17 +55,17 @@ moon run cmd/main        # 印出批次一至十六的完整實驗報告
 ```
 core/        純數學核心（整數／模算術、有限體）           core
 common/      跨批次共用小工具                             common
-foundation/  批次一至八、十二、十六：b1 … b8、b12、b16    foundation/b1 … b16
+foundation/  批次一至八、十二、十六、十七：b1…b8,b12,b16,b17 foundation/b1 … b17
 topos/       批次九至十五：b9、b10、b11、b13、b14、b15     topos/b9 … b15
 axioms/      全域公理（LCT／Mahlo／LC）與其自洽性審計     axioms
-reports/     十六批可執行報告 + 白盒測試（*_wbtest.mbt）   reports
-cmd/main/    可執行入口，依序印出十六批報告                cmd/main
-cmd/synth/   批次十六自主演算法合成與超優化戰役 CLI        cmd/synth
+reports/     十七批可執行報告 + 白盒測試（*_wbtest.mbt）   reports
+cmd/main/    可執行入口，依序印出十七批報告                cmd/main
+cmd/synth/   自主演算法合成與超優化戰役 CLI                cmd/synth
 cmd/tools/   維護工具（MoonBit）：deps／qualify／audit／dups／stats
 docs/        theorems/（定理全集）、reports/（報告輸出快照）
 ```
 
-- 依賴方向單向無環：`core → common → foundation/b1…b8 → topos/b9…b15 → foundation/b12 → axioms → foundation/b16 → reports → cmd/main`。
+- 依賴方向單向無環：`core → common → foundation/b1…b8 → topos/b9…b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → reports → cmd/main`。
 - 跨套件名稱集中寫在每套件的 `zz_deps.mbt`（同套件多檔各寫 `using` 會 `[4051] declared twice`）；
   由 `moon run cmd/tools --target native -- deps` 以靜態分析維護，勿手改。
 - 只在 `test` 區塊使用的跨套件名稱寫成 `@alias.name`（`cmd/tools qualify` 自動改寫）。

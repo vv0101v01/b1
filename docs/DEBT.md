@@ -93,15 +93,23 @@ pub fn b_sh_arr_eq(a, b) { @core.go_arr_eq(a, b) }
    - 抽出 `b16_ir_decode_fam(a, bs)` 與 `b16_iird_alg_step`，消除 `IR` 與 `IIRD` 遞歸樣板重複；
    - 實作最小 Horn-Club O(1) 駐留核 `b16_min_club_of`、二分搜尋 OCF 閉包 `b16_ocf_bsearch`、共享子樹 DAG 記憶化摺疊 `b16_iird_cata_memo` 及修正 $\xi < M$ 含未坍縮 $M$ 時的 Buchholz 基本序列分支一致性（`b16_ocf_has_mahlo`）。
 
-## 六、驗收
+## 六、批次十七零債與演算法工程紀律
+
+1. **套件層級嚴格無環**：新增 `pkg_rank("foundation/b17") = 19`（承接 `foundation/b16(18)` 並供應 `reports(20)`），`deps --check` 與 `qualify --check` 全程 0 漂移。
+2. **零死碼、零重複**：新增 6 個模組檔案（72 個新規函式，涵蓋 12 大數學結構、`T526–T555` 與 `A126–A145`），重用 `@b14` 位元運算、`@b16` Mahlo/顯式數學基底與 `@axioms` 全域公理審計；`audit` 死碼 = 0，`dups` 重複 = 0（掃描 1,434 函式）。
+3. **無分支切換與嚴格降階保證**：
+   - 序數圖表基本序列 `b17_od_fund_seq` 對 $\mathcal{K}_i(\alpha) = \emptyset$ 的高階基數種子採取一致穿透規則，使 $|\mathsf{KP}\Pi_N| \cap \Omega_1$ 全程零分支切換歸零；
+   - 證明樹序數圖表指派採用 **Hessenberg 自然和 $\oplus$**（`b17_od_hess_add`），消除普通序數加法左吞沒漏洞，確保每步切消皆嚴格降低 `<_0` 序數圖表。
+
+## 七、驗收
 
 | 檢查 | 結果 |
 |---|---|
 | `moon fmt --check` | 通過 |
 | `moon check --deny-warn` | 0 error、0 warning |
-| `moon test` | **245 / 245** |
-| `moon run cmd/main` | **654** 行 `[PASS]`、0 行 `[FAIL]`（批次十六 `PASS = 48`） |
+| `moon test` | **252 / 252** |
+| `moon run cmd/main` | **704** 行 `[PASS]`、0 行 `[FAIL]`（批次十七 `PASS = 50`） |
 | `moon run cmd/synth --target native -- --deep` | `[ALL PHASES PASS]`（合成 **199** 組演算法與宇宙規格） |
 | `deps --check` / `qualify --check` | 0 漂移 |
 | `audit` | 死碼 0 |
-| `dups` | 重複 0（已掃描 1,362 函式） |
+| `dups` | 重複 0（已掃描 1,434 函式） |

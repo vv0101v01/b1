@@ -5,6 +5,7 @@ import {
   "arena/langlands/foundation/b1",
   "arena/langlands/foundation/b12",
   "arena/langlands/foundation/b16",
+  "arena/langlands/foundation/b17",
   "arena/langlands/foundation/b2",
   "arena/langlands/foundation/b3",
   "arena/langlands/foundation/b4",

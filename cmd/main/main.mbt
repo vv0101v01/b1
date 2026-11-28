@@ -173,4 +173,20 @@ fn main {
   )
   println("")
   println(@reports.report16())
+
+  println("")
+  println(
+    "批次十七：對角 Mahlo 算子 M^Δ(X)／可容許、Π_n-反射與 Π^1_n-不可描述譜系／Π_n-反射序數與坍縮層級",
+  )
+  println(
+    "        → 顯式數學命名類與宇宙封閉圖／子宇宙碼與解碼函數依賴圖式／擴展直謂顯式數學 Mahlo 宇宙",
+  )
+  println(
+    "        → Bagaria 序數衍生拓撲與駐留反射／Π_n-反射向遞歸 Mahlo 歸約／分枝遞歸 Mahlo 消解",
+  )
+  println(
+    "        → Takeuti–Arai 序數圖表系統 Od(Π_N)／KPΠ_{N+1} 切消坍縮與 Π_{N+1}-保守性（T526–T555、A126–A145）",
+  )
+  println("")
+  println(@reports.report17())
 }
