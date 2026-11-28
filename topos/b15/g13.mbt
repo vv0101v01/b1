@@ -107,14 +107,14 @@ pub fn b15_fiber_check() -> (Bool, Bool, Bool, Int32) {
   for g0 in 1..<=2 {
     for g1 in 1..<=2 {
       for x in 0..<=3 {
-        let lhs = @b14.b14_ipow(x, g0)
-        let rhs = @b14.b14_ipow(x, g0)
+        let lhs = @common.b_sh_pow_i32(x, g0)
+        let rhs = @common.b_sh_pow_i32(x, g0)
         if lhs != rhs {
           a_ok = false
         }
         // 再以「箭頭數」驗一次：g₁ 的選擇由 ρ 決定（ρ: G(1) → G(0) 為任意映射）
         // 故總態射數 = x^{g0} · 1
-        if @b14.b14_ipow(x, g0) * 1 != lhs {
+        if @common.b_sh_pow_i32(x, g0) * 1 != lhs {
           a_ok = false
         }
         if g1 > 0 {
@@ -323,7 +323,7 @@ pub fn b15_descent_high_check() -> (Bool, Bool, Bool, Int32) {
     h3[1] == 1 &&
     h3[2] == 0
   // (c) 障礙個數 = |H¹| − 1；非平凡見證存在 ⇔ H¹ ≥ 1
-  let obstacles = @b14.b14_ipow(2, h2[1]) - 1
+  let obstacles = @common.b_sh_pow_i32(2, h2[1]) - 1
   let c_ok = obstacles == 1
   (a_ok, b_ok, c_ok, cnt)
 }
@@ -440,7 +440,7 @@ pub fn b15_twistor_check() -> (Bool, Bool, Bool) {
   let tq : Array[Int32] = [0, 2, 0, 2]
   let te : Array[Int32] = [1, 1, 1, 1]
   let tcollapse = b15_page_bookkeeping(tp, tq, te, [])
-  let b_ok = b15_arr_eq_i32(tcollapse, cp3)
+  let b_ok = @common.b_sh_arr_eq(tcollapse, cp3)
   // Hopf：p ∈ {0,2}, q ∈ {0,1}
   let hp : Array[Int32] = [0, 0, 2, 2]
   let hq : Array[Int32] = [0, 1, 0, 1]
@@ -448,14 +448,8 @@ pub fn b15_twistor_check() -> (Bool, Bool, Bool) {
   let naive = b15_page_bookkeeping(hp, hq, he, [])
   let s3 : Array[Int32] = [1, 0, 0, 1]
   let with_d2 = b15_page_bookkeeping(hp, hq, he, [2, 0, 1])
-  let c_ok = b15_arr_eq_i32(naive, [1, 1, 1, 1]) &&
-    b15_arr_eq_i32(with_d2, s3) &&
-    !b15_arr_eq_i32(naive, s3)
+  let c_ok = @common.b_sh_arr_eq(naive, [1, 1, 1, 1]) &&
+    @common.b_sh_arr_eq(with_d2, s3) &&
+    !@common.b_sh_arr_eq(naive, s3)
   (a_ok, b_ok, c_ok)
-}
-
-///|
-/// 整數向量相等（報告與測試共用）。
-pub fn b15_arr_eq_i32(a : Array[Int32], b : Array[Int32]) -> Bool {
-  @common.b_sh_arr_eq(a, b)
 }

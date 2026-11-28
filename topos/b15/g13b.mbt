@@ -263,9 +263,9 @@ pub fn b15_qs_finite_check(npts : Int32) -> (Bool, Int32) {
   let mut ok = true
   let mut cnt = 0
   let full = @b14.b14_full(npts)
-  let nsub = @b14.b14_ipow(2, npts)
+  let nsub = @common.b_sh_pow_i32(2, npts)
   for k in 1..<=3 {
-    for sel in 0..<@b14.b14_ipow(nsub, k) {
+    for sel in 0..<@common.b_sh_pow_i32(nsub, k) {
       let fam : Array[Int32] = []
       let mut t = sel
       let mut covered = 0

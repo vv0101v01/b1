@@ -6,16 +6,6 @@
 /// 與**反證法**（假設缺口成立則與實算矛盾）；每補一個洞就抽出其可重跑部分成演算法。
 
 ///|
-/// 布林轉「是／否」。
-fn b15r_yn(b : Bool) -> String {
-  if b {
-    "是"
-  } else {
-    "否"
-  }
-}
-
-///|
 /// 批次十五完整實驗報告。
 pub fn report15() -> String {
   let mut s = ""
@@ -34,9 +24,9 @@ pub fn report15() -> String {
       "以窮舉（" +
       tn.to_string() +
       " 組）驗證 |Hom([n],[m])| = mⁿ 與「{1} 分離」：" +
-      b15r_yn(u) +
+      b_sh_yn(u) +
       "/" +
-      b15r_yn(sep) +
+      b_sh_yn(sep) +
       "；故「小生成集」在 FinSet 中是**可判定事實**而非假設\n",
     )
   let (g1, c1) = @b15.b15_chain_groupoid_check(1)
@@ -71,7 +61,7 @@ pub fn report15() -> String {
       "舊版只有兩度複形時檢查是空的）；細化序列 [13,14]→[1,1]、[12,13,14]→[1,1,0]、" +
       "4 成員→[1,1,0,0]，高階項逐度消失而 H⁰、H¹ 穩定 ⇒ 收斂至真同調 H*(S¹) = [1,1]；" +
       "退化覆蓋 {X} 給 [1,0]（錯）⇒ 覆蓋依賴性=" +
-      b15r_yn(n3) +
+      b_sh_yn(n3) +
       "\n",
     )
   let (p1, p2, p3, pn) = @b15.b15_perverse_true_check()
@@ -83,11 +73,11 @@ pub fn report15() -> String {
       "【14.4 影子 → 真截斷】把黏合映射 ρ 保留在 pτ 中，" +
       pn.to_string() +
       " 個樣本上驗證：截斷三角（pτ^{≤0} ∈ pD^{≤0}、pτ^{≥1} 各層度 ≥ 1、維數相加）=" +
-      b15r_yn(p1) +
+      b_sh_yn(p1) +
       "、pD^{≤0} 對擴張封閉=" +
-      b15r_yn(p2) +
+      b_sh_yn(p2) +
       "、心為阿貝爾（核／餘核封閉）=" +
-      b15r_yn(p3) +
+      b_sh_yn(p3) +
       "；而「逐層影子」與真範疇的 Hom 數在 ρ = [1] 時分別為 " +
       shadow.to_string() +
       " 與 " +
@@ -103,7 +93,7 @@ pub fn report15() -> String {
       @common.b_sh_arr_i32(counts) +
       " = 3^b（新一層貢獻 3 種選擇：0、原樣、全），且每個 b 上最小者唯一 ⇒ " +
       "中介擴張定理在整個 b 軸上以歸納法成立：每次都驗證=是，公式 3^b 亦成立=" +
-      b15r_yn(@b15.b15_intermediate_formula(5)) +
+      b_sh_yn(@b15.b15_intermediate_formula(5)) +
       "\n",
     )
   s = s +
@@ -119,13 +109,13 @@ pub fn report15() -> String {
       "p = 3,5,7,11 與 n = 2,3,4 全為 d = 1（" +
       mn.to_string() +
       " 組）⇒ n ≥ 2 恆平凡=" +
-      b15r_yn(m1) +
+      b_sh_yn(m1) +
       "；與完整符號群表現（b14_milnor_k2）一致=" +
-      b15r_yn(m2) +
+      b_sh_yn(m2) +
       "；n = 1 得 ℤ/(p−1)（如 p = 5 時 d = " +
       d5.to_string() +
       "）=" +
-      b15r_yn(m3) +
+      b_sh_yn(m3) +
       " ⇒ 歸納起點正確、步進由「多加一個 g 因子係數為 1」保證\n",
     )
   let (free, kb, kc, inv) = @b15.b15_k0_check()
@@ -139,9 +129,9 @@ pub fn report15() -> String {
       "、不變因子 " +
       @common.b_sh_arr_i32(inv) +
       "（全為 1 ⇒ 無撓）⇒ K₀ ≅ ℤ；約化 Euler 特徵 χ̃ 在每條關係上取 0=" +
-      b15r_yn(kb) +
+      b_sh_yn(kb) +
       "（故 χ̃ 下降為 K₀ → ℤ），六生成元之值 (0,0,1,−1,1,0)=" +
-      b15r_yn(kc) +
+      b_sh_yn(kc) +
       "（RP² 的撓在有理同調下不可見，正是 χ̃ = 0 的原因）\n",
     )
   let (q1, q2, q3, q4, q5) = @b15.b15_pointed2_check()
@@ -151,15 +141,15 @@ pub fn report15() -> String {
       q1 && q2 && q3 && q4 && q5,
       "【14.8 π₁ → π₂（Hurewicz 範圍）】以有限 CW 的 (0,1,2)-骨架與 ∂₂ 精確計算：" +
       "π₂(S²) = ℤ=" +
-      b15r_yn(q1) +
+      b_sh_yn(q1) +
       "、π₂(S²∨S²) = ℤ²=" +
-      b15r_yn(q2) +
+      b_sh_yn(q2) +
       "、π₂(S³) = 0=" +
-      b15r_yn(q3) +
+      b_sh_yn(q3) +
       "、π₂(CP²) = ℤ=" +
-      b15r_yn(q4) +
+      b_sh_yn(q4) +
       "；反例 RP²（∂₂ = [2]）：非 1-連通且 H₂ = 0 而 π₂ = ℤ ⇒ Hurewicz 的 1-連通前提不可省=" +
-      b15r_yn(q5) +
+      b_sh_yn(q5) +
       "（Hurewicz 本身為框架假設）\n",
     )
   s = s +
@@ -172,11 +162,11 @@ pub fn report15() -> String {
       "【13.1 纖維拓撲斯】三件都補上：伴隨 f^* ⊣ f_*（以 |Hom| 計數，" +
       fnum.to_string() +
       " 組）=" +
-      b15r_yn(f1) +
+      b_sh_yn(f1) +
       "；**高階直像** R^q p_* = H^q(纖維)：圓環 (R⁰,R¹,R²) = (1,1,0)、圓盤 (1,0)=" +
-      b15r_yn(f2) +
+      b_sh_yn(f2) +
       "；**內部邏輯**在 Sierpiński 上排中律與雙重否定皆失敗、兩條 De Morgan 成立=" +
-      b15r_yn(f3) +
+      b_sh_yn(f3) +
       "（離散兩點則全成立 ⇒ 內部邏輯確為直覺主義而非古典）\n",
     )
   let (h1, h2, h3, hnum) = @b15.b15_descent_high_check()
@@ -187,11 +177,11 @@ pub fn report15() -> String {
       "【13.2 高階下降】係數升為 ℤ/2、ℤ/3 使 Čech 微分出現真符號，度 2（三重交集）項在場：" +
       hnum.to_string() +
       " 組 (覆蓋, 空間, p) 的 H^q 全非負（δ² = 0 的數值後果）=" +
-      b15r_yn(h1) +
+      b_sh_yn(h1) +
       "；圓環三成員覆蓋 H⁰/H¹/H² = (1,1,0)（ℤ/2 與 ℤ/3 皆同）=" +
-      b15r_yn(h2) +
+      b_sh_yn(h2) +
       " ⇒ 群oid 值下降的障礙 = H¹ = 1 維（非平凡扭量 1 個）、無 H² 障礙=" +
-      b15r_yn(h3) +
+      b_sh_yn(h3) +
       "\n",
     )
   let (c1, c2, c3, cnum) = @b15.b15_cone_check()
@@ -214,11 +204,11 @@ pub fn report15() -> String {
       "T496",
       t1 && t2 && t3,
       "【13.5 扭子 → twistor】CP³ 的 Betti 數 [1,0,1,0,1,0,1]=" +
-      b15r_yn(t1) +
+      b_sh_yn(t1) +
       "；twistor 纖維化 CP¹ → CP³ → S⁴ 的 E₂ 直接匯總即等於 H*(CP³)（頁面塌縮）=" +
-      b15r_yn(t2) +
+      b_sh_yn(t2) +
       "；對照 Hopf S¹ → S³ → S²：E₂ 匯總 [1,1,1,1] ≠ H*(S³)，加上 d₂ 同構後恰為 [1,0,0,1]=" +
-      b15r_yn(t3) +
+      b_sh_yn(t3) +
       " ⇒ 扭子空間與乘積 S⁴×CP¹ 在有理同調上不可分，差別全由 d₂ 承擔\n",
     )
   let (s1, sn) = @b15.b15_qs_finite_check(3)
@@ -231,12 +221,12 @@ pub fn report15() -> String {
       "【13.7 擬分離】三件事：有限遺址上 qs 恆真（" +
       sn.to_string() +
       " 個覆蓋族全數有大小 ≤ |fam| 的細分）=" +
-      b15r_yn(s1) +
+      b_sh_yn(s1) +
       "——缺口原文的判斷正確，且此處升格為定理；把「有限」換成「≤ b 成員」後，" +
       "對每個 b 都存在需 b+1 成員的反例（b = " +
       @common.b_sh_arr_i32(wits) +
       "）=" +
-      b15r_yn(s2) +
+      b_sh_yn(s2) +
       "，故 qs 的失敗機制是無界細化；分離性（對角線為閉浸入）則在有限模型上**不**恆真：" +
       "Sierpiński 開集格上有 S = " +
       so.to_string() +
@@ -245,7 +235,7 @@ pub fn report15() -> String {
       "（" +
       sn3.to_string() +
       " 個子對象中唯一反例）=" +
-      b15r_yn(s3) +
+      b_sh_yn(s3) +
       " ⇒ 有限模型能區分「擬分離」與「分離」\n",
     )
   s = s +

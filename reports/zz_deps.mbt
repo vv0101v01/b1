@@ -852,7 +852,14 @@ using @b9 {
 }
 
 ///|
-using @common {b_sh_arr_eq, b_sh_arr_i32, b_sh_bools, b_sh_count_sub, b_sh_line}
+using @common {
+  b_sh_arr_eq,
+  b_sh_arr_i32,
+  b_sh_bools,
+  b_sh_count_sub,
+  b_sh_line,
+  b_sh_yn,
+}
 
 ///|
 using @core {

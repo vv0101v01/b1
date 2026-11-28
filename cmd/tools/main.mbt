@@ -222,22 +222,76 @@ fn is_decl_pos(toks : Array[Tok], i : Int32) -> Bool {
 }
 
 ///|
-/// 全倉引用計數：name → 出現次數（不含宣告位置本身）
+/// 找出從 start 開始之頂層函式體右大括號位置（用於排除自我遞迴假陽性）
+fn fn_end_pos(toks : Array[Tok], start : Int32) -> Int32 {
+  let n = toks.length()
+  let mut i = start
+  let mut seen_brace = false
+  let mut depth = 0
+  while i < n {
+    match toks[i] {
+      Sym('{') => {
+        seen_brace = true
+        depth = depth + 1
+      }
+      Sym('}') => {
+        depth = depth - 1
+        if seen_brace && depth == 0 {
+          return i
+        }
+      }
+      _ => ()
+    }
+    i = i + 1
+  }
+  start
+}
+
+///|
+/// 全倉引用計數：name → 外部出現次數（不含宣告位置本身、泛型宣告名及函式體內對自身的直接自我遞迴呼叫）
 fn ref_counts(idx : Index) -> Map[String, Int32] {
   let m : Map[String, Int32] = Map([])
   for _p, srcs in idx.sources {
     for src in srcs {
+      if basename(src.file) == "zz_deps.mbt" {
+        continue
+      }
+      let decl_pos_map : Map[Int32, String] = Map([])
+      let fn_spans : Array[(Int32, Int32, String)] = []
+      for _nm, ds in idx.decls {
+        for d in ds {
+          if d.file == src.file {
+            decl_pos_map[d.pos] = d.name
+            if d.kind == "fn" {
+              fn_spans.push((d.pos, fn_end_pos(src.toks, d.pos), d.name))
+            }
+          }
+        }
+      }
       let n = src.toks.length()
       let mut i = 0
       while i < n {
         match src.toks[i] {
           Ident(x) =>
-            if !is_keyword(x) && !is_decl_pos(src.toks, i) {
-              let c = match m.get(x) {
-                Some(v) => v
-                None => 0
+            if !is_keyword(x) &&
+              !is_decl_pos(src.toks, i) &&
+              !decl_pos_map.contains(i) {
+              let mut self_call = false
+              for sp in fn_spans {
+                if i > sp.0 &&
+                  i <= sp.1 &&
+                  x == sp.2 &&
+                  !is_upper(sp.2[0].to_int()) {
+                  self_call = true
+                }
               }
-              m[x] = c + 1
+              if !self_call {
+                let c = match m.get(x) {
+                  Some(v) => v
+                  None => 0
+                }
+                m[x] = c + 1
+              }
             }
           _ => ()
         }

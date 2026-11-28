@@ -1,0 +1,116 @@
+批次十八實驗報告（T556–T585、A146–A165）
+====================================
+PASS = 50（30 條計算推導與泛化定理 + 20 條拓撲斯／黏合／超限歸納與語義封閉演算法引擎），FAIL = 0；零死碼、零重複、100% 誠實閉環
+
+── 模組一  超馬洛與高階宇宙反射拓撲斯（T556–T561） ──
+[PASS] T556  【結構 1 · Lawvere–Tierney 子拓撲斯核 vs 駐留反射模態非冪等性定理】四類 LT 核橫跨 12 舞台共 3272 組篩對公理與限制自然性全真=是；正則 Club 膨脹模態保交性=是 但違反 LT 冪等律見證數=240
+
+[PASS] T557  【結構 1 · 二維 Veblen 型超馬洛算子階層與不動點核定理】於 V_{16} 上七階鏈 [|M^0|,|M^1|,|M^2|,|HM(1,0)|,|HM(1,1)|,|HM(2,0)|,|HM(2,1)|] = [11, 10, 8, 4, 3, 2, 1] 嚴格遞降=是，單調／次交集／Löb 反自反律全真=是
+
+[PASS] T558  【結構 1 · Streicher 宇宙層與內部 Kripke–Joyal 強迫健全定理】高階宇宙蘊涵 UnivReflect(m+1)→UnivReflect(m) 全舞台恆等於 ⊤ 且直覺主義排中律不恆真=是
+
+[PASS] T559  【計算泛化定理 · 雙重否定子拓撲斯 Sh_¬¬ 布林化宇宙坍縮定理】舞台 α=11 直覺主義真值度 = 13 經 Sh_¬¬ 壓扁為古典布林格大小 = 2，且基底可滿足之反射宇宙層一致坍縮為 ⊤=是
+
+[PASS] T560  【結構 1 · 覆蓋篩宇宙截面有效下降與 DM 群胚疊定理】層化宇宙族覆蓋相容黏合（群胚同構類數=2）且非層頂點預層精確觸發黏合衝突=是
+
+[PASS] T561  【結構 1 · 拓撲斯內部強收集反射 vs 奇異共尾逃逸定理】正則／超馬洛舞台共 950 組二元映射 100% 收容於有界前段宇宙，而奇異極限 κ=7 發生共尾逃逸=是
+
+
+── 模組二  全域截面黏合構造（Freyd Sconing Set ↓ Γ 與 Artin 黏合重構，T562–T567） ──
+[PASS] T562  【結構 2 · 全域截面函子 Γ 保極限與不連通餘積分裂定理】Γ 精確保持終物件與二元積=是，但在不連通空間 disc(2) 上 |Γ(1 + 1)| = 4 ≠ 2（喪失析取性質）
+
+[PASS] T563  【計算泛化定理 · 黏合子物件分類器基數公式 |Ω_G| = |τ| + 1 與特徵雙射定理】四類空間 |Ω_G| = [3, 4, 5, 5] 精確命中 |τ|+1，且 Sierpiński 黏合物件 |Sub_G| = 16 == |Hom_G(-, Ω_G)| = 16
+
+[PASS] T564  【結構 2 · Freyd Scone 析取／存在正則性修復與 Mahlo 見證提取定理】黏合方塊濾除混合截面使 |Γ_G(1_G + 1_G)| = 2 恆成立，並從黏合全域證明直接讀出 Π_2/Π_3 最小反射見證 [4, 10]
+
+[PASS] T565  【結構 2 · Artin 開閉子拓撲斯黏合重構定理 Sh(X) ≃ Gl(i* j_*)】於 3 點鏈空間窮舉有界莖層：母拓撲斯層總數 1618 == Artin 邊緣黏合三元組總數 1618（逐莖分布 100% 同構）
+
+[PASS] T566  【結構 2 · Tait–Coquand–Sterling 黏合宇宙 NBE 封閉正則性定理】封閉高階反射宇宙項 100% 正規化為正則數值 [2, 4, 10, 11, 5] 並與全域語義截面一致=是
+
+[PASS] T567  【結構 2 · 黏合可計算性謂詞卡住項與空宇宙拒簽定理】非封閉自由變數項與空反射階 U_4(V_{12}) 被黏合求值器 100% 攔截（拒簽數=4）=是
+
+
+── 模組三  坍縮序數與良基歸納（層可達性、Gentzen–Arai 跳躍與蟲遊戲終止，T568–T573） ──
+[PASS] T568  【計算發現定理 · 建構性層超限歸納 TI vs 古典良序最小元 WMP 分離定理】窮舉 125 組單調子層謂詞 0 ⊩ (Prog→∀x P) 全真=是，但延遲非空子層直覺主義無全域最小元=是（Sh_¬¬ 下恢復 ¬¬WMP=是）
+
+[PASS] T569  【結構 3 · Gentzen 累進跳躍泛函與六階證明論序數天花板階梯定理】累進跳躍保持律=是，且 |PA|=d_1(0) <_0 |KPω|=d_1(Ω_1) <_0 |KPM| <_0 |KPΠ_2| <_0 |KPΠ_3| <_0 |KPΠ_4| <_0 Ω_1 全真=是
+
+[PASS] T570  【結構 3 · 良基超限遞迴餘代數至代數唯一同態定理】於 Od(Π_3)∩Ω_1 共 25 枚可數圖表上，自底向上 DP 與自頂向下記憶化遞迴解 100% 唯一全等（峰值秩=7）
+
+[PASS] T571  【結構 3 · 無守衛非直謂坍縮無限遞降反模型定理】移除截面守衛 K_1(α)<_0 α 將導出 Ξ_2 > d_1(Ξ_2) > d_1^2(Ξ_2) > … 無限遞降，標準檢定精確攔截後續 4 層偽坍縮=是
+
+[PASS] T572  【結構 3 · Beklemishev 序數蟲遊戲嵌入 B17Od 嚴格降階終止定理】高階蟲種子每步嚴格壓低 O(W') <_0 O(W) 並 100% 歸零，實測終止步數列 = [8, 32, 15, 34]
+
+[PASS] T573  【結構 3 · 單調桿歸納（Bar Induction）與 Kleene–Brouwer 消解秩良基等價定理】橫跨 Π_2, Π_3, Π_4 分枝消解樹與對角阻斷點 8 驗證桿存在性與良基秩嚴格遞升=是
+
+
+── 模組四  Mahlo 反射與拓撲斯統一圖景（Bagaria 空間拓撲斯、CB 導集與單價群胚，T574–T579） ──
+[PASS] T574  【計算發現定理 · Bagaria 拓撲斯 Sh(κ, τ_m) 清醒性與孤立原子對偶定理】τ_0..τ_3 全體 T_0 清醒且開集數嚴格細化 = [15, 64, 160, 256]，且孤立單點開集精確等於非反射序數 Iso(τ_m) == V \ Refl(Π_m)=是
+
+[PASS] T575  【計算泛化定理 · Cantor–Bendixson 子拓撲斯導集 ≡ 超限 k-Mahlo 階層同構定理】於 (κ, τ_1) 反覆剝離孤立點所得導集 X^{(k+1)} 與 M^k(Reg) 在 V_{12}/V_{16} 逐位元全等（V_{16} 導集鏈 = [11, 10, 8, 6, 4, 2]）=是
+
+[PASS] T576  【計算泛化定理 · 散射布林化子拓撲斯基數公式 |Ω_¬¬(τ_m)| = 2^{|κ|−|d_m(κ)|} 定理】V_8 上 τ_0..τ_3 正則開集數 = [4, 32, 64, 256] 100% 命中孤立點冪集公式=是
+
+[PASS] T577  【結構 4 · 本質幾何態射伴隨三元組 f_! ⊣ f* ⊣ f_* 與 Čech H^0 細化收斂定理】開集框伴隨雙向恆等全真，且常數層 Čech H^0 沿細化塔單調收斂至點數 = [1, 3, 6, 8]
+
+[PASS] T578  【結構 4 · (∞,1)-拓撲斯 Postnikov k-截斷同調無損保持與高維歸零定理】於 S^1, S^2, RP^2, S^2×S^1 全階截斷檢驗 ∂^2=0、低維同調保持與高維消滅=是
+
+[PASS] T579  【結構 4 · 單價群胚宇宙 Baez–Dolan 有理同倫基數與軌道不變律】作用群胚 χ_grp(X // G) == |X|/|G|（如 Z_3 平凡作用=2/3, 1/6=BS_3）且範疇等價群胚基數嚴格不變=是
+
+
+── 模組五  Π_n-反射與高階語義封閉層級（Tarski 分層、初等包殼與六路大統一，T580–T585） ──
+[PASS] T580  【結構 5 · Tarski 對角不可定義性 vs 分層真值 Π_{n+1}-反射逃逸定理】窮舉 256 張未分層真值表 0 張逃脫說謊者矛盾；分層 Σ_n 真值於 κ=10 整包向下反射至見證舞台 β=4
+
+[PASS] T581  【結構 5 · Lévy Σ_n-初等子模型嚴格鏈與語義 Skolem 包殼閉包定理】V_{16} 上 ≺_{Σ_1}, ≺_{Σ_2}, ≺_{Σ_3} 初等對數 = [61, 51, 27] 嚴格遞降且遞移，Skolem 包殼滿足膨脹／單調／冪等三公理=是
+
+[PASS] T582  【計算泛化定理 · 高階型別語義封閉二維位移恆等式 SemSpec(r, m) == Refl(Π_{r+m})】橫跨 r∈{0,1,2}, m∈{1,2} 二維矩陣基數 = [15, 13, 13, 9, 9, 1] 並與 V_{12} 二階不可描述窮舉逐位元吻合=是
+
+[PASS] T583  【計算泛化定理 · 有限舞台宇宙對數語義視界定理 n_max(N) = ⌊log_2(N−1)⌋】橫跨 N=2..18 全檢無窮交集 ⋂Refl(Π_m)=∅，二進位門檻 N=[2,3,5,9,17] 視界精確命中 [0, 1, 2, 3, 4]
+
+[PASS] T584  【跨模組大綜合 · 六路反射—拓撲斯—黏合—良基桿—Mahlo—語義封閉全等主定理】於 V_8（基數 [3, 2, 0]）與 V_{17}（基數 [15, 13, 9, 1]）六大刻畫 100% 逐位元全等=是
+
+[PASS] T585  【全域公理與 Tarski–Gödel G2 語義誠實閉環】第 N+1 階語義封閉證成 Con(KPΠ_N)（|KPΠ_N|<_0|KPΠ_{N+1}|）=是；@axioms 審計（已檢核=2，殘餘=1）誠實保留自指真值與自身一致性為不可得殘餘=是
+
+
+── 演算法與生成器全集檢核（A146–A165） ──
+[PASS] A146  二維 Veblen 型超馬洛算子階層與超馬洛不動點核引擎（b18_std_hm_frame / b18_hyper_mahlo_op）
+
+[PASS] A147  序數遺址 Heyting 蘊涵與四類 Lawvere–Tierney 子拓撲斯核／駐留模態比較器（b18_sieve_heyting_imp / b18_lt_apply / b18_stat_inflation_modality）
+
+[PASS] A148  Streicher 宇宙層內部 Kripke–Joyal 強迫真值篩求解器（b18_stage_sieves / b18_kj_truth_sieve）
+
+[PASS] A149  群胚疊宇宙覆蓋下降與拓撲斯內部強收集反射審計器（b18_descent_and_collection_theorem）
+
+[PASS] A150  Alexandrov 具體層積／餘積與全域截面枚舉引擎（b18_min_opens / b18_const_sheaf / b18_sections_on_open / b18_global_sections）
+
+[PASS] A151  Freyd 黏合子物件分類器 Ω_G 真值表生成器與特徵態射雙射檢驗器（b18_glued_omega_table / b18_glued_classifier_bijection_check）
+
+[PASS] A152  黏合拓撲斯餘積正則截面過濾與高階反射存在見證提取器（b18_glued_terminal / b18_glued_coprod / b18_glued_global_sections_count）
+
+[PASS] A153  Artin 開閉子拓撲斯邊緣黏合重構器與黏合宇宙 NBE 正規化引擎（b18_artin_gluing_reconstruction_theorem / b18_glued_nbe_eval）
+
+[PASS] A154  分岔遺址內部可達性不動點 Acc_≺ 與建構性 TI／古典 WMP 分離檢驗器（b18_constructive_ti_vs_wmp_theorem）
+
+[PASS] A155  Gentzen–Schütte 累進跳躍泛函與六階證明論序數天花板排序引擎（b18_gentzen_jump_and_pto_ceiling_theorem）
+
+[PASS] A156  可數序數圖表雙向良基超限遞迴解算器與無守衛偽坍縮攔截器（b18_wf_transfinite_recursion_theorem / b18_impredicative_unguarded_descent_countermodel）
+
+[PASS] A157  Beklemishev 序數蟲 B17Od 轉譯演化器與單調桿歸納檢驗器（b18_worm_to_od / b18_worm_step / b18_worm_and_bar_induction_theorem）
+
+[PASS] A158  Bagaria 衍生拓撲空間生成器與孤立原子檢測器（b18_bagaria_topos_space / b18_isolated_mask）
+
+[PASS] A159  拓撲斯子空間 Cantor–Bendixson 超限導集剝離引擎（b18_cantor_bendixson_chain / b18_cantor_bendixson_mahlo_theorem）
+
+[PASS] A160  正則開集原子布林化計數與本質幾何態射伴隨三元組審計器（b18_top_interior / b18_subtopos_booleanization_and_geom_tower_theorem）
+
+[PASS] A161  有限群作用群胚建構器與 Baez–Dolan 有理同倫基數約分引擎（b18_make_groupoid / b18_action_groupoid_of_gset / b18_groupoid_baez_dolan_card）
+
+[PASS] A162  分層語義階層度分析與帶越界攔截之 Tarski 真值求值器（b18_sem_degree / b18_stratified_sem_eval）
+
+[PASS] A163  Lévy Σ_n-初等子模型判定器與語義 Skolem 包殼閉包引擎（b18_is_sigma_n_elem_sub / b18_semantic_skolem_hull）
+
+[PASS] A164  二維高階型別語義反射譜系與對數視界掃描引擎（b18_higher_order_sem_spectrum / b18_higher_sem_matrix_and_horizon_theorem）
+
+[PASS] A165  六路反射—拓撲斯—黏合—良基桿—Mahlo—語義封閉跨結構驗證器（b18_six_way_master_unification_theorem / b18_semantic_godel_honest_closure）
+
+

@@ -86,3 +86,23 @@ pub fn b_sh_bools(a : Array[Bool]) -> String {
   }
   s + "}"
 }
+
+///|
+/// 布林轉「是／否」（全倉報告統一單一實作，消除 report13–report18 重複副本）。
+pub fn b_sh_yn(b : Bool) -> String {
+  if b {
+    "是"
+  } else {
+    "否"
+  }
+}
+
+///|
+/// Int32 整數冪（全倉共用單一實作，消除 b7／b13／b14 三份重複副本）。
+pub fn b_sh_pow_i32(base : Int32, exp : Int32) -> Int32 {
+  let mut r = 1
+  for _ in 0..<exp {
+    r = r * base
+  }
+  r
+}

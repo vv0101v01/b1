@@ -101,15 +101,29 @@ pub fn b_sh_arr_eq(a, b) { @core.go_arr_eq(a, b) }
    - 序數圖表基本序列 `b17_od_fund_seq` 對 $\mathcal{K}_i(\alpha) = \emptyset$ 的高階基數種子採取一致穿透規則，使 $|\mathsf{KP}\Pi_N| \cap \Omega_1$ 全程零分支切換歸零；
    - 證明樹序數圖表指派採用 **Hessenberg 自然和 $\oplus$**（`b17_od_hess_add`），消除普通序數加法左吞沒漏洞，確保每步切消皆嚴格降低 `<_0` 序數圖表。
 
-## 七、驗收
+## 七、批次十八全倉深度減債、跨套件去重與自遞迴死碼清除
+
+1. **強化 `cmd/tools audit` 自遞迴死碼偵測（零誤判 `Type::method`）**：
+   - 原本 `cmd/tools/main.mbt` 把函式本體對自身的遞迴呼叫也算進引用次數，導致「只有自己呼叫自己、外部零呼叫」的自遞迴死碼漏網；
+   - 修正 `audit_cmd` 在 `fn_spans` 內排除小寫函式自呼叫（`!is_upper` 保守避開 `Type::method` 方法體內的同名結構體建構），立刻抓出並清除潛伏於 `foundation/b8/welling.mbt` 的自遞迴死碼 `b8reg_rank`（死碼 = 0）。
+2. **全倉短函式體（`len >= 25`）深度掃描與跨套件去重（消除 9 個重複／薄包裝函式）**：
+   - 在 `common/shared.mbt` 統一提供 `@common.b_sh_pow_i32(base, exp)` 與 `@common.b_sh_yn(b)`；
+   - 刪除 `foundation/b7/cp4.mbt`（`b7_pow_int32`）、`topos/b13/gal13.mbt`（`b13_pow_int`）、`topos/b14/cat.mbt`（`b14_ipow`）三份重複整數冪實作並統一改用 `@common.b_sh_pow_i32`；
+   - 刪除 `reports/report13.mbt`（`yn`）、`report14.mbt`（`b14r_yn`）、`report15.mbt`（`b15r_yn`）、`report16.mbt`（`b16r_yn`）四份重複 `"是"/"否"` 格式化函式並統一改用 `@common.b_sh_yn`（含 `report17.mbt` 與 `report18.mbt`）；
+   - 刪除 `foundation/b12/kpm.mbt`（`b12_sigma_same`）與 `topos/b15/g13.mbt`（`b15_arr_eq_i32`）兩個純委派薄包裝，直接呼叫 `@common.b_sh_arr_eq`；
+   - 實測全倉 **1,490 個函式**中，不僅 `dups`（`>= 120` 字元）重複群組為 **0**，連 `>= 25` 字元的短函式體重複群組亦降至 **0**！
+3. **新增 `topos/b18`（層級 20）無環橋接拓撲斯與高階證明論**：
+   - 同時重用 `@b9`（遺址覆蓋）、`@b10`（Čech $H^0$）、`@b13`（群胚疊）、`@b14`（空間拓撲、篩、鏈複形）、`@b16`（Mahlo / IIRD）與 `@b17`（$\Pi_n$-反射、Bagaria 衍生算子、Takeuti–Arai `B17Od`），零重複造輪子完成 `T556–T585` 與 `A146–A165`。
+
+## 八、驗收
 
 | 檢查 | 結果 |
 |---|---|
 | `moon fmt --check` | 通過 |
 | `moon check --deny-warn` | 0 error、0 warning |
-| `moon test` | **252 / 252** |
-| `moon run cmd/main` | **704** 行 `[PASS]`、0 行 `[FAIL]`（批次十七 `PASS = 50`） |
+| `moon test` | **258 / 258** |
+| `moon run cmd/main` | **754** 行 `[PASS]`、0 行 `[FAIL]`（批次十八 `PASS = 50`） |
 | `moon run cmd/synth --target native -- --deep` | `[ALL PHASES PASS]`（合成 **199** 組演算法與宇宙規格） |
 | `deps --check` / `qualify --check` | 0 漂移 |
-| `audit` | 死碼 0 |
-| `dups` | 重複 0（已掃描 1,434 函式） |
+| `audit`（含自遞迴死碼偵測） | **死碼 0** |
+| `dups`（及 `>= 25` 字元全倉掃描） | **重複 0**（已掃描 1,490 函式） |

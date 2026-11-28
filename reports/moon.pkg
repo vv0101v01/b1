@@ -18,6 +18,7 @@ import {
   "arena/langlands/topos/b13",
   "arena/langlands/topos/b14",
   "arena/langlands/topos/b15",
+  "arena/langlands/topos/b18",
   "arena/langlands/topos/b9",
   "moonbitlang/core/math",
 }

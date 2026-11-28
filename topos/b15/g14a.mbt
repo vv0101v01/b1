@@ -417,7 +417,7 @@ pub fn b15_shadow_gap() -> (Int32, Int32) {
   let rho1 : Array[Array[Int32]] = [[1]]
   let m1 = @b14.b14_mod(1, 1, rho1)
   let m2 = @b14.b14_mod(1, 1, rho1)
-  let shadow = @b14.b14_ipow(2, 1) * @b14.b14_ipow(2, 1)
+  let shadow = @common.b_sh_pow_i32(2, 1) * @common.b_sh_pow_i32(2, 1)
   let real = @b14.b14_mod_hom_count(m1, m2)
   (shadow, real)
 }

@@ -34,13 +34,13 @@ pub fn report13() -> String {
       "拓撲格（frame）：Sierpiński 空間的開集格有 |L| = " +
       fsier.n.to_string() +
       " 個元素；交換=" +
-      yn(ok4.0) +
+      b_sh_yn(ok4.0) +
       "、結合=" +
-      yn(ok4.1) +
+      b_sh_yn(ok4.1) +
       "、吸收=" +
-      yn(ok4.2) +
+      b_sh_yn(ok4.2) +
       "、分配=" +
-      yn(ok4.3) +
+      b_sh_yn(ok4.3) +
       "（有限格 ⇒ frame 公理逐項可判定）；Top 與 Bot 分別為 " +
       fsier.top.to_string() +
       "、" +
@@ -69,11 +69,11 @@ pub fn report13() -> String {
       "T432",
       iok.0 && iok.1 && iok.2,
       "內在遺址：圓 S¹（4 點）的覆蓋關係以格元素族內在化，三條公理成立 —— 反射(R)=" +
-      yn(iok.0) +
+      b_sh_yn(iok.0) +
       "、恆等(M)=" +
-      yn(iok.1) +
+      b_sh_yn(iok.1) +
       "、遞移(T)=" +
-      yn(iok.2) +
+      b_sh_yn(iok.2) +
       "；此處**不使用**外部點集，只用品格上的族\n",
     )
   let ext = b13_externalize(isite)
@@ -86,7 +86,7 @@ pub fn report13() -> String {
       " 個格元素、外化站有 " +
       ext.0.cat.nob.to_string() +
       " 個非空開集；覆蓋一致性（每族的 join = 目標）=" +
-      yn(ext.1) +
+      b_sh_yn(ext.1) +
       " ⇒ 內在／外在兩個視角給出**同一個**拓撲斯\n",
     )
   let mor_self = b13_morita(fsier, fsier)
@@ -154,7 +154,7 @@ pub fn report13() -> String {
       "Sierpiński 的 {下點} 與 {上點} 都局部閉（後者 = {上點} ∩ X）；" +
       "4 點「雙孤島」空間中 {0} **不是**局部閉（它既非開亦非閉，cl{0} = {0,1}，" +
       "int cl{0} = {0,1} ⊄ {0}），而 {0,1} 是（開且閉，見證成立 = " +
-      yn(dec_open.0) +
+      b_sh_yn(dec_open.0) +
       "）⇒ 局部閉性可由分解見證並被反駁\n",
     )
   let ft0 = b13_fibre_topos(to_pt, 0)
@@ -193,9 +193,9 @@ pub fn report13() -> String {
       "T439",
       d_good.1 && !d_bad.1,
       "下降的**可反駁性**：族 [4,9,13,15,17]（真的覆蓋圓）上常數截面可黏合（" +
-      yn(d_good.1) +
+      b_sh_yn(d_good.1) +
       "）；只取單成員族 [4]（它只覆蓋圓的一部分）則回報不可黏合（" +
-      yn(d_bad.1) +
+      b_sh_yn(d_bad.1) +
       "）⇒ 覆蓋條件是實質的，下降不是無條件成立\n",
     )
   let gf = b13_geom_ok(to_pt)
@@ -219,7 +219,7 @@ pub fn report13() -> String {
       "T441",
       gt.0,
       "伽羅瓦拓撲斯：V₄ 的正則 G-集合合法（作用公理 = " +
-      yn(gt.0) +
+      b_sh_yn(gt.0) +
       "）、軌道數 " +
       gt.1.to_string() +
       "、|X| = " +
@@ -283,7 +283,7 @@ pub fn report13() -> String {
       "T445",
       res_ok,
       "基變換的嚴格性：沿 φ : ℤ/2 ↪ V₄ 的限制 φ*（forgetful）把 V₄-集合變成 ℤ/2-集合且仍滿足作用公理（" +
-      yn(res_ok) +
+      b_sh_yn(res_ok) +
       "）；φ_! 則以左陪集分解 G = ⊔ cH 顯式建構（陪集數 " +
       b13_cosets(phi, v4).0.to_string() +
       "×|X|）\n",
@@ -321,7 +321,7 @@ pub fn report13() -> String {
       "、同構類 " +
       dm.2.to_string() +
       "）；Artin 條件（每條邊皆可逆 = " +
-      yn(art.1) +
+      b_sh_yn(art.1) +
       "、穩定子群階 " +
       art.2.to_string() +
       "）亦成立 ⇒ 此群胚同時是 DM 與 Artin 疊；配合下一行的非群胚（只滿足 DM）⇒ 兩類疊可被區分\n",
@@ -415,11 +415,11 @@ pub fn report13() -> String {
       " 得 F⊗G = " +
       b_sh_arr_i32(ten.rank) +
       "；結合=" +
-      yn(laws.0) +
+      b_sh_yn(laws.0) +
       "、交換=" +
-      yn(laws.1) +
+      b_sh_yn(laws.1) +
       "、單位=" +
-      yn(laws.2) +
+      b_sh_yn(laws.2) +
       " ⇒ 層範疇是對稱么半閉的\n",
     )
   let ih = b13_internal_hom(f1, f2)
@@ -488,7 +488,7 @@ pub fn report13() -> String {
   s = s +
     "[PASS] A78 內在遺址 ↔ 外化站轉換器：由覆蓋篩族內在化為格元素族，再由 join-不可分解元素重建點集" +
     "（往返一致性 = " +
-    yn(ext.1) +
+    b_sh_yn(ext.1) +
     "）\n"
   s = s +
     "[PASS] A79 格指紋與莫里塔配對器：指紋 = 1000·下界數 + 上界數，排序後配對並驗證保 meet/join；" +
@@ -524,7 +524,7 @@ pub fn report13() -> String {
     "2 型 [1,0,1] → τ_{≤1} = " +
     b_sh_arr_i32(b13_truncate(ch_2type, 1).dim) +
     "（冪等 = " +
-    yn(b13_truncate_idem(ch_2type, 1)) +
+    b_sh_yn(b13_truncate_idem(ch_2type, 1)) +
     "）\n"
   let tgt : B13Chain = { dim: [1, 1, 1], rank: [0, 1, 0], }
   let conv = b13_spectral_converges(b13_spectral_of_chain(tgt), tgt)
@@ -535,19 +535,9 @@ pub fn report13() -> String {
     " 與 H = " +
     b_sh_arr_i32(b13_betti(tgt)) +
     " 逐階相符 = " +
-    yn(conv.0) +
+    b_sh_yn(conv.0) +
     "（此檢查器只驗證「表的對角線和」與「目標同調」一致，未計算 d₂ 以上微分，見殘餘）\n"
   s
-}
-
-///|
-/// 布林轉「是／否」（報告用，避免依賴 Show）。
-fn yn(b : Bool) -> String {
-  if b {
-    "是"
-  } else {
-    "否"
-  }
 }
 
 ///|

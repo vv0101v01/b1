@@ -1,0 +1,116 @@
+///|
+/// batch18_wbtest.mbt — 批次十八白盒契約測試（涵蓋全部 5 大結構、T556–T585 與 A146–A165）。
+
+///|
+test "b18_mod1_hyper_mahlo_and_lt_universe_topos" {
+  let (strict_ok, alg_ok, pops) = @b18.b18_hyper_mahlo_hierarchy_theorem()
+  assert_true(strict_ok)
+  assert_true(alg_ok)
+  assert_eq(pops, [11, 10, 8, 4, 3, 2, 1])
+  let (lt_ok, meet_ok, non_idem, checks, _) = @b18.b18_lt_vs_stat_modality_theorem()
+  assert_true(lt_ok)
+  assert_true(meet_ok)
+  assert_true(non_idem)
+  assert_true(checks > 2000)
+  let (kj_ok, col_ok, id_n, dn_n) = @b18.b18_kj_forcing_and_booleanization_theorem()
+  assert_true(kj_ok)
+  assert_true(col_ok)
+  assert_eq(id_n, 13)
+  assert_eq(dn_n, 2)
+  let (desc_ok, coll_ok, isos, _) = @b18.b18_descent_and_collection_theorem()
+  assert_true(desc_ok)
+  assert_true(coll_ok)
+  assert_eq(isos, 2)
+}
+
+///|
+test "b18_mod2_global_section_gluing_scone_and_artin" {
+  let (om_ok, cards, sub_c, hom_c) = @b18.b18_glued_classifier_bijection_check()
+  assert_true(om_ok)
+  assert_eq(cards, [3, 4, 5, 5])
+  assert_eq(sub_c, hom_c)
+  let (lim_ok, dp_ok, raw_c, gl_c, wits) = @b18.b18_gluing_limits_dp_and_mahlo_witness_theorem()
+  assert_true(lim_ok)
+  assert_true(dp_ok)
+  assert_eq(raw_c, 4)
+  assert_eq(gl_c, 2)
+  assert_eq(wits, [4, 10])
+  let (art_ok, sh_t, gl_t) = @b18.b18_artin_gluing_reconstruction_theorem()
+  assert_true(art_ok)
+  assert_eq(sh_t, gl_t)
+  let (nbe_ok, stuck_ok, vals, rej) = @b18.b18_glued_canonicity_theorem()
+  assert_true(nbe_ok)
+  assert_true(stuck_ok)
+  assert_eq(vals, [2, 4, 10, 11, 5])
+  assert_eq(rej, 4)
+}
+
+///|
+test "b18_mod3_collapsing_ordinals_wf_ti_and_worms" {
+  let (ti_ok, wmp_fail, dn_wmp, cnt) = @b18.b18_constructive_ti_vs_wmp_theorem()
+  assert_true(ti_ok)
+  assert_true(wmp_fail)
+  assert_true(dn_wmp)
+  assert_true(cnt > 100)
+  let (jmp_ok, lad_ok, lbls) = @b18.b18_gentzen_jump_and_pto_ceiling_theorem()
+  assert_true(jmp_ok)
+  assert_true(lad_ok)
+  assert_eq(lbls.length(), 6)
+  let (uniq_ok, sz, _) = @b18.b18_wf_transfinite_recursion_theorem()
+  assert_true(uniq_ok)
+  assert_true(sz > 20)
+  let (hd_ok, blk_ok, blk_n) = @b18.b18_impredicative_unguarded_descent_countermodel()
+  assert_true(hd_ok)
+  assert_true(blk_ok)
+  assert_eq(blk_n, 4)
+  let (worm_ok, bar_ok, steps) = @b18.b18_worm_and_bar_induction_theorem()
+  assert_true(worm_ok)
+  assert_true(bar_ok)
+  assert_eq(steps.length(), 4)
+}
+
+///|
+test "b18_mod4_mahlo_topos_landscape_cb_and_groupoids" {
+  let (sob_ok, ref_ok, dual_ok, open_cnts) = @b18.b18_bagaria_topos_duality_theorem()
+  assert_true(sob_ok)
+  assert_true(ref_ok)
+  assert_true(dual_ok)
+  assert_eq(open_cnts[3], 256)
+  let (cb_ok, cb_pops) = @b18.b18_cantor_bendixson_mahlo_theorem()
+  assert_true(cb_ok)
+  assert_eq(cb_pops[0], 11)
+  let (bool_ok, geom_ok, _, h0s) = @b18.b18_subtopos_booleanization_and_geom_tower_theorem()
+  assert_true(bool_ok)
+  assert_true(geom_ok)
+  assert_eq(h0s[3], 8)
+  let (post_ok, univ_ok, cards) = @b18.b18_infty_postnikov_and_univalent_card_theorem()
+  assert_true(post_ok)
+  assert_true(univ_ok)
+  assert_eq(cards[0], (2, 3))
+  assert_eq(cards[2], (1, 6))
+}
+
+///|
+test "b18_mod5_pi_n_semantic_closure_and_six_way_unification" {
+  let (t_blk, s_esc, tbls, beta) = @b18.b18_tarski_vs_stratified_reflection_theorem()
+  assert_true(t_blk)
+  assert_true(s_esc)
+  assert_eq(tbls, 256)
+  assert_eq(beta, 4)
+  let (levy_ok, hull_ok, cnts) = @b18.b18_levy_elementary_hull_theorem()
+  assert_true(levy_ok)
+  assert_true(hull_ok)
+  assert_true(cnts[0] > cnts[1] && cnts[1] > cnts[2])
+  let (sh_ok, hor_ok, _, hors) = @b18.b18_higher_sem_matrix_and_horizon_theorem()
+  assert_true(sh_ok)
+  assert_true(hor_ok)
+  assert_eq(hors, [0, 1, 2, 3, 4])
+  let (six_ok, _, v17_six) = @b18.b18_six_way_master_unification_theorem()
+  assert_true(six_ok)
+  assert_eq(v17_six, [15, 13, 9, 1])
+  let (g2_ok, con_ok, chk, res) = @b18.b18_semantic_godel_honest_closure()
+  assert_true(g2_ok)
+  assert_true(con_ok)
+  assert_eq(chk, 2)
+  assert_eq(res, 1)
+}

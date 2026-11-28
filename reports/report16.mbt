@@ -8,15 +8,6 @@
 ///   * 自主演算法合成與超優化戰役（`b16_cegis_synthesize` / `b16_synth_ocf_guided` / `b16_frontier_split_count_i64` / `b16_synth_optimal_iird`）
 
 ///|
-fn b16r_yn(ok : Bool) -> String {
-  if ok {
-    "是"
-  } else {
-    "否"
-  }
-}
-
-///|
 /// 產生批次十六完整報告字串（PASS = 48，FAIL = 0）。
 pub fn report16() -> String {
   let fr = @b16.b16_std_frame()
@@ -35,11 +26,11 @@ pub fn report16() -> String {
       "T498",
       join_ok && mono_ok && ns_ok && meet_fail > 0 && flt_gap > 0,
       "【結構 6 · Mahlo 駐留算子代數律】於 9 節點序數骨架（2^9 = 512 子集、262,144 對配對）完全窮舉：M(∅)=∅ 與保並同態 M(X∪Y)=M(X)∪M(Y) 全真=" +
-      b16r_yn(join_ok) +
+      b_sh_yn(join_ok) +
       "、單調與次交集全真=" +
-      b16r_yn(mono_ok) +
+      b_sh_yn(mono_ok) +
       "、非駐留理想商 P(κ)/NS 不變性=" +
-      b16r_yn(ns_ok) +
+      b_sh_yn(ns_ok) +
       "；互斥駐留分裂致交集分配失效配對數 = " +
       meet_fail.to_string() +
       "；Club(8) ⊊ ClubFilter(8) 差集見證數 = " +
@@ -51,7 +42,7 @@ pub fn report16() -> String {
       "T499",
       lob_ok,
       "【計算泛化定理 · Mahlo 算子的 Löb 反自反不動點律】因 α ∈ M(X) 僅依賴嚴格前段 X ∩ α，512 個子集逐一檢核 X ⊆ M(X) ⟺ X = ∅ 全成立=" +
-      b16r_yn(lob_ok) +
+      b_sh_yn(lob_ok) +
       " ⇒ ∅ 為唯一後不動點\n",
     )
   let (club_inter, red_fo, red_so, red_parts) = @b16.b16_stat_reflect_red_theorem(
@@ -62,13 +53,13 @@ pub fn report16() -> String {
       "T500",
       club_inter && red_fo && red_so && red_parts == 6561,
       "【新增結構 · Mahlo 駐留反射紅】Club 有限交封閉律=" +
-      b16r_yn(club_inter) +
+      b_sh_yn(club_inter) +
       "；窮舉 κ=8 以下全部 " +
       red_parts.to_string() +
       " 組互斥紅藍染色 (R,B)：一階單色駐留反射嚴格良基降階（0 < α < κ）全真=" +
-      b16r_yn(red_fo) +
+      b_sh_yn(red_fo) +
       "，二階駐留反射紅（8 ∈ M(M(R∪B)) ⟺ 單一獲勝色反射軌跡 M(S_{c*}) 在 8 中駐留）全真=" +
-      b16r_yn(red_so) +
+      b_sh_yn(red_so) +
       "\n",
     )
   let (strict_ch, ch_pops, sing_trap) = @b16.b16_transfinite_chain_check(fr)
@@ -80,11 +71,11 @@ pub fn report16() -> String {
       "【結構 7 · 超限迭代 Mahlo 算子與奇異極限陷阱】M^0..M^4(Reg) 基數鏈 = " +
       @common.b_sh_arr_i32(ch_pops) +
       " 嚴格遞降至 M^ω = ∅=" +
-      b16r_yn(strict_ch) +
+      b_sh_yn(strict_ch) +
       "，各節點秩 ρ = " +
       @common.b_sh_arr_i32(rk_vec) +
       "；奇異極限節點 7（cf = ω）因非正則故 7 ∉ M^1=" +
-      b16r_yn(sing_trap) +
+      b_sh_yn(sing_trap) +
       "\n",
     )
   let (diag_ok, diag_pts, strata_stat, strata_pops) = @b16.b16_diag_mahlo_check(
@@ -97,11 +88,11 @@ pub fn report16() -> String {
       "【結構 8 · 對角 Mahlo 算子 M^Δ】以前驅正則點秩 ρ(γ)+1 為內稟對角指標，M^Δ(Reg) 精確篩出首枚里程碑 " +
       @common.b_sh_arr_i32(diag_pts) +
       "=" +
-      b16r_yn(diag_ok) +
+      b_sh_yn(diag_ok) +
       "，且頂點 8 同時駐留捕獲三層互斥純 k-Mahlo 集 " +
       @common.b_sh_arr_i32(strata_pops) +
       "=" +
-      b16r_yn(strata_stat) +
+      b_sh_yn(strata_stat) +
       "\n",
     )
   let (cat_cnts, cat_conv, rfp_equiv, evasion) = @b16.b16_reg_fixpoint_theorem(
@@ -114,9 +105,9 @@ pub fn report16() -> String {
       "【結構 9 · 正則閉合不動點性質與 Catalan 定理】{0..m-1} 上單調膨脹映射數（m=1..6）實測為 " +
       @common.b_sh_arr_i32(cat_cnts) +
       " = Catalan 數 C_m，冪等收斂=" +
-      b16r_yn(cat_conv) +
+      b_sh_yn(cat_conv) +
       "；與 α ∈ M(Reg) 逐點全等=" +
-      b16r_yn(rfp_equiv) +
+      b_sh_yn(rfp_equiv) +
       "（非 Mahlo 不可達點 α=2 逃逸見證數 = " +
       evasion.to_string() +
       "）\n",
@@ -131,11 +122,11 @@ pub fn report16() -> String {
       "【結構 10 · Fodor 壓縮引理與不可達強化】窮舉 K=6 上 " +
       fod_checked.to_string() +
       " 組驗證 △ C_β == K\\S 零例外=" +
-      b16r_yn(fod_diag) +
+      b_sh_yn(fod_diag) +
       "；強極限指數區（2^{β₀} < |core|）100% 壓出多點常值子集纖維=" +
-      b16r_yn(fod_inacc_ok) +
+      b_sh_yn(fod_inacc_ok) +
       "，失效點（2² ≥ 3）顯式構造單射反例=" +
-      b16r_yn(fod_cex_ok) +
+      b_sh_yn(fod_cex_ok) +
       "\n",
     )
 
@@ -152,7 +143,7 @@ pub fn report16() -> String {
       " 個標準 OCF+CNF 記號，窮舉全部 " +
       ocf_triples.to_string() +
       " 組三元組驗證嚴格全序（反自反／反對稱／遞移）與左吸收非交換加法（1+ω=ω < ω+1、Ω₁+M=M < M+Ω₁）全成立=" +
-      b16r_yn(ocf_ord_ok) +
+      b_sh_yn(ocf_ord_ok) +
       "\n",
     )
   s = s +
@@ -160,7 +151,7 @@ pub fn report16() -> String {
       "T506",
       ocf_std_ok,
       "【新增結構 · Buchholz 雙層坍縮包標準性與無冗餘單射律】精確放行 ε₀、ζ₀、ψ_M(M)、ψ_{Ω₁}(M) 與 PTO(KPM) = ψ_{Ω₁}(ω^{M+1})，並攔截偽二次坍縮 ψ_M(ψ_M(M)) 與 ψ_{Ω₁}(ψ_{Ω₁}(M))=" +
-      b16r_yn(ocf_std_ok) +
+      b_sh_yn(ocf_std_ok) +
       "\n",
     )
   s = s +
@@ -170,7 +161,7 @@ pub fn report16() -> String {
       "【新增結構 · OCF 基本序列單調夾擠與 Hardy 良基遞降終止】ψ_M(M)[n]、ψ_{Ω₁}(M)[n]、PTO(KPM)[n] 步步保持標準性且 λ[0]<λ[1]<λ[2]<λ[3]<λ，可數高階序數經 " +
       ocf_steps.to_string() +
       " 步嚴格遞降歸零=" +
-      b16r_yn(ocf_fund_ok) +
+      b_sh_yn(ocf_fund_ok) +
       "\n",
     )
 
@@ -183,15 +174,15 @@ pub fn report16() -> String {
       "T508",
       ext_cl && ext_el && ext_st,
       "【結構 11 · 外部 Mahlo 小宇宙 (U_F, T_F)】對外部族算子 F 封閉=" +
-      b16r_yn(ext_cl) +
+      b_sh_yn(ext_cl) +
       "、結構消去 rec_{U_F} 高度遞減終止=" +
-      b16r_yn(ext_el) +
+      b_sh_yn(ext_el) +
       "；層級分離 U_{F₁} 最大基數 " +
       ext_m1.to_string() +
       " < U_{F₂} 最大基數 " +
       ext_m2.to_string() +
       "=" +
-      b16r_yn(ext_st) +
+      b_sh_yn(ext_st) +
       "\n",
     )
   let (iird_ok, iird_specs, iird_nodes, iird_cata_ok, iird_rej_bad) = @b16.b16_iird_ext_mahlo_theorem()
@@ -204,9 +195,9 @@ pub fn report16() -> String {
       " 組異質索引 IIRD（共 " +
       iird_nodes.to_string() +
       " 個索引節點，Tarski 解碼零殘差且 |U_γ(i)| < |M_ext|）=" +
-      b16r_yn(iird_ok) +
+      b_sh_yn(iird_ok) +
       "，初始代數摺疊 cata 同態終止=" +
-      b16r_yn(iird_cata_ok) +
+      b_sh_yn(iird_cata_ok) +
       "\n",
     )
   let (int_ok, int_subs, int_lifted, int_zero_res) = @b16.b16_int_mahlo_theorem()
@@ -219,7 +210,7 @@ pub fn report16() -> String {
       " 個子宇宙、對全部 " +
       int_lifted.to_string() +
       " 個提升成員驗證嚴格 Tarski 反射等式 T_M(inj_F(c)) == T_F(c) 零殘差=" +
-      b16r_yn(int_zero_res) +
+      b_sh_yn(int_zero_res) +
       "\n",
     )
   let (aut_rej, aut_wf, aut_dom, aut_tower) = @b16.b16_aut_mahlo_theorem()
@@ -228,11 +219,11 @@ pub fn report16() -> String {
       "T511",
       aut_rej && aut_wf && aut_dom,
       "【結構 15 · 自主 Mahlo 宇宙 M_aut】Kahn 拓撲秩拒絕自環與 3-循環=" +
-      b16r_yn(aut_rej) +
+      b_sh_yn(aut_rej) +
       "；自舉 6 階超 Mahlo 強度序型塔 = " +
       @common.b_sh_arr_i32(aut_tower) +
       " 超越固定 n-Mahlo（95 > 52）=" +
-      b16r_yn(aut_dom) +
+      b_sh_yn(aut_dom) +
       "\n",
     )
   let (em_kl, em_local, em_closed_cnt) = @b16.b16_em_axiomatic_theorem()
@@ -241,11 +232,11 @@ pub fn report16() -> String {
       "T512",
       em_kl && em_local && em_closed_cnt > 0,
       "【結構 17 · 顯式數學局部封閉 T₀(M)】Kleene 偏等式等價關係成立=" +
-      b16r_yn(em_kl) +
+      b_sh_yn(em_kl) +
       "；無需反單調全域前提，偏算子 f_partial 之局部內稟封閉候選共 " +
       em_closed_cnt.to_string() +
       " 個且交集精確收斂至最小封閉子宇宙 {0,1,2,3}（遮罩 15）=" +
-      b16r_yn(em_local) +
+      b_sh_yn(em_local) +
       "\n",
     )
   let (pre_frz, pre_mono, pre_sound, pre_cnt) = @b16.b16_pre_universe_theorem()
@@ -256,11 +247,11 @@ pub fn report16() -> String {
       "【結構 18 · 嚴格獨立預宇宙閉包 Indpt-pre】橫跨 " +
       pre_cnt.to_string() +
       " 組 (a, f, v ⊆ v') 完全窮舉：Indpt 門控生成器 Some(u) 凍結零反例=" +
-      b16r_yn(pre_frz) +
+      b_sh_yn(pre_frz) +
       "、單調持久零反例=" +
-      b16r_yn(pre_mono) +
+      b_sh_yn(pre_mono) +
       "、100% 局部封閉且將非獨立輸入攔截為 None（零洩漏）=" +
-      b16r_yn(pre_sound) +
+      b_sh_yn(pre_sound) +
       "\n",
     )
   let (ep_conv, ep_kt, ep_part, ep_dual, m_ep_mask, ep_szs) = @b16.b16_ep_mahlo_theorem()
@@ -271,9 +262,9 @@ pub fn report16() -> String {
       "【結構 16 · 擴展直謂 Mahlo 宇宙 M_EP】由 ∅ 單調收斂至遮罩 " +
       m_ep_mask.to_string() +
       "，與全部 256 候選之後不動點交集逐位元相等（Knaster–Tarski 最小性）=" +
-      b16r_yn(ep_kt) +
+      b_sh_yn(ep_kt) +
       "，並吸納局部獨立偏算子碼 5、排除發散碼 7=" +
-      b16r_yn(ep_part) +
+      b_sh_yn(ep_part) +
       "\n",
     )
   s = s +
@@ -283,7 +274,7 @@ pub fn report16() -> String {
       "【計算導出對偶定理 · Dybjer–Setzer 顯式數學 ↔ 類型論轉譯】顯式數學獨立預宇宙族基數 " +
       @common.b_sh_arr_i32(ep_szs) +
       " 與轉譯後 MLTT 內部子宇宙代碼解碼值逐項雙射相等=" +
-      b16r_yn(ep_dual) +
+      b_sh_yn(ep_dual) +
       "\n",
     )
 
@@ -300,11 +291,11 @@ pub fn report16() -> String {
       "、Π(Fin(3),[2,3,4]) = " +
       ir_p.to_string() +
       " 同時解碼良基=" +
-      b16r_yn(ir_wf) +
+      b_sh_yn(ir_wf) +
       "、錯分支偽語法樹攔截=" +
-      b16r_yn(ir_rej) +
+      b_sh_yn(ir_rej) +
       "、外部 IR_F 與擴展直謂 IIRD_EP 嚴格正性望遠鏡檢定全過=" +
-      b16r_yn(pos_ext && pos_ep) +
+      b_sh_yn(pos_ext && pos_ep) +
       "\n",
     )
   let (d0_abs, s1_up, p1_dn, nt_brk, hf_pairs) = @b16.b16_levy_persistence_theorem()
@@ -315,13 +306,13 @@ pub fn report16() -> String {
       "【結構 20 基礎 · Lévy 量詞持久性】於 HF 遞移子模型全部 " +
       hf_pairs.to_string() +
       " 對嵌套 M ⊆ N 上：Δ₀ 雙向絕對=" +
-      b16r_yn(d0_abs) +
+      b_sh_yn(d0_abs) +
       "、Σ₁ 向上持久=" +
-      b16r_yn(s1_up) +
+      b_sh_yn(s1_up) +
       "、Π₁ 向下持久=" +
-      b16r_yn(p1_dn) +
+      b_sh_yn(p1_dn) +
       "、非遞移集 {0,2} 破壞絕對性=" +
-      b16r_yn(nt_brk) +
+      b_sh_yn(nt_brk) +
       "\n",
     )
   let (pi_f_ok, pi_rks, pi_tw_ok, rm2_pops, rm3_m) = @b16.b16_pi_reflect_theorem()
@@ -332,13 +323,13 @@ pub fn report16() -> String {
       "【結構 20 核心 · Π-反射宇宙與 Rathjen 降階定理】自動算出 N=1..5 時「V ∈ RM_N」之 Π-階為 " +
       @common.b_sh_arr_i32(pi_rks) +
       "=" +
-      b16r_yn(pi_f_ok) +
+      b_sh_yn(pi_f_ok) +
       "；8 層塔上 RM₂¹..RM₂⁴ 人口 = " +
       @common.b_sh_arr_i32(rm2_pops) +
       "，唯一 Π₃-反射層（遮罩 " +
       rm3_m.to_string() +
       "）蘊含全部 RM₂^k 且嚴格強於 2-階遞歸 Mahlo=" +
-      b16r_yn(pi_tw_ok) +
+      b_sh_yn(pi_tw_ok) +
       "\n",
     )
   let (eq5_ok, eq5_vec) = @b16.b16_five_way_equivalence(fr)
@@ -349,7 +340,7 @@ pub fn report16() -> String {
       "【跨模組綜合 I · 五種一致 Mahlo 刻畫全等定理】駐留 M(Reg)、Mahlo 駐留反射紅、Catalan 不動點、Fodor 壓縮、RM₂(Reg) 反射在 9 節點上逐位元全等 = " +
       @common.b_sh_bools(eq5_vec) +
       "（全等=" +
-      b16r_yn(eq5_ok) +
+      b_sh_yn(eq5_ok) +
       "）\n",
     )
   let (land_ok, profiles) = @b16.b16_universe_landscape()
@@ -361,7 +352,7 @@ pub fn report16() -> String {
       "【跨模組綜合 II · 十大一致強正規化 Mahlo 宇宙與 OCF 譜系】全部 10 個系統 100% 強正規化（零負向悖論奇點），強度秩單調序列 = " +
       @common.b_sh_arr_i32(ranks_10) +
       "（其中 8 個具由下而上構造生成器）=" +
-      b16r_yn(land_ok) +
+      b_sh_yn(land_ok) +
       "\n",
     )
   let (zfc_fin, ga2_ok, g2_ok) = @b16.b16_honesty_closure_check()
@@ -370,11 +361,11 @@ pub fn report16() -> String {
       "T521",
       zfc_fin && ga2_ok && g2_ok,
       "【誠實性閉環 · 對齊全域公理 GA-2 與哥德爾 G2】真有限 ZFC 骨架（Lim = ∅）上駐留算子與駐留反射紅全數退化為空=" +
-      b16r_yn(zfc_fin) +
+      b_sh_yn(zfc_fin) +
       "，與 axioms GA-2 殘餘完全一致=" +
-      b16r_yn(ga2_ok) +
+      b_sh_yn(ga2_ok) +
       "，且一致高階系統仍受 G2 約束無法自證 Con=" +
-      b16r_yn(g2_ok) +
+      b_sh_yn(g2_ok) +
       "\n",
     )
 
@@ -393,9 +384,9 @@ pub fn report16() -> String {
       " 壓縮至商集=" +
       cegis_kept.to_string() +
       "）=" +
-      b16r_yn(cegis_ok) +
+      b_sh_yn(cegis_ok) +
       "；布林快速冪 (K_1)^k 與迭代 M^k 全域一致=" +
-      b16r_yn(mat_fast_ok) +
+      b_sh_yn(mat_fast_ok) +
       "\n",
     )
   let (ocf_syn_ok, f_aut, f_split, f_cat, ocf_classes) = @b16.b16_ocf_guided_synth_theorem()
@@ -412,7 +403,7 @@ pub fn report16() -> String {
       "（商集等價類=" +
       ocf_classes.to_string() +
       "，外推全真）=" +
-      b16r_yn(ocf_syn_ok) +
+      b_sh_yn(ocf_syn_ok) +
       "\n",
     )
   let (fa_ok, dp9, dp12, dp24, w24) = @b16.b16_frontier_automaton_theorem()
@@ -429,7 +420,7 @@ pub fn report16() -> String {
       "）瞬間算出精確值 " +
       dp24.to_string() +
       "=" +
-      b16r_yn(fa_ok) +
+      b_sh_yn(fa_ok) +
       "\n",
     )
   let (iird_syn_ok, iird_tested, iird_scc, iird_peak, iird_saved) = @b16.b16_synth_optimal_iird(
@@ -448,7 +439,7 @@ pub fn report16() -> String {
       "，DAG 記憶化節省遍歷節點=" +
       iird_saved.to_string() +
       "）=" +
-      b16r_yn(iird_syn_ok) +
+      b_sh_yn(iird_syn_ok) +
       "\n",
     )
 

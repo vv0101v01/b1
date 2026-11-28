@@ -32,13 +32,13 @@ pub fn report17() -> String {
       "T526",
       flt_norm && sep_raw,
       "【結構 1 · Club 濾子對角交正規性與有界核分離定理】正則點對角交 △_{β<α} C_β ⊇ C*(α) 恆屬 ClubFilter(α)=" +
-      b16r_yn(flt_norm) +
+      b_sh_yn(flt_norm) +
       "；有界共尾核分離見證（C*(8)=" +
       c8_m.to_string() +
       ", △C_β=" +
       diag_sp.to_string() +
       " ∈ ClubFilter(8)\\Club(8)）=" +
-      b16r_yn(sep_raw) +
+      b_sh_yn(sep_raw) +
       "\n",
     )
   s = s +
@@ -46,11 +46,11 @@ pub fn report17() -> String {
       "T527",
       md_alg && md_chain,
       "【結構 1 · 內稟超對角 Mahlo 算子 M^Δ(X) 代數與嚴格階層律】於 12 節點骨架（2^12 = 4,096 子集）窮舉單調性、次交集與 Löb 反自反不動點律（X ⊆ M^Δ(X) ⟺ X=∅）=" +
-      b16r_yn(md_alg) +
+      b_sh_yn(md_alg) +
       "；階層基數鏈 [|M^0|,|M^1|,|M^2|,|M^Δ|,|M^great|] = " +
       @common.b_sh_arr_i32(md_pops) +
       " 嚴格分離=" +
-      b16r_yn(md_chain) +
+      b_sh_yn(md_chain) +
       "\n",
     )
   let (spec_strict, univ_self, bridge_ok, sub_cnt, spec_cnts) = @b17.b17_pi_indesc_spectrum_theorem(
@@ -63,7 +63,7 @@ pub fn report17() -> String {
       "【結構 2 · 可容許與 Π_n-反射嚴格階層定理】可構成層 L_0..L_11 上 Lim ⊃neq Adm(KPω) ⊃neq Refl(Π_2) ⊃neq Refl(Π_3) ⊃neq Refl(Π_4)=∅（[|Lim|,|Adm|,|Π_2|,|Π_3|,|Π^1_2|] = " +
       @common.b_sh_arr_i32(spec_cnts) +
       "）全真=" +
-      b16r_yn(spec_strict) +
+      b_sh_yn(spec_strict) +
       "\n",
     )
   s = s +
@@ -71,7 +71,7 @@ pub fn report17() -> String {
       "T529",
       univ_self,
       "【計算泛化定理 · 萬有自我反射語句 Φ_{Refl_n} 雙向特徵定理】Φ_{Refl_n} 屬純 Π_{n+1} 語句且 L_κ ⊨ Φ_{Refl_n} ⟺ κ ∈ Refl(Π_n)：既迫使 Π_{n+1} 點下方駐留反射（κ=10 提取見證 β=4），又於首枚點（μ_1=2, μ_2=4）構成證偽高一階反射之精確負見證=" +
-      b16r_yn(univ_self) +
+      b_sh_yn(univ_self) +
       "\n",
     )
   s = s +
@@ -81,7 +81,7 @@ pub fn report17() -> String {
       "【結構 2 · 二階 Π^1_1 / Π^1_2-不可描述與 Richter–Aczel 橋樑定理】窮舉 " +
       sub_cnt.to_string() +
       " 組二階子集參數 X ⊆ α：Π^1_1-不可描述與遞歸 Mahlo / M^1(Reg) 逐位元全等，且 Π^1_2 嚴格強於 Π^1_1=" +
-      b16r_yn(bridge_ok) +
+      b_sh_yn(bridge_ok) +
       "\n",
     )
 
@@ -96,7 +96,7 @@ pub fn report17() -> String {
       "【結構 3 · Π_n-反射序數坍縮瀑布與包殼單射律】四階反射瀑布 Ξ_4 → ψ_{Ξ_4} → ψ_{Ξ_3} → ψ_{Ξ_2} → ψ_{Ω_1} 反射度同步降階 = " +
       @common.b_sh_arr_i32(pc_degs) +
       "，且 C_κ(α) 包殼精確攔截非直謂項 ψ_{Ω_1}(ψ_{Ω_1}(Ξ_2))=" +
-      b16r_yn(pc_casc_ok && pc_hull_ok) +
+      b_sh_yn(pc_casc_ok && pc_hull_ok) +
       "\n",
     )
   s = s +
@@ -104,7 +104,7 @@ pub fn report17() -> String {
       "T532",
       pc_thin_ok,
       "【結構 3 · Rathjen–Stegert 稀疏化坍縮區間不交分割律】鍵結坍縮 ψ_{ψ_{Ξ_3}(β)}(α) 嚴格嵌於 (Ξ_2, ψ_{Ξ_3}(β)) 且不同屋頂區間兩兩不交全序=" +
-      b16r_yn(pc_thin_ok) +
+      b_sh_yn(pc_thin_ok) +
       "\n",
     )
   let (kura_ok, topo_lob_ok, bag_refl_ok, topo_checks) = @b17.b17_glp_modal_audit(
@@ -117,11 +117,11 @@ pub fn report17() -> String {
       "【結構 7 · Bagaria 序數衍生拓撲與多模態 GLP^+ 反射律】橫跨 d_0..d_3 共 " +
       topo_checks.to_string() +
       " 組子集審計：Kuratowski 閉包四公理=" +
-      b16r_yn(kura_ok) +
+      b_sh_yn(kura_ok) +
       "、Löb 傳遞律 d_m(d_m(A))⊆d_m(A)=" +
-      b16r_yn(topo_lob_ok) +
+      b_sh_yn(topo_lob_ok) +
       "、Bagaria 駐留反射律 d_{m+1}(A)⊆d_m(d_m(A))=" +
-      b16r_yn(bag_refl_ok) +
+      b_sh_yn(bag_refl_ok) +
       "\n",
     )
   let (gap_ok, tight_ok, dy_mins) = @b17.b17_dyadic_threshold_theorem()
@@ -132,7 +132,7 @@ pub fn report17() -> String {
       "【計算泛化定理 · 有限衍生拓撲二進位跨距與基數下界定理】由 R_{m+1} ⊆ R_m ∘ R_m 導出普適下界 β ∈ R_m[α] ⟹ α−β ≥ 2^m（min d_m(V) ≥ 2^m），於 V_{17} 極值骨架精確命中首項序列 " +
       @common.b_sh_arr_i32(dy_mins) +
       " 且 d_4(V_{16})=∅=" +
-      b16r_yn(gap_ok && tight_ok) +
+      b_sh_yn(gap_ok && tight_ok) +
       "\n",
     )
   let neg_w = @b17.b17_topo_negative_witness_theorem(fr)
@@ -143,13 +143,13 @@ pub fn report17() -> String {
       "【雙重負見證定理 · 奇異共尾分裂與 Beklemishev 有限 Kripke 不完備性】(1) 奇異極限 α=" +
       neg_w.singular_alpha.to_string() +
       " 不交閉集擊穿未過濾 d_1 可加性=" +
-      b16r_yn(neg_w.additivity_broken) +
+      b_sh_yn(neg_w.additivity_broken) +
       "；(2) 反自反框架單點集 A={" +
       neg_w.beklemishev_singleton_beta.to_string() +
       "} 於 α=" +
       neg_w.beklemishev_alpha.to_string() +
       " 證偽完整 GLP 公理 ⟨1⟩A→[2]⟨1⟩A=" +
-      b16r_yn(neg_w.full_glp_refuted) +
+      b_sh_yn(neg_w.full_glp_refuted) +
       "\n",
     )
 
@@ -162,7 +162,7 @@ pub fn report17() -> String {
       "T536",
       em_quot_ok,
       "【結構 4 · 顯式數學內涵命名 vs 外延商同態定理】外延算子系統商圖 G_U/≡_ext 具確定性同態，而讀取內涵碼算子於同外延異名對 (1,2) 產生外延分裂=" +
-      b16r_yn(em_quot_ok) +
+      b_sh_yn(em_quot_ok) +
       "\n",
     )
   s = s +
@@ -176,7 +176,7 @@ pub fn report17() -> String {
       " 個 SCC（最大環大小=" +
       em_max_scc.to_string() +
       "）且凝聚圖嚴格無環=" +
-      b16r_yn(em_conf_ok) +
+      b_sh_yn(em_conf_ok) +
       "\n",
     )
   let (dep_strat_ok, dep_loops_ok, dep_rks, gir_cyc, mut_cyc) = @b17.b17_decode_dep_schema_theorem()
@@ -191,7 +191,7 @@ pub fn report17() -> String {
       " 與二元互遞歸解碼迴路 " +
       @common.b_sh_arr_i32(mut_cyc) +
       "=" +
-      b16r_yn(dep_strat_ok && dep_loops_ok) +
+      b_sh_yn(dep_strat_ok && dep_loops_ok) +
       "\n",
     )
   s = s +
@@ -199,7 +199,7 @@ pub fn report17() -> String {
       "T539",
       dep_strat_ok,
       "【結構 5 · 依賴族解碼纖維嚴格秩遞增律】對一切良基族代碼 m(a,f)，恆滿足 rk(m(a,f)) > max({rk(a)} ∪ {rk(f(x)) : x ∈ T(a)})=" +
-      b16r_yn(dep_strat_ok) +
+      b_sh_yn(dep_strat_ok) +
       "\n",
     )
   let (ep_t0_ok, ep_diag_ok, ep_rej, ep_certs) = @b17.b17_ext_pred_em_mahlo_gen()
@@ -221,7 +221,7 @@ pub fn report17() -> String {
       "【結構 6 · EM_EP(M) 對角自應用外部升階消解律】對角組合子鏈自動展開為嚴格升階外部憑證 stage = [1, 2, 3, 4]（載體規模鏈 = " +
       @common.b_sh_arr_i32(ep_pops) +
       "），徹底消除內部非直謂自指=" +
-      b16r_yn(ep_diag_ok) +
+      b_sh_yn(ep_diag_ok) +
       "\n",
     )
 
@@ -240,7 +240,7 @@ pub fn report17() -> String {
       "，κ=10 歸約軌跡 = " +
       @common.b_sh_arr_i32(red_tr) +
       "）=" +
-      b16r_yn(red_tri_ok) +
+      b_sh_yn(red_tri_ok) +
       "\n",
     )
   s = s +
@@ -248,7 +248,7 @@ pub fn report17() -> String {
       "T543",
       red_sep_diag,
       "【結構 8 · Π_3-反射嚴格超越對角 Mahlo 與極大 Mahlo 吸收律】節點 8 ∈ M^Δ(Reg) 卻 8 ∉ 𝔐_3(V)，且 𝔐_3(V) == M^great(Reg) = {10,11} 駐留反射下層對角點=" +
-      b16r_yn(red_sep_diag) +
+      b_sh_yn(red_sep_diag) +
       "\n",
     )
   let (res_sc_ok, res_dich_ok, res_blk8_ok, res_rks) = @b17.b17_branch_mahlo_theorem(
@@ -259,7 +259,7 @@ pub fn report17() -> String {
       "T544",
       res_sc_ok && res_blk8_ok,
       "【結構 10 · 分枝遞歸 Mahlo 消解可靠與完備性定理】α ∈ 𝔐_n(V) ⟺ 分枝消解樹良基收斂；對角 Mahlo 點 8 於 n=3 精確回傳與 𝔐_2 不交之阻斷 2-閉核 R_2[8]=15=" +
-      b16r_yn(res_sc_ok && res_blk8_ok) +
+      b_sh_yn(res_sc_ok && res_blk8_ok) +
       "\n",
     )
   s = s +
@@ -269,7 +269,7 @@ pub fn report17() -> String {
       "【結構 10 · 線性 (n=2) vs 真多分枝 (n≥3) 消解二分律】Π_2 消解分枝度=1（線性鏈），而 Π_3、Π_4 消解必須多分枝展開，Kleene–Brouwer 樹秩嚴格遞升 = " +
       @common.b_sh_arr_i32(res_rks) +
       "=" +
-      b16r_yn(res_dich_ok) +
+      b_sh_yn(res_dich_ok) +
       "\n",
     )
   s = s +
@@ -277,7 +277,7 @@ pub fn report17() -> String {
       "T546",
       res_sc_ok,
       "【結構 10 · 分枝消解雙重嚴格遞降律】消解樹中每一條根至葉路徑皆同時嚴格降低宇宙序數（α_0 > α_1 > …）與反射階數（n > n−1 > … ≥ 1）=" +
-      b16r_yn(res_sc_ok) +
+      b_sh_yn(res_sc_ok) +
       "\n",
     )
 
@@ -294,7 +294,7 @@ pub fn report17() -> String {
       " 上完成 " +
       od_triples.to_string() +
       " 組三元組檢核：全體 <_j 反自反、反對稱、三一律與傳遞律 100% 成立=" +
-      b16r_yn(od_ord_ok) +
+      b_sh_yn(od_ord_ok) +
       "\n",
     )
   s = s +
@@ -302,7 +302,7 @@ pub fn report17() -> String {
       "T548",
       od_inv_ok,
       "【結構 9 · 截面反轉律與非直謂包殼攔截定理】實證 d_1(Ξ_2) <_0 Ω_1 但因暴露截面 K_1={Ξ_2} 故 d_1(Ξ_2) >_1 Ω_1（同理 d_2(Ξ_3) <_0 Ξ_2 但 >_2 Ξ_2），且自動攔截偷渡項 d_1(d_1(Ξ_2))=" +
-      b16r_yn(od_inv_ok) +
+      b_sh_yn(od_inv_ok) +
       "\n",
     )
   s = s +
@@ -312,7 +312,7 @@ pub fn report17() -> String {
       "【結構 9 · Od(Π_N) 嚴格階層與證明論序數階梯】Od(Π_2) ⊂neq Od(Π_3) ⊂neq Od(Π_4)，且里程碑 |KPΠ_2| <_0 |KPΠ_3| <_0 |KPΠ_4| <_0 Ω_1（如 |KPΠ_3| = " +
       @b17.b17_od_to_math(@b17.b17_od_pto_milestone(3)) +
       "）=" +
-      b16r_yn(od_lad_ok) +
+      b_sh_yn(od_lad_ok) +
       "\n",
     )
   let (od_fs_ok, od_hardy_ok, od_cnt_trajs, od_peaks) = @b17.b17_od_system_dynamics_theorem()
@@ -321,7 +321,7 @@ pub fn report17() -> String {
       "T550",
       od_fs_ok,
       "【結構 11 · Od(Π_N) 基本序列無分支切換嚴格單調與標準保持律】橫跨 N=2,3,4 全體非零標準圖表：後繼項恆取前驅，極限項 100% 滿足 x[0] <_0 x[1] <_0 x[2] <_0 x 且保持標準性=" +
-      b16r_yn(od_fs_ok) +
+      b_sh_yn(od_fs_ok) +
       "\n",
     )
   s = s +
@@ -333,7 +333,7 @@ pub fn report17() -> String {
       " 條可數圖表軌跡 100% 有限步歸零 OdZero，N=2,3,4 峰值遞降步數階梯 = " +
       @common.b_sh_arr_i32(od_peaks) +
       "=" +
-      b16r_yn(od_hardy_ok) +
+      b_sh_yn(od_hardy_ok) +
       "\n",
     )
 
@@ -348,7 +348,7 @@ pub fn report17() -> String {
       "【結構 12 · Arai 駐留坍縮與 Hessenberg 切消嚴格降階定理】KPΠ_2、KPΠ_3、KPΠ_4 含切反射推導正規化軌跡長度 = " +
       @common.b_sh_arr_i32(kp_lens) +
       "，每步嚴格降低 od(π') <_0 od(π) 直至無切正規形=" +
-      b16r_yn(kp_cons_ok) +
+      b_sh_yn(kp_cons_ok) +
       "\n",
     )
   s = s +
@@ -362,7 +362,7 @@ pub fn report17() -> String {
       ", " +
       kp_wits[2] +
       "] 嚴格壓於 Ξ_{N+1} 下；同時最小模型 L_{2^N} 實證 KPΠ_{N+1} ⊢ ∃κ Refl_{Π_N}(κ) 對 KPΠ_N 不保守=" +
-      b16r_yn(kp_cons_ok && kp_sep_ok) +
+      b_sh_yn(kp_cons_ok && kp_sep_ok) +
       "\n",
     )
   let (pillars_ok, pto_lad_ok, v17_pops) = @b17.b17_five_pillar_unification()
@@ -373,7 +373,7 @@ pub fn report17() -> String {
       "【跨模組大綜合 · 五大反射支柱逐位元全等定理】橫跨 n=1..4 與 V_{12}/V_{17}（V_{17} 各階基數 = " +
       @common.b_sh_arr_i32(v17_pops) +
       "）：L_α 反射 ≡ Bagaria d_n(V) ≡ 遞歸 Mahlo 𝔐_n(V) ≡ 分枝消解完備 ≡ Od(Π_n) 舞台標準性全真=" +
-      b16r_yn(pillars_ok && pto_lad_ok) +
+      b_sh_yn(pillars_ok && pto_lad_ok) +
       "\n",
     )
   let (ga2_ok, g2_step_ok, ga2_str, ax_chk, ax_res) = @b17.b17_godel_honest_closure()
@@ -388,7 +388,7 @@ pub fn report17() -> String {
       "，GA-2 狀態=" +
       ga2_str +
       "）：KPΠ_{N+1} 內證 |KPΠ_N| <_0 d_1(Ξ_{N+1}) 故證 Con(KPΠ_N)，而自身 TI(Od(Π_{N+1})∩Ω_1) 誠實標記為哥德爾 G2 殘餘=" +
-      b16r_yn(ga2_ok && g2_step_ok) +
+      b_sh_yn(ga2_ok && g2_step_ok) +
       "\n",
     )
 

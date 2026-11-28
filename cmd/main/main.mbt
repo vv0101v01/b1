@@ -189,4 +189,20 @@ fn main {
   )
   println("")
   println(@reports.report17())
+
+  println("")
+  println(
+    "批次十八：超馬洛與高階宇宙反射拓撲斯／全域截面黏合構造（Freyd Sconing & Artin Gluing）",
+  )
+  println(
+    "        → 坍縮序數與良基歸納（層可達性 Acc、Gentzen 跳躍、Beklemishev 蟲遊戲與單調桿歸納）",
+  )
+  println(
+    "        → Mahlo 反射與拓撲斯統一圖景（孤立原子對偶、Cantor–Bendixson 同構、Ω_¬¬ 布林化與 Baez–Dolan 群胚基數）",
+  )
+  println(
+    "        → Π_n-反射與高階語義封閉層級（Tarski 分層真值、Σ_n-初等包殼、對數視界與六路大統一，T556–T585、A146–A165）",
+  )
+  println("")
+  println(@reports.report18())
 }

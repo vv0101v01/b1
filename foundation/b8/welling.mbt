@@ -109,20 +109,6 @@ pub fn b8u_pow2_int(k : Int32) -> Int32 {
 }
 
 ///|
-/// 集合的秩：rank(∅) = 0，rank(x) = 1 + max rank(成員)。
-pub fn b8reg_rank(r : B8Reg, i : Int32) -> Int32 {
-  let ms = r.lists[i]
-  let mut m = -1
-  for x in ms {
-    let rx = b8reg_rank(r, x)
-    if rx > m {
-      m = rx
-    }
-  }
-  m + 1
-}
-
-///|
 /// 是否為遞移集：每個成員的成員也是成員。
 pub fn b8reg_transitive(r : B8Reg, i : Int32) -> Bool {
   let ms = r.lists[i]

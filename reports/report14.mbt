@@ -11,16 +11,6 @@
 /// 位元遮罩表示（n ≤ 20）。框架假設於行內明示；計算所得者附實測數字。
 
 ///|
-/// 布林轉「是／否」。
-fn b14r_yn(b : Bool) -> String {
-  if b {
-    "是"
-  } else {
-    "否"
-  }
-}
-
-///|
 /// 批次十四完整實驗報告。
 pub fn report14() -> String {
   let mut s = ""
@@ -41,13 +31,13 @@ pub fn report14() -> String {
       "剛性拓撲（Tate 的 G-拓撲）：兩點 Sierpiński 空間的有理開集族 ⋂-閉包化後得 " +
       @common.b_sh_arr_i32(sier.rational) +
       "；G1（含 ∅、X 且 ⋂ 封閉）、G2（限制穩定）、G3（遞移）、G4（極限族不覆蓋）=" +
-      b14r_yn(g1) +
+      b_sh_yn(g1) +
       "/" +
-      b14r_yn(g2) +
+      b_sh_yn(g2) +
       "/" +
-      b14r_yn(g3) +
+      b_sh_yn(g3) +
       "/" +
-      b14r_yn(g4) +
+      b_sh_yn(g4) +
       "；X 的可容許覆蓋共 " +
       covs.length().to_string() +
       " 個（每一成員為有理開集且並 = X，窮舉所有子族）\n",
@@ -74,18 +64,18 @@ pub fn report14() -> String {
       "、" +
       @common.b_sh_arr_i32(dh3) +
       "，q ≥ 1 全消失=" +
-      b14r_yn(dc1 && dc2 && dc3) +
+      b_sh_yn(dc1 && dc2 && dc3) +
       "；圓環 S¹ 上覆蓋 [13,14] 得 H* = " +
       @common.b_sh_arr_i32(ch1) +
       "，這**正是** S¹ 的真同調（H¹ = 1，故「q ≥ 1 全消失」= " +
-      b14r_yn(!cc1) +
+      b_sh_yn(!cc1) +
       " 是正確答案而非缺陷）；退化覆蓋 {2} ∪ X 得 H* = " +
       @common.b_sh_arr_i32(ch2) +
       "，與真同調不符 ⇒ 覆蓋無關性 = " +
-      b14r_yn(ci) +
+      b_sh_yn(ci) +
       "（**失敗**：Čech 上同調依賴覆蓋，必須取細化極限／超覆蓋——批次十五 T487 補上度 2 項後" +
       "確認細化序列 [13,14] → [12,13,14] → 4 成員收斂到 [1,1]）；函數層在圓環上 q ≥ 1 消失=" +
-      b14r_yn(cf1) +
+      b_sh_yn(cf1) +
       "（H* = " +
       @common.b_sh_arr_i32(fh1) +
       "）\n",
@@ -116,19 +106,19 @@ pub fn report14() -> String {
       "Hochster 譜空間：三點鏈的 Alexandrov 空間開集 " +
       op3.to_string() +
       " 個，T₀=" +
-      b14r_yn(t03) +
+      b_sh_yn(t03) +
       "、sober=" +
-      b14r_yn(sob3) +
+      b_sh_yn(sob3) +
       "、開集格分配=" +
-      b14r_yn(dist3) +
+      b_sh_yn(dist3) +
       "、點 ↔ 完全素濾子雙射=" +
-      b14r_yn(bij3) +
+      b_sh_yn(bij3) +
       "；取譜得 Spec 的點數 = " +
       pts3.n.to_string() +
       " = 偏序元素數；菱形偏序同樣：" +
       pts4.n.to_string() +
       " 點、sober=" +
-      b14r_yn(sob4) +
+      b_sh_yn(sob4) +
       "（**計算所得**：Hochster 定理「譜空間 = sober + 緊開集緊合 + 有限交封閉」在有限情形逐條驗證）\n",
     )
   let vsh = @b14.b14_v_shape()
@@ -142,15 +132,15 @@ pub fn report14() -> String {
       " 個 = " +
       @common.b_sh_arr_i32(sttop.opens) +
       "，與 Alexandrov 開集（上集）重合=" +
-      b14r_yn(seq) +
+      b_sh_yn(seq) +
       "；拓撲公理=" +
-      b14r_yn(sok) +
+      b_sh_yn(sok) +
       "、T₀=" +
-      b14r_yn(st0) +
+      b_sh_yn(st0) +
       "、sober=" +
-      b14r_yn(ssob) +
+      b_sh_yn(ssob) +
       "；所有 Scott 開集皆為主開集=" +
-      b14r_yn(sprin) +
+      b_sh_yn(sprin) +
       "（有限偏序上 Scott = Alexandrov 的判準是「每個有向集有最大元」，此處以窮舉 ⋃-不可繞過性驗證）\n",
     )
   let genv = @b14.b14_gen_number(@b14.b14_top(3, @b14.b14_alex_opens(3, vsh)))
@@ -184,13 +174,13 @@ pub fn report14() -> String {
       "T467",
       lrefl && llex && lfails == 0 && !lrefl2,
       "左正合全子範疇：反射子 r(x) = max{s ∈ S : s ≤ x} 存在=" +
-      b14r_yn(lrefl) +
+      b_sh_yn(lrefl) +
       "，且 r(x∧y) = r(x)∧r(y) 對所有存在 meet 的對成立（失敗數 " +
       lfails.to_string() +
       "）⇒ 反射子左正合=" +
-      b14r_yn(llex) +
+      b_sh_yn(llex) +
       "，此即「全子範疇的左正合性 ⟺ 反射子保有限極限」（S = {0,2} 於三點鏈）；反例：S = {1} 的最小元非自身 ⇒ 反射子不存在=" +
-      b14r_yn(!lrefl2) +
+      b_sh_yn(!lrefl2) +
       "（計算所得；無窮完備性為框架假設）\n",
     )
   let (n1i, s1) = @b14.b14_idempotents_split(1)
@@ -213,7 +203,7 @@ pub fn report14() -> String {
       "（n = 1,2,3,4），全部可分裂 e = i∘r、r∘i = id：" +
       @common.b_sh_bools([s1, s2, s3, s4]) +
       "（截面以貪婪法具體構造）；而一般 2-範疇中存在不分裂冪等的見證=" +
-      b14r_yn(nsw) +
+      b_sh_yn(nsw) +
       "（單對象 2-範疇、e∘e = e 而 i∘r = e 逼使 r∘i = e ≠ id）⇒ 冪等分裂**不能**由 2-範疇公理推出，正是 Street 刻畫的內容\n",
     )
   let (nm3, mok3, na3) = @b14.b14_monad_comparison(3)
@@ -227,11 +217,11 @@ pub fn report14() -> String {
       " 個，Eilenberg–Moore 代數與 Kleisli 表示給出的代數結構亦為 " +
       na3.to_string() +
       " 個，比較函子為雙射=" +
-      b14r_yn(mok3) +
+      b_sh_yn(mok3) +
       "；分裂餘等化子的普遍性驗證於 " +
       con.to_string() +
       " 組樣本=" +
-      b14r_yn(cok) +
+      b_sh_yn(cok) +
       "（自由–遺忘 2-伴隨的單位／餘單位三角等式在此有限模型中逐項成立）\n",
     )
   let (fok, fnum, fprod) = @b14.b14_filtered_check()
@@ -240,11 +230,11 @@ pub fn report14() -> String {
       "T470",
       fok && fprod && fnum == 1296,
       "可近範疇：以鏈圖表模擬 ω-有向餘極限，餘極限的基數計數正確=" +
-      b14r_yn(fok) +
+      b_sh_yn(fok) +
       "（" +
       fnum.to_string() +
       " 個圖表 = 6⁴ 種階段／映射組合），鏈圖表的乘積與逐點餘極限交換=" +
-      b14r_yn(fprod) +
+      b_sh_yn(fprod) +
       "；「κ-可近 + κ-有向餘極限」的一般陳述為**框架假設**，此處驗證其 ω-有限核心\n",
     )
   let (r1, r2, r3, rn) = @b14.b14_regular_check()
@@ -255,11 +245,11 @@ pub fn report14() -> String {
       "正則範疇：{0,1}² 上等價關係的窮舉（" +
       rn.to_string() +
       " 組）：像–餘像分解（正則滿射後接單射）存在=" +
-      b14r_yn(r1) +
+      b_sh_yn(r1) +
       "、正則滿射在拉回下穩定=" +
-      b14r_yn(r2) +
+      b_sh_yn(r2) +
       "、核對 = 餘等化子的核且餘等化子正則=" +
-      b14r_yn(r3) +
+      b_sh_yn(r3) +
       "（有限情形下正則範疇的三公理全數**確實驗證**，非假設）\n",
     )
   // ═════════════ 模組三 ═════════════
@@ -292,17 +282,17 @@ pub fn report14() -> String {
       "中介擴張（Sierpiński 分層模 (A,B,ρ) 模型）：b = 1 時 " +
       isub1.to_string() +
       " 個子模中滿足「支撐 ⊂ Z、無非零截面」的最小者唯一且為 A′ = 0 ⇒ " +
-      b14r_yn(i1) +
+      b_sh_yn(i1) +
       "；b = 2 時 " +
       isub2.to_string() +
       " 個子模中最老者唯一 ⇒ " +
-      b14r_yn(i2) +
+      b_sh_yn(i2) +
       "；同時 j_! ⊣ j^* ⊣ j_* 雙伴隨在 " +
       adjn.to_string() +
       " 組樣本上成立：" +
-      b14r_yn(lr) +
+      b_sh_yn(lr) +
       "/" +
-      b14r_yn(rl) +
+      b_sh_yn(rl) +
       "（「中介擴張 = 最小者」正是 IC 層的定義，計算所得）\n",
     )
   let (icp, shp, stp, icd) = @b14.b14_ic_profile(1)
@@ -330,7 +320,7 @@ pub fn report14() -> String {
       ", " +
       tb.to_string() +
       ")，與「IC = 支撐最小的中介擴張」一致；Verdier 自對偶 𝔻(IC) ≅ j_{!*}(𝔻N)=" +
-      b14r_yn(icd) +
+      b_sh_yn(icd) +
       "（以 b14_mod_dual 精確比較；注意此玩具模型中 j_{!*} 恰與 j_! 重合——分母 b 太小時中介擴張退化，中介性本身已於 T473 以子模窮舉獨立檢定）\n",
     )
   let (sd, schi, sn) = @b14.b14_serre_duality_check()
@@ -341,9 +331,9 @@ pub fn report14() -> String {
       "格羅滕迪克對偶（P¹ 上的 Serre 對偶）：h⁰(O(d)) = h¹(O(−d−2)) 對 " +
       sn.to_string() +
       " 個 d 值全數成立=" +
-      b14r_yn(sd) +
+      b_sh_yn(sd) +
       "，且 χ(O(d)) = d + 1 一致=" +
-      b14r_yn(schi) +
+      b_sh_yn(schi) +
       "（以有限維計數得到；對偶的「完美配對」以維數相等實現，非引用定理）\n",
     )
   // ═════════════ 模組四 ═════════════
@@ -358,13 +348,13 @@ pub fn report14() -> String {
       "𝔸¹-同倫不變性：以 𝔸¹ = 可縮區間（cone(I)）的有限鏈模型，" +
       a1n.to_string() +
       " 個樣本空間上 H*(X × 𝔸¹) ≅ H*(X) 全數成立=" +
-      b14r_yn(a1ok) +
+      b_sh_yn(a1ok) +
       "（樣本 H*(X) = " +
       @common.b_sh_arr_i32(a1s) +
       "）；而**緊支撐**上同調不具 𝔸¹-不變性：H_c(𝔸¹) = " +
       @common.b_sh_arr_i32(a1ch) +
       " ≠ H_c(pt)，差異=" +
-      b14r_yn(a1cdiff) +
+      b_sh_yn(a1cdiff) +
       "（此即必須把 𝔸¹ 反轉為可逆、進入 Voevodsky 動機同倫範疇的動機；計算所得）\n",
     )
   let ((k3f, k3i), (k5f, k5i), (k7f, k7i), chow) = @b14.b14_motivic_check()
@@ -405,11 +395,11 @@ pub fn report14() -> String {
       "函子幾何（Yoneda）：兩點鏈範疇上 Hom(h_X, F) ≅ F(X) 的自然雙射在 " +
       yn.to_string() +
       " 組 (X, F) 樣本上成立=" +
-      b14r_yn(yok) +
+      b_sh_yn(yok) +
       "；P¹ 的 𝔽₅-點數 = " +
       p1n.to_string() +
       " = q + 1（仿射 q 點 ＋ 無窮遠點）=" +
-      b14r_yn(p1ok) +
+      b_sh_yn(p1ok) +
       " ⇒ 「幾何點 = 可表函子的元素」的具體實現（計算所得）\n",
     )
   let (d2ok, d2data, d2glob) = @b14.b14_descent_two_cover()
@@ -424,17 +414,17 @@ pub fn report14() -> String {
       "、整體截面 = " +
       d2glob.to_string() +
       "，下降雙射成立=" +
-      b14r_yn(d2ok) +
+      b_sh_yn(d2ok) +
       "（有效下降）；三覆蓋上 Čech H¹ 維數 = " +
       d3h1.to_string() +
       "（非零=" +
-      b14r_yn(d3nz) +
+      b_sh_yn(d3nz) +
       " ⇒ 殘餘障礙，下降非平凡）；希爾伯特 90：1-餘圈 " +
       h90c.to_string() +
       " 個 ↔ 1-餘邊界 " +
       h90b.to_string() +
       " 個，H¹(G, k^×) = 0=" +
-      b14r_yn(h90) +
+      b_sh_yn(h90) +
       "（計算所得）\n",
     )
   // ═════════════ 模組五 ═════════════
@@ -448,9 +438,9 @@ pub fn report14() -> String {
       "高階吉羅定理（FinSet 上逐條窮舉 " +
       gn.to_string() +
       " 組，含所有 A → C、B → C、D → C 的映射）：餘積普遍（拉回後 (A⊔B)×_C D ≅ (A×_C D) ⊔ (B×_C D)）=" +
-      b14r_yn(gu) +
+      b_sh_yn(gu) +
       "、餘積不相交（A ×_{A⊔B} B = ∅）=" +
-      b14r_yn(gd) +
+      b_sh_yn(gd) +
       "；「局部可呈現 ＋ 小生成集 ＋ 有效群oid」中前兩項在有限 topos 自動成立，列為**框架假設**，第三項見 T482\n",
     )
   let (sh1, sh2, sh3, shn) = @b14.b14_sheafification_check()
@@ -461,11 +451,11 @@ pub fn report14() -> String {
       "∞-層化：在 V 形遺址（覆蓋 {{1},{2}} ↠ {1,2}，交集 ∅）上以集合值預層窮舉 " +
       shn.to_string() +
       " 組：層化 L 冪等（L² = L）=" +
-      b14r_yn(sh1) +
+      b_sh_yn(sh1) +
       "、L 左正合（L(F ×_H G) ≅ LF ×_{LH} LG）=" +
-      b14r_yn(sh2) +
+      b_sh_yn(sh2) +
       "、L(F) 滿足層條件（F₁₂ ≅ F₁ × F₂）=" +
-      b14r_yn(sh3) +
+      b_sh_yn(sh3) +
       "（建構式層化見 A95；超覆蓋的 ∞-版本為框架假設）\n",
     )
   let (e1, e2, en) = @b14.b14_effective_groupoid_check()
@@ -474,9 +464,9 @@ pub fn report14() -> String {
       "T482",
       e1 && e2,
       "有效群oid（吉羅公理 iv）：FinSet 中每個群oid 物件（等價關係）都是其餘等化子的核對=" +
-      b14r_yn(e1) +
+      b_sh_yn(e1) +
       "；預層 topos（指標範疇 0 → 1）上逐點有效=" +
-      b14r_yn(e2) +
+      b_sh_yn(e2) +
       "（窮舉 " +
       en.to_string() +
       " 個等價關係；「預層 topos 有效 ⇒ 任意 topos 有效」為**框架假設**）\n",
@@ -490,15 +480,15 @@ pub fn report14() -> String {
       "穩定化：群完備化 ℕ → ℤ（[a,b] + [b,a] = [0,0]，" +
       gck.to_string() +
       " 個樣本）=" +
-      b14r_yn(gc) +
+      b_sh_yn(gc) +
       "；真正的懸掛 Σ（b14_cx_susp，不截斷）使 Σ 成為等價（dim Hom(ΣC,ΣD) = dim Hom(C,D)，" +
       snum.to_string() +
       " 組配對）=" +
-      b14r_yn(s1ok) +
+      b_sh_yn(s1ok) +
       "、Euler 特徵乘性 χ(X⊗Y) = χ(X)·χ(Y)=" +
-      b14r_yn(s2ok) +
+      b_sh_yn(s2ok) +
       "、χ(ΣC) = −χ(C)=" +
-      b14r_yn(s3ok) +
+      b_sh_yn(s3ok) +
       "（早期把截斷式平移當 Σ，兩項皆失敗；改為真懸掛後通過——此為本批次的一個實質修正）\n",
     )
   let (p1, p2, p3, p4) = @b14.b14_pointed_check()
@@ -509,15 +499,15 @@ pub fn report14() -> String {
       "點空間：π₁ 以圖秩公式 r = E − V + 1 與自由群字問題精確計算——π₁(S¹) ≅ ℤ（秩 " +
       @b14.b14_graph_pi1_rank(1, 1).to_string() +
       "）=" +
-      b14r_yn(p1) +
+      b_sh_yn(p1) +
       "、π₁(S¹∨S¹) ≅ F₂（秩 " +
       @b14.b14_graph_pi1_rank(1, 2).to_string() +
       "）=" +
-      b14r_yn(p2) +
+      b_sh_yn(p2) +
       "、F₂ 非交換（ab ≠ ba 於化簡後）=" +
-      b14r_yn(p3) +
+      b_sh_yn(p3) +
       "、交換化秩 = 2=" +
-      b14r_yn(p4) +
+      b_sh_yn(p4) +
       "；基點選取不影響連通圖上的秩（ΣX 的 π₁ = 以 X∖{pt} 為生成元的自由群）\n",
     )
   // ═════════════ 演算法 ═════════════
@@ -552,7 +542,7 @@ pub fn report14() -> String {
       "A88",
       chec_ok,
       "Čech 複形：b14_cech(top, fam, kind) 對圓環覆蓋 [13,14] 產生合法鏈複形（δ∘δ = 0 檢查=" +
-      b14r_yn(chec_ok) +
+      b_sh_yn(chec_ok) +
       "，同調維數 " +
       @common.b_sh_arr_i32(@b14.b14_cx_hom(chec)) +
       "）——這正是 T463 的計算引擎。註：δ² = 0 的乘積順序原寫成 d^q·d^{q+1}（應為 d^{q+1}·d^q），" +
@@ -612,7 +602,7 @@ pub fn report14() -> String {
       "複形張量積（Künneth 的有限核心）：b14_cx_tensor 以「逐度直接和 ＋ Euler 乘性」實作，S¹ ⊗ S¹ 維數 " +
       @common.b_sh_arr_i32(@b14.b14_cx_hom(ts1)) +
       "，合法=" +
-      b14r_yn(tsok) +
+      b_sh_yn(tsok) +
       "\n",
     )
   let w = @b14.b14_word_reduce([(0, 1), (0, -1), (1, 1)])

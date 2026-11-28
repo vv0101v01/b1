@@ -92,3 +92,19 @@ test "batch17_report" {
   assert_true(@common.b_sh_contains(r, "GA-2"))
   assert_true(@common.b_sh_contains(r, "A145"))
 }
+
+///|
+/// 批次十八報告：零 FAIL、PASS = 50、標題與誠實閉環正確。
+test "batch18_report" {
+  let r = report18()
+  assert_eq(b_sh_count_sub(r, "[FAIL]"), 0)
+  assert_eq(b_sh_count_sub(r, "[PASS]"), 50)
+  assert_true(
+    @common.b_sh_contains(
+      r, "批次十八實驗報告（T556–T585、A146–A165）",
+    ),
+  )
+  assert_true(@common.b_sh_contains(r, "PASS = 50"))
+  assert_true(@common.b_sh_contains(r, "T585"))
+  assert_true(@common.b_sh_contains(r, "A165"))
+}

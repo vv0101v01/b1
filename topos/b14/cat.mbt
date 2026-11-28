@@ -13,7 +13,7 @@
 /// 有限集合 a → b 的所有映射（b^a 個），每個映射以長度 a 的陣列表示。
 pub fn b14_all_maps(a : Int32, b : Int32) -> Array[Array[Int32]] {
   let out : Array[Array[Int32]] = []
-  let total = b14_ipow(b, a)
+  let total = b_sh_pow_i32(b, a)
   for t in 0..<total {
     let f : Array[Int32] = []
     let mut rem = t
@@ -24,16 +24,6 @@ pub fn b14_all_maps(a : Int32, b : Int32) -> Array[Array[Int32]] {
     out.push(f)
   }
   out
-}
-
-///|
-/// 整數冪。
-pub fn b14_ipow(b : Int32, e : Int32) -> Int32 {
-  let mut r = 1
-  for _ in 0..<e {
-    r = r * b
-  }
-  r
 }
 
 ///|

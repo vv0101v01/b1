@@ -180,7 +180,7 @@ pub fn b12_sigma_n_correct(
   }
   let mut agree = 0
   for i in 0..<up_to {
-    if i < real.length() && b12_sigma_same(model[i], real[i]) {
+    if i < real.length() && @common.b_sh_arr_eq(model[i], real[i]) {
       agree = agree + 1
     }
   }
@@ -194,12 +194,6 @@ pub fn b12_sigma_n_correct(
   // 若第 n 級已經失配，就把該級的差異數一併回報（不再重覆計入 agree）
   let agree2 = if agree == up_to && !same_level { agree - 1 } else { agree }
   (agree == up_to && same_level, agree2, diff)
-}
-
-///|
-/// 逐項相等（級內真值表）。
-pub fn b12_sigma_same(a : Array[Int32], b : Array[Int32]) -> Bool {
-  @common.b_sh_arr_eq(a, b)
 }
 
 ///|

@@ -32,7 +32,7 @@ foundation/      算術與表示論地基（批次一至八）
        Takeuti–Arai 序數圖表系統 Od(Π_N)、KPΠ_{N+1} 切消坍縮與 Π_{N+1}-保守性
        （6 檔：diag_indesc／pi_collapse_topo／em_graphs_mahlo／pi_mahlo_resolve／od_pi_n／kppi_conservativity）
 
-topos/           拓撲斯與高階範疇（批次九至十一）
+topos/           拓撲斯與高階範疇（批次九至十五、十八）
   b9/  平展拓撲斯、預拓撲、篩／遺址、層化、柄、吉羅定理、分類拓撲斯
   b10/ 勒雷譜序列、高階直像、∞-遺址、拓撲斯基本群
   b11/ 豪斯多夫／緊拓撲斯、六運算、導出範疇、反常層、ℓ-進層、cdh
@@ -45,23 +45,29 @@ topos/           拓撲斯與高階範疇（批次九至十一）
        小生成集／預層有效／Čech 度 2／真反常截斷／IC 的 3^b／K^M_n／K₀ 表現／π₂／
        纖維拓撲斯＋內部邏輯／群值高階下降／映射錐與 LES／CP³ 與 twistor／擬分離
        （4 檔：g14a／g14b／g13／g13b，只依賴 topos/b14）
+  b18/ 批次十八：超馬洛與高階宇宙反射拓撲斯（LT 核 vs 駐留膨脹模態、Veblen 超馬洛、Streicher 強迫與 Sh_¬¬）、
+       全域截面黏合構造（Freyd Sconing Set ↓ Γ、|Ω_G|=|τ|+1、Artin 黏合重構與黏合宇宙 NBE）、
+       坍縮序數與良基歸納（層可達性 TI vs WMP 分離、Gentzen 跳躍、良基超限遞迴、Beklemishev 蟲遊戲與桿歸納）、
+       Mahlo 反射與拓撲斯統一圖景（Bagaria 空間拓撲斯、孤立原子對偶、Cantor–Bendixson ≡ M^k、|Ω_¬¬|=2^{|κ|−|d_m|}、Postnikov 截斷與 Baez–Dolan 群胚基數）、
+       Π_n-反射與高階語義封閉層級（Tarski 分層真值、Lévy Σ_n-初等包殼、對數視界與六路大統一）
+       （5 檔：hyper_mahlo_topos／global_section_gluing／collapsing_wf_ind／mahlo_topos_landscape／pi_n_semantic_closure）
 
 axioms/          全域公理與自洽性審計（批次十二的 GA-1／GA-2／GA-3）
   axioms.mbt     LCT／Mahlo／LC 公理清單、有限模型檢核、三完備與哥德爾殘餘標記
 
-reports/         十七批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
-cmd/main/        可執行入口：依序印出批次一至十七的完整報告
+reports/         十八批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
+cmd/main/        可執行入口：依序印出批次一至十八的完整報告
 cmd/synth/       自主演算法合成與深度檢證戰役 CLI（`--deep` 模式自動合成 199 組演算法與宇宙規格）
 cmd/tools/       維護工具（見下）
 docs/
-  theorems/      各批定理全集 THEOREMS*.md（批次十三至十七見 THEOREMS13.md … THEOREMS17.md）
+  theorems/      各批定理全集 THEOREMS*.md（批次十三至十八見 THEOREMS13.md … THEOREMS18.md）
   reports/       各批報告的歷史輸出快照 REPORT*_output.txt
 ```
 
 ## 套件依賴方向（無環）
 
 ```
-core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → reports → cmd/main
+core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → reports → cmd/main → cmd/synth
 ```
 
 `reports` 依賴所有前置套件，`cmd/main` 只依賴 `reports`；反向依賴一律禁止
@@ -93,7 +99,7 @@ moon run cmd/tools --target native -- why topos/b14   # 為何要 import 某套�
 
 `deps` 的兩條設計約束：
 1. **層級即契約**：`pkg_rank()` 明列 core → common → b1 … b8 → b9 … b15 → b12 → axioms
-   → b16 → reports → cmd/main；只允許由高 rank 指向低 rank，因此 import 圖**不可能有環**。
+   → b16 → b17 → topos/b18 → reports → cmd/main → cmd/synth；只允許由高 rank 指向低 rank，因此 import 圖**不可能有環**。
 2. **語義比較**：`--check` 比較的是「alias＋名稱」的集合與「路徑＋別名」的集合，
    不是文字，所以 `moon fmt` 要怎麼斷行都不會造成假漂移。
 

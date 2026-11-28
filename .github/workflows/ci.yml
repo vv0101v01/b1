@@ -47,19 +47,25 @@ jobs:
       - name: Unit tests
         run: moon test
 
-      - name: Debt audit (dead code / duplicate bodies, report only)
+      - name: Debt audit (zero dead code & zero duplicate bodies)
         run: |
           moon run cmd/tools --target native -- stats
-          moon run cmd/tools --target native -- dups
+          moon run cmd/tools --target native -- audit | tee audit_ci.txt
+          grep -q '死碼合計：0' audit_ci.txt
+          moon run cmd/tools --target native -- dups | tee dups_ci.txt
+          grep -q '重複群組：0' dups_ci.txt
 
-      - name: Report smoke run (must contain zero FAIL)
+      - name: Report smoke run (must contain zero FAIL and all 18 batches)
         run: |
-          moon run cmd/main | tee report_ci.txt
+          moon run cmd/main --target native | tee report_ci.txt
           if grep -q '\[FAIL\]' report_ci.txt; then
             echo "::error::report contains [FAIL] lines"
             exit 1
           fi
-          grep -c 'PASS' report_ci.txt
+          pass_cnt=$(grep -c '\[PASS\]' report_ci.txt)
+          echo "Total [PASS] lines: $pass_cnt"
+          test "$pass_cnt" -eq 754
+          grep -q '批次十八實驗報告' report_ci.txt
           for n in 37 64 65 51 49 30 33 23 48 50 75; do
             grep -q "PASS = $n" report_ci.txt || echo "::warning::expected PASS = $n not found"
           done

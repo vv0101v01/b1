@@ -116,14 +116,16 @@ pub fn pkg_rank(dir : String) -> Int32 {
     18
   } else if dir == "foundation/b17" {
     19
-  } else if dir == "reports" {
+  } else if dir == "topos/b18" {
     20
-  } else if dir == "cmd/main" {
+  } else if dir == "reports" {
     21
-  } else if dir == "cmd/tools" {
+  } else if dir == "cmd/main" {
     22
-  } else if dir == "cmd/synth" {
+  } else if dir == "cmd/tools" {
     23
+  } else if dir == "cmd/synth" {
+    24
   } else {
     99
   }
