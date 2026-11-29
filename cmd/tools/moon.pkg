@@ -1,4 +1,5 @@
 import {
+  "arena/langlands/foundation/b21",
   "moonbitlang/core/env",
   "moonbitlang/x/fs",
 }

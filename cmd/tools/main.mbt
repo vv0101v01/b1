@@ -7,9 +7,10 @@
 ///   audit            死碼與未使用宣告清單（減債用）
 ///   dups             逐字重複的函式體（去重用）
 ///   stats            行數／宣告數統計
+///   synthesize       合成判準守門（批次二十一判據，CI 用）
 
 ///|
-const USAGE : String = "用法: moon run cmd/tools --target native -- deps|qualify|audit|dups|stats|why <套件> [--check]"
+const USAGE : String = "用法: moon run cmd/tools --target native -- deps|qualify|audit|dups|stats|why <套件>|synthesize [--check]"
 
 ///|
 fn main {
@@ -39,6 +40,18 @@ fn main {
     "dups" => run_dups(root)
     "stats" => run_stats(root)
     "why" => run_why(root, arg1)
+    "synthesize" => {
+      // 守門子命令：--check 失敗時以非零中止（CI 可直接依賴退出碼）
+      let fails = run_synthesize()
+      if fails > 0 {
+        println(
+          "[FAIL] synthesize：" + fails.to_string() + " 條判準未通過",
+        )
+      }
+      if check_only && fails > 0 {
+        abort("synthesize --check：判準未通過")
+      }
+    }
     _ => println(USAGE)
   }
 }

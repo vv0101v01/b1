@@ -138,3 +138,43 @@ pub fn b_sh_arr_eq(a, b) { @core.go_arr_eq(a, b) }
 | `deps --check` / `qualify --check` | 0 漂移 |
 | `audit`（含自遞迴死碼偵測） | **死碼 0** |
 | `dups`（及 `>= 25` 字元全倉掃描） | **重複 0**（已掃描 1,538 函式） |
+
+## 九、批次二十大統一：新層級 `foundation/b20` 與零債收尾
+
+1. **新增套件層級**：`pkg_rank("foundation/b20") = 22`，承接 `foundation/b19(21)` 並供應 `reports(23)`；
+   `deps`／`qualify` 的 `--check` 全程 0 漂移。注意：`cmd/tools deps` 以「舊 `moon.pkg` 是否已含
+   `pkgtype(kind: ...)`」判斷是否為可執行套件——初次手寫 `moon.pkg` 時若誤留 `pkgtype(kind: "library")`，
+   工具會把 `foundation/b20` 當成主套件並在 `reports → b20` 上報「depends on main package」警告；
+   已改回純 `import {}` 形式，警告消失。
+2. **零死碼／零重複**：`audit` 死碼 = 0、`dups` 重複群組 = 0（掃描 1,564 函式）；
+   新增 34 個具名宣告（b20_* 前綴），其中 11 個 `pub` 定理函式全被 `report20` 或白盒測試覆蓋。
+3. **一次被計算推翻的手填常數**：T625b 初版憑「12 | 24 ⇒ 權 24 尖點空間 1 維」手填
+   `R₂ = E₄⁶ − 156E₄³Δ + 144Δ²`，實跑 `q¹ = 5 ≠ 0`（正確常數應為 `d₃ = −1443`）；
+   已改為**由 `q¹` 條件精確解得常數、再核 `q¹..q¹⁰` 全零**，並把「權 24 無非零尖點形式」
+   降級為可判定的 `S₂₄` 視界行列式見證（`= 1 ≠ 0`）。此條留作紀律記錄：
+   **常數一律由程式解出，不手填**。
+4. **`moon test` 278 / 278**（新增 12 個 b20 測試與 `batch20_report` 契約測試），
+   `moon run cmd/main` 全倉 `[PASS] = 825`、`[FAIL] = 0`。
+
+## 十、批次二十一：六方向落地、`moon check` 專案級失敗排查與又一條被實算推翻的猜想
+
+1. **新增套件層級**：`pkg_rank("foundation/b21") = 23`，承接 `foundation/b20(22)` 並供應 `reports(24)`；
+   `reports/moon.pkg` 曾因「只加 import、報告未落地」而觸發 `unused_package`，
+   在 `moon check --deny-warn` 下使整個專案 `failed when checking project`（而 `moon run` 仍可編譯）——
+   記律：**先寫報告再用 import**，`unused_package` 是 `--deny-warn` 專案級失敗的常見元兇。
+2. **新 CI 閘門**：`moon run cmd/tools -- synthesize --check`（判準 S1–S5，任一失敗 `abort()`）與
+   `moon run cmd/synth -- --specs`（規格 I1–I4），兩者都加入 `.github/workflows/ci.yml`；
+   報告行數驗收由 810 更新為 **849**，並保留 `PASS = 15`（批次二十）與新增 `PASS = 24`（批次二十一）的雙重錨。
+3. **零死碼／零重複**：`audit` 死碼 0（刪除預留的 `b21_stab_histogram` 死碼與 `b21_snyder_table` 接入報告）、
+   `dups` 重複群組 0（掃描 1,609 函式）。
+4. **又一條手填常數被實算推翻**：
+   * T628 閉路共軛類初版手填 `7`（按 `36/6` 的除法直覺），實算 **11** ——障礙的分類比階數比值精細；
+   * T629 扇形 `H¹` 初版寫 `k − 1`，實算 `C(k,2)`；
+   * T630 障礙堆格點數初版寫 `7`，實算 `3L`（`L = 4` ⇒ `12`）；
+   * T638 軌道–穩定子第二分解初版寫 `6/2 + 6/6 = 4`，正確應為 `6/2 + 6/2 = 6`；
+   * 反過來，本批初版**猜想**「細化時 `b₁ + b₂` 守恆」被 S4 閘門直接證偽（shell→cone `1 → 0`），
+     改寫為**障礙搬遷**命題（`b₁ → b₂`、`χ` 0→1→2、捏合 `b₂ = n` 且非流形）。
+   紀律沿用批次二十：**常數與猜想一律先跑再寫**。
+5. **修正批次二十殘留**：`model_synthesis.mbt` 的 T625b docstring 由 `−48` 改為實算 `1`（並註明初版誤填）。
+6. **驗收**：`moon test` **285 / 285**、`moon run cmd/main` `[PASS] = 849` / `[FAIL] = 0`、
+   `stats` 28 套件 / 210 檔案 / 72,510 行。

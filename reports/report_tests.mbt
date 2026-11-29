@@ -125,3 +125,37 @@ test "batch19_report" {
   assert_true(@common.b_sh_contains(r, "T620"))
   assert_true(@common.b_sh_contains(r, "A186"))
 }
+
+///|
+/// 批次二十報告：零 FAIL、PASS = 15、標題與誠實邊界正確。
+test "batch20_report" {
+  let r = report20()
+  assert_eq(b_sh_count_sub(r, "[FAIL]"), 0)
+  assert_eq(b_sh_count_sub(r, "[PASS]"), 15)
+  assert_true(
+    @common.b_sh_contains(
+      r, "批次二十實驗報告（T621–T627、A187–A193）",
+    ),
+  )
+  assert_true(@common.b_sh_contains(r, "PASS = 15"))
+  assert_true(@common.b_sh_contains(r, "T621"))
+  assert_true(@common.b_sh_contains(r, "A193"))
+  assert_true(@common.b_sh_contains(r, "零回填批次十九"))
+}
+
+///|
+/// 批次二十一報告：零 FAIL、PASS = 19、標題與誠實邊界正確。
+test "batch21_report" {
+  let r = report21()
+  assert_eq(b_sh_count_sub(r, "[FAIL]"), 0)
+  assert_eq(b_sh_count_sub(r, "[PASS]"), 24)
+  assert_true(
+    @common.b_sh_contains(
+      r, "批次二十一實驗報告（T628–T644、A194–A200）",
+    ),
+  )
+  assert_true(@common.b_sh_contains(r, "PASS = 24"))
+  assert_true(@common.b_sh_contains(r, "T644"))
+  assert_true(@common.b_sh_contains(r, "A200"))
+  assert_true(@common.b_sh_contains(r, "零回填批次二十"))
+}

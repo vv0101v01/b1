@@ -31,6 +31,14 @@ foundation/      算術與表示論地基（批次一至八）
        Bagaria 序數衍生拓撲與駐留反射結構、Π_n-反射向遞歸 Mahlo 歸約、分枝遞歸 Mahlo 消解、
        Takeuti–Arai 序數圖表系統 Od(Π_N)、KPΠ_{N+1} 切消坍縮與 Π_{N+1}-保守性
        （6 檔：diag_indesc／pi_collapse_topo／em_graphs_mahlo／pi_mahlo_resolve／od_pi_n／kppi_conservativity）
+  b20/ 批次二十：模型合成障礙群的邊界擴充——扇細化與核殘餘 H¹ 分級、局部逐片等價的拓撲反例、
+       合成圖 Čech 障礙（圈秩）、線性空洞錐（不可補償障礙 ≥ k−4）、重疊核典範形式、Sturm 視界邊界、
+       群值障礙與非阿貝爾軌道計數、有限模型 Mahlo 閉合（1 檔：model_synthesis）
+  b21/ 批次二十一：無損邊界擴充六方向落地——任意寬度置換同步與閉路共軛類、扇形細化守門 H¹=C(k,2)、
+       障礙堆深度軸與環 holonomy 類 n mod 3、視界矩陣銳利性與 Int64 資料驅動窗口、Snyder 視界表、
+       四層觀測等效、伽羅瓦對應計數與 Burnside、RP² 升維、分層障礙譜（障礙搬遷）、
+       證據分類帳與哥德爾殘餘分離、六判準 CI 閘門（6 檔：perm_sync／view_axis／galois_action／
+       stratified_barrier／axiom_align／synthesis_criteria）
   b19/ 批次十九：馬洛函子性反射（Sym^m 迴文對偶、Clebsch–Gordan、Plethysm）、自守商空間 G(F)\G(A_F) 小性框架（精確有理 Tamagawa 質量）、
        多宇宙橋接與 Langlands 語義網（四域閉迴路零單值性誤差、緊生成 Kan Resize）、對偶側範疇反射映射（IndCoh_N→QCoh、Ramanujan 缺陷）、
        反射與對偶雙向視角（Pontryagin 子商互換、反單調伽羅瓦概念格、Satake 雙向整矩陣）、局部到全域反射貫通（Sturm 視界、Čech H^1 阻礙）、
@@ -60,7 +68,7 @@ topos/           拓撲斯與高階範疇（批次九至十五、十八）
 axioms/          全域公理與自洽性審計（批次十二的 GA-1／GA-2／GA-3）
   axioms.mbt     LCT／Mahlo／LC 公理清單、有限模型檢核、三完備與哥德爾殘餘標記
 
-reports/         十九批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
+reports/         二十批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
 cmd/main/        可執行入口：依序印出批次一至十九的完整報告
 cmd/synth/       自主演算法合成與深度檢證戰役 CLI（`--deep` 模式自動合成 199 組演算法與宇宙規格）
 cmd/tools/       維護工具（見下）
@@ -72,7 +80,7 @@ docs/
 ## 套件依賴方向（無環）
 
 ```
-core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → foundation/b19 → reports → cmd/main → cmd/synth
+core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → foundation/b19 → foundation/b20 → reports → cmd/main → cmd/synth
 ```
 
 `reports` 依賴所有前置套件，`cmd/main` 只依賴 `reports`；反向依賴一律禁止

@@ -221,4 +221,16 @@ fn main {
   )
   println("")
   println(@reports.report19())
+  println("")
+  println(
+    "批次二十：模型合成障礙群的邊界擴充 → 扇細化分級 → 拓撲反例 → 圖障礙 → 線性空洞錐 → 典範形式 → Sturm 延拓 → 群值障礙",
+  )
+  println("")
+  println(@reports.report20())
+  println("")
+  println(
+    "批次二十一：置換同步 → 合成守門 → 視界軸 → 分層障礙 → 障礙堆 → 伽羅瓦對齊 → 六判準匯流",
+  )
+  println("")
+  println(@reports.report21())
 }

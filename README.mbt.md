@@ -5,9 +5,9 @@
 本專案不「陳述」定理，而是把每一條定理降為**可執行的整數／有理數等式**：程式跑完若無 `[FAIL]`，
 定理即獲得計算見證；同時誠實標明哪些部分屬「框架假設」（超出有限模型、由文獻保證）。
 
-- 十九個批次、**T1–T620**（批次十三撤下 T449–T454 六條，現存 614 條）、**A1–A186** 條演算法、構造生成器與自主超優化引擎
+- 二十一個批次、**T1–T644**（批次十三撤下 T449–T454 六條，現存 638 條）、**A1–A200** 條演算法、構造生成器與自主超優化引擎
 - 每個批次都有可執行報告：`moon run cmd/main` 逐條輸出 `[PASS]` / `[FAIL]`；另有自主演算法合成戰役 `moon run cmd/synth --target native -- --deep`
-- `moon test`：**266 / 266**（含各批白盒測試與報告契約測試）
+- `moon test`：**285 / 285**（含各批白盒測試與報告契約測試）
 - `moon check --deny-warn` 與 `moon fmt --check` 皆乾淨（CI 把關）
 - **倉庫零 Python**：依賴管路、死碼稽核、去重偵測全由 MoonBit 工具 `cmd/tools` 完成（見 `docs/DEBT.md`）
 - 死碼 0、逐字重複的函式體 0（`moon run cmd/tools --target native -- audit|dups`）
@@ -21,7 +21,7 @@ export PATH="$HOME/.moon/bin:$PATH"
 
 moon check --deny-warn   # 靜態檢查（警告即錯誤）
 moon test                # 全部白盒／黑盒測試
-moon run cmd/main        # 印出批次一至十六的完整實驗報告
+moon run cmd/main        # 印出批次一至二十一的完整實驗報告
 ```
 
 ## 批次總覽
@@ -47,6 +47,8 @@ moon run cmd/main        # 印出批次一至十六的完整實驗報告
 | 十七 | 對角 Mahlo 算子 $M^\Delta(X)$ → 可容許、$\Pi_n$-反射與 $\Pi^1_n$-不可描述譜系 → $\Pi_n$-反射序數與坍縮層級 → 顯式數學命名類與宇宙封閉圖 → 子宇宙碼與解碼函數依賴圖式 → 擴展直謂顯式數學 Mahlo 宇宙 → Bagaria 序數衍生拓撲與駐留反射（二進位跨距下界 $2^m$） → $\Pi_n$-反射向遞歸 Mahlo 歸約与分枝遞歸 Mahlo 消解 → Takeuti–Arai 序數圖表系統 $\mathrm{Od}(\Pi_N)$ → $\mathsf{KP}\Pi_{N+1}$ 切消坍縮與 $\Pi_{N+1}$-保守性 | T526–T555 | A126–A145 | **PASS = 50，FAIL = 0**（`docs/reports/REPORT17_output.txt`） |
 | 十八 | 超馬洛與高階宇宙反射拓撲斯 → 全域截面黏合構造（Freyd Sconing $|\Omega_{\mathcal{G}}|=|\tau|+1$ 與 Artin 黏合重構） → 坍縮序數與良基歸納（層可達性 $\mathsf{TI}$ vs $\mathsf{WMP}$ 分離、Gentzen 跳躍、Beklemishev 蟲遊戲） → Mahlo 反射與拓撲斯統一圖景（孤立原子對偶、Cantor–Bendixson $\equiv M^k$、$|\Omega_{\neg\neg}|=2^{|\kappa|-|d_m|}$、Baez–Dolan 群胚基數） → $\Pi_n$-反射與高階語義封閉層級（Tarski 分層真值、$\Sigma_n$-初等包殼、對數視界與六路大統一） | T556–T585 | A146–A165 | **PASS = 50，FAIL = 0**（`docs/reports/REPORT18_output.txt`） |
 | 十九 | 馬洛函子性反射（任意階 $\mathrm{Sym}^m$ 迴文對偶、Clebsch–Gordan、Plethysm） → 自守商空間 $G(F)\backslash G(\mathbb{A}_F)$ 小性框架（精確有理 Tamagawa 質量伸縮閉式、軌形歐拉基數） → 多宇宙橋接與 Langlands 語義網（四域閉迴路零單值性誤差、緊生成 Kan Resize） → 對偶側範疇反射映射（$\mathrm{IndCoh}_{\mathcal{N}}\to\mathrm{QCoh}$、奇異缺陷 $\equiv$ Ramanujan 違例、$L$-包分裂） → 反射與對偶雙向視角（Pontryagin 子商互換、反單調伽羅瓦概念格、Satake 雙向整矩陣） → 局部到全域反射貫通（Sturm 視界偽碰撞、Čech $\check{H}^1$ 阻礙二分） → 內部 Mahlo 宇宙與對象化對應（$\mathbf{Ext}\circ\mathbf{Obj}\simeq\mathrm{Id}$、Palmgren–Setzer 悖論分離與七路大統一） | T586–T620 | A166–A186 | **PASS = 56，FAIL = 0**（`docs/reports/REPORT19_output.txt`） |
+| 二十 | 模型合成障礙群的邊界擴充：扇細化與核殘餘 H¹ 分級 → 局部逐片等價的拓撲反例 → 合成圖 Čech 障礙（圈秩）→ 線性空洞錐與不可補償下界 → 重疊核典範形式與 Sturm 視界邊界 → 群值障礙與非阿貝爾軌道計數 → 有限模型 Mahlo 閉合 | T621–T627 | A187–A193 | **PASS = 15，FAIL = 0**（`docs/reports/REPORT20_output.txt`） |
+| 二十一 | 無損邊界擴充六方向落地：任意寬度置換同步（可解比例 1/w!）→ 扇形細化守門 H¹=C(k,2) → 障礙堆深度軸 → 環 holonomy 類 n mod 3 → 視界矩陣銳利性與 Int64 資料驅動窗口 → Snyder 視界表 → 四層觀測等效（必要非充分）→ 伽羅瓦對應計數與 Burnside → RP² 升維（H¹=H²=Z/2）→ 分層障礙譜（障礙搬遷 b₁→b₂）→ 證據分類帳與哥德爾殘餘分離 → 六判準 CI 閘門 | T628–T644 | A194–A200 | **PASS = 24，FAIL = 0**（`docs/reports/REPORT21_output.txt`） |
 
 每批的定理全集（含見證、反面見證計數、誠實性聲明）見 `THEOREMS*.md`。
 
@@ -67,7 +69,7 @@ cmd/tools/   維護工具（MoonBit）：deps／qualify／audit／dups／stats
 docs/        theorems/（定理全集）、reports/（報告輸出快照）
 ```
 
-- 依賴方向單向無環：`core → common → foundation/b1…b8 → topos/b9…b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → foundation/b19 → reports → cmd/main`。
+- 依賴方向單向無環：`core → common → foundation/b1…b8 → topos/b9…b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → foundation/b19 → foundation/b20 → reports → cmd/main`。
 - 跨套件名稱集中寫在每套件的 `zz_deps.mbt`（同套件多檔各寫 `using` 會 `[4051] declared twice`）；
   由 `moon run cmd/tools --target native -- deps` 以靜態分析維護，勿手改。
 - 只在 `test` 區塊使用的跨套件名稱寫成 `@alias.name`（`cmd/tools qualify` 自動改寫）。

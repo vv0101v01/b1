@@ -188,6 +188,7 @@ fn main {
   let argv = @env.args()
   let mut deep = false
   let mut out_path = ""
+  let mut specs_mode = false
   let mut i = 1
   while i < argv.length() {
     if argv[i] == "--deep" {
@@ -195,8 +196,17 @@ fn main {
     } else if argv[i] == "--out" && i + 1 < argv.length() {
       out_path = argv[i + 1]
       i = i + 1
+    } else if argv[i] == "--specs" {
+      specs_mode = true
     }
     i = i + 1
+  }
+  if specs_mode {
+    let fails = run_synth_specs()
+    if fails > 0 {
+      abort("synth --specs：規格未通過")
+    }
+    return
   }
   let sb = StringBuilder()
   emit_line(
