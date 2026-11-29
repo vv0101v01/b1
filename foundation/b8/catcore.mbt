@@ -436,7 +436,7 @@ pub fn b8_ps_cofree(cat : B8Cat, cc : Int32, a : Int32) -> B8PS {
   let sz : Array[Int32] = []
   let mut mx = 1
   for d in 0..<cat.nob {
-    let n = b8_pow_int(a, b8_hom(cat, cc, d).length())
+    let n = pow_int(a, b8_hom(cat, cc, d).length())
     sz.push(n)
     if n > mx {
       mx = n
@@ -466,23 +466,13 @@ pub fn b8_ps_cofree(cat : B8Cat, cc : Int32, a : Int32) -> B8PS {
               val = b8_digit(j, a, p)
             }
           }
-          acc = acc + val * b8_pow_int(a, k)
+          acc = acc + val * pow_int(a, k)
         }
         res[m * mx + j] = acc
       }
     }
   }
   b8_ps_make(cat, sz, res)
-}
-
-///|
-/// 整數冪（a^k，k ≥ 0）。
-pub fn b8_pow_int(a : Int32, k : Int32) -> Int32 {
-  let mut r = 1
-  for _ in 0..<k {
-    r = r * a
-  }
-  r
 }
 
 ///|
@@ -701,10 +691,10 @@ pub fn b8_point_functor_checks(
     lhs == f.sz[cc] + g.sz[cc]
   })
   let left_adj_ok = b8_for_all_objects(cat, fn(cc) -> Bool {
-    b8_nat_count(b8_ps_free_yoneda(cat, cc, a), f) == b8_pow_int(f.sz[cc], a)
+    b8_nat_count(b8_ps_free_yoneda(cat, cc, a), f) == pow_int(f.sz[cc], a)
   })
   let right_adj_ok = b8_for_all_objects(cat, fn(cc) -> Bool {
-    b8_nat_count(f, b8_ps_cofree(cat, cc, a)) == b8_pow_int(a, f.sz[cc])
+    b8_nat_count(f, b8_ps_cofree(cat, cc, a)) == pow_int(a, f.sz[cc])
   })
   (yoneda_ok, prod_ok, coprod_ok, left_adj_ok, right_adj_ok)
 }

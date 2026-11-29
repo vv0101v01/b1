@@ -14,7 +14,7 @@
 ///|
 /// 常數層 F_p 在物件 U 上的截面數 = p^{π₀(U)}。
 pub fn b10_sections_dim(s : B9Site, obj : Int32, pm : Int32) -> Int32 {
-  b8_pow_int(pm, b9_comp_count(s, obj))
+  pow_int(pm, b9_comp_count(s, obj))
 }
 
 ///|

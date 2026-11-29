@@ -331,7 +331,7 @@ pub fn b9_reps_generate(f : B8PS, g : B8PS) -> Bool {
   let nat = b8_nat_count(f, g)
   let mut bound = 1
   for v in 0..<c.nob {
-    bound = bound * b8_pow_int(g.sz[v], f.sz[v])
+    bound = bound * pow_int(g.sz[v], f.sz[v])
   }
   nat <= bound
 }

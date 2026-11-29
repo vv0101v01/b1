@@ -6,7 +6,6 @@ using @b8 {
   b8_cat_disc,
   b8_lan,
   b8_nat_count,
-  b8_pow_int,
   b8_ps_const,
   b8_ps_coprod,
   b8_ps_eq,
@@ -55,3 +54,6 @@ using @b9 {
   type B9Site,
   type B9Top,
 }
+
+///|
+using @core {pow_int}

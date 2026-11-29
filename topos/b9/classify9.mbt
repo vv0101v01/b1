@@ -45,7 +45,7 @@ pub fn b9_sub_gset_count(s : B9GSet) -> Int32 {
     return -1
   }
   let mut cnt = 0
-  for mask in 0..<b8_pow_int(2, s.n) {
+  for mask in 0..<pow_int(2, s.n) {
     let mut ok = true
     for gi in 0..<s.grp.k {
       for x in 0..<s.n {
@@ -66,7 +66,7 @@ pub fn b9_sub_gset_count(s : B9GSet) -> Int32 {
 ///|
 /// 分類子：回傳 (|Sub(X)|, 2^軌道數) 供比對；Ω 自身為兩點平凡集。
 pub fn b9_classifier(s : B9GSet) -> (Int32, Int32) {
-  (b9_sub_gset_count(s), b8_pow_int(2, b9_orbit_count(s)))
+  (b9_sub_gset_count(s), pow_int(2, b9_orbit_count(s)))
 }
 
 ///|

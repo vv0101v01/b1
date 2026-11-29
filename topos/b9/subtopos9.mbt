@@ -206,7 +206,7 @@ pub fn b9_lt_enumerate(s : B9Site) -> Array[B9LT] {
   for v in 0..<c.nob {
     let k = all[v].length()
     let funcs : Array[Array[Int32]] = []
-    let total = b8_pow_int(k, k)
+    let total = pow_int(k, k)
     for code in 0..<total {
       let f : Array[Int32] = []
       let mut rem = code

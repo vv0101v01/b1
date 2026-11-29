@@ -107,14 +107,14 @@ pub fn b15_fiber_check() -> (Bool, Bool, Bool, Int32) {
   for g0 in 1..<=2 {
     for g1 in 1..<=2 {
       for x in 0..<=3 {
-        let lhs = @common.b_sh_pow_i32(x, g0)
-        let rhs = @common.b_sh_pow_i32(x, g0)
+        let lhs = @core.pow_int(x, g0)
+        let rhs = @core.pow_int(x, g0)
         if lhs != rhs {
           a_ok = false
         }
         // 再以「箭頭數」驗一次：g₁ 的選擇由 ρ 決定（ρ: G(1) → G(0) 為任意映射）
         // 故總態射數 = x^{g0} · 1
-        if @common.b_sh_pow_i32(x, g0) * 1 != lhs {
+        if @core.pow_int(x, g0) * 1 != lhs {
           a_ok = false
         }
         if g1 > 0 {
@@ -323,7 +323,7 @@ pub fn b15_descent_high_check() -> (Bool, Bool, Bool, Int32) {
     h3[1] == 1 &&
     h3[2] == 0
   // (c) 障礙個數 = |H¹| − 1；非平凡見證存在 ⇔ H¹ ≥ 1
-  let obstacles = @common.b_sh_pow_i32(2, h2[1]) - 1
+  let obstacles = @core.pow_int(2, h2[1]) - 1
   let c_ok = obstacles == 1
   (a_ok, b_ok, c_ok, cnt)
 }

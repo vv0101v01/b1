@@ -82,7 +82,7 @@ pub fn b8reg_level(r : B8Reg, n : Int32) -> Array[Int32] {
   for _ in 0..<n {
     // 取所有子集
     let k = cur.length()
-    let nsub = b8u_pow2_int(k)
+    let nsub = pow_int(2, k)
     let nxt : Array[Int32] = []
     for mask in 0..<nsub {
       let members : Array[Int32] = []
@@ -96,16 +96,6 @@ pub fn b8reg_level(r : B8Reg, n : Int32) -> Array[Int32] {
     cur = nxt
   }
   cur
-}
-
-///|
-/// 2^k（Int32，k ≤ 30）。
-pub fn b8u_pow2_int(k : Int32) -> Int32 {
-  let mut r = 1
-  for _ in 0..<k {
-    r = r * 2
-  }
-  r
 }
 
 ///|
@@ -153,7 +143,7 @@ pub fn b8reg_powerset(r : B8Reg, i : Int32) -> Int32 {
   let ms = r.lists[i]
   let k = ms.length()
   let subs : Array[Int32] = []
-  for mask in 0..<b8u_pow2_int(k) {
+  for mask in 0..<pow_int(2, k) {
     let members : Array[Int32] = []
     for b in 0..<k {
       if ((mask >> b) & 1) == 1 {
@@ -441,7 +431,7 @@ pub fn b8wf_solution_count(
     val.push(0)
   }
   let mut count = 0
-  let total = b8_pow_int(k, n)
+  let total = pow_int(k, n)
   for code in 0..<total {
     let mut c = code
     for i in 0..<n {

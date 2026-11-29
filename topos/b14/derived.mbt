@@ -331,14 +331,14 @@ pub fn b14_adjunction_check() -> (Bool, Bool, Int32) {
         let m = b14_mod(a, bb, b14_f2_zero(bb, a))
         let left = b14_mod_hom_count(b14_j_shriek(b), m)
         // #Hom(B, j^*M) 以向量空間態射數 = 2^{b·bb}
-        if left != b_sh_pow_i32(2, b * bb) {
+        if left != pow_int(2, b * bb) {
           l_ok = false
         }
         cnt = cnt + 1
       }
       // j^* ⊣ j_*
       let n = b14_mod(a, b, b14_f2_zero(b, a))
-      let lhs = b_sh_pow_i32(2, n.b * b)
+      let lhs = pow_int(2, n.b * b)
       let rhs = b14_mod_hom_count(n, b14_j_star(b))
       if lhs != rhs {
         r_ok = false

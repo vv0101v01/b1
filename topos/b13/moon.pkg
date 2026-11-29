@@ -1,4 +1,5 @@
 import {
   "arena/langlands/common",
+  "arena/langlands/core",
   "arena/langlands/topos/b9",
 }

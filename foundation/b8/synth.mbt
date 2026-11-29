@@ -117,7 +117,7 @@ pub fn b8ss_inner_horn(s : B8SS, n : Int32, i : Int32) -> (Bool, Int32, Int32) {
   let nf = faces.length()
   // 相容族：下標元組（長度 n+1，第 i 位任意）
   let horns : Array[Array[Int32]] = []
-  let total : Int32 = b8_pow_int(nf, n + 1)
+  let total : Int32 = pow_int(nf, n + 1)
   for code in 0..<total {
     let t : Array[Int32] = []
     let mut c = code
@@ -191,7 +191,7 @@ pub fn b8ss_outer_horn(s : B8SS, n : Int32, i : Int32) -> (Bool, Int32, Int32) {
   let faces = s.dims[n - 1]
   let nf = faces.length()
   let horns : Array[Array[Int32]] = []
-  let total : Int32 = b8_pow_int(nf, n + 1)
+  let total : Int32 = pow_int(nf, n + 1)
   for code in 0..<total {
     let t : Array[Int32] = []
     let mut c = code

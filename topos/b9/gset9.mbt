@@ -326,7 +326,7 @@ pub fn b9_hom_gset(a : B9GSet, b : B9GSet) -> Int32 {
 ///|
 /// 集合間的映射個數 |S^T|。
 pub fn b9_hom_set(t : Int32, s : Int32) -> Int32 {
-  b8_pow_int(s, t)
+  pow_int(s, t)
 }
 
 // ───────────────────────── 扭子 ─────────────────────────

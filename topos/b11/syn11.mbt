@@ -64,7 +64,7 @@ pub fn b11_generic_model(g : B9Group, xs : Array[B9GSet]) -> Bool {
 /// 句法拓撲斯中終對象的子對象數：子 G-集合個數（以「軌道子集」計）。
 pub fn b11_sub_terminal(g : B9Group) -> Int32 {
   // 終對象 = 單點平凡作用；其子對象 = 軌道集的子集
-  b8_pow_int(2, b9_orbit_count(b9_gset_triv(g, 1)))
+  pow_int(2, b9_orbit_count(b9_gset_triv(g, 1)))
 }
 
 ///|

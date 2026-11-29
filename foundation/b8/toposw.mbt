@@ -12,26 +12,10 @@
 // ───────────────────────── 有理數運算 ─────────────────────────
 
 ///|
-/// 最大公因數。
-fn b8w_gcd(a : Int64, b : Int64) -> Int64 {
-  let mut x = if a < 0L { -a } else { a }
-  let mut y = if b < 0L { -b } else { b }
-  while y != 0L {
-    let t = x % y
-    x = y
-    y = t
-  }
-  if x == 0L {
-    1L
-  } else {
-    x
-  }
-}
-
-///|
 /// 有理數（分子, 分母），分母恆正且已約分。
 pub fn b8w_rat(n : Int64, d : Int64) -> (Int64, Int64) {
-  let g = b8w_gcd(n, d)
+  let g0 = gcd64(n, d)
+  let g = if g0 == 0L { 1L } else { g0 }
   let mut nn = n / g
   let mut dd = d / g
   if dd < 0L {
@@ -216,7 +200,7 @@ pub fn b8w_complex(
   for s in maxsimplices {
     // 所有子集
     let n = s.length()
-    for mask in 0..<b8u_pow2_int(n) {
+    for mask in 0..<pow_int(2, n) {
       let sub : Array[Int32] = []
       for b in 0..<n {
         if ((mask >> b) & 1) == 1 {

@@ -438,8 +438,7 @@ pub fn b18_artin_gluing_reconstruction_theorem() -> (Bool, Int32, Int32) {
       for s2 in 1..<=3 {
         // Sh(chain3) 中給定莖大小 (s0, s1, s2) 的層：由 r01 : S0 → S1（s1^s0 種）與 r12 : S1 → S2（s2^s1 種）唯一決定
         // （r02 強制等於 r12 ∘ r01 以滿足函子合成律！）
-        let sh_here = @common.b_sh_pow_i32(s1, s0) *
-          @common.b_sh_pow_i32(s2, s1)
+        let sh_here = @core.pow_int(s1, s0) * @core.pow_int(s2, s1)
         // Gl(i* j_*) 中：G ∈ Sh(U) 有 s2^s1 種；對每個 G，Γ_U(G) = {(x1, x2) ∈ S1×S2 : r12(x1)=x2} 大小恰為 s1！
         // 故黏合態射 η : S0 → i* j_*(G) 有 |Γ_U(G)|^s0 = s1^s0 種！我們逐一構造 r12 並實算 |Γ_U(G)|！
         let maps_12 = @b14.b14_all_maps(s1, s2)
@@ -453,7 +452,7 @@ pub fn b18_artin_gluing_reconstruction_theorem() -> (Bool, Int32, Int32) {
               }
             }
           }
-          gl_here = gl_here + @common.b_sh_pow_i32(gamma_u_sz, s0)
+          gl_here = gl_here + @core.pow_int(gamma_u_sz, s0)
         }
         if sh_here != gl_here {
           match_every = false

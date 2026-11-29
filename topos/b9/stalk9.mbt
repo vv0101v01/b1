@@ -165,7 +165,7 @@ pub fn b9_point_adjunction(
   n : Int32,
 ) -> (Int32, Int32) {
   let k = b9_stalk_count(f, s, p)
-  let lhs = b8_pow_int(n, k)
+  let lhs = pow_int(n, k)
   let rhs = b8_nat_count(f, b9_skyscraper(s, p, n))
   (lhs, rhs)
 }

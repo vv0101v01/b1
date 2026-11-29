@@ -344,8 +344,8 @@ pub fn b9_bar_diff(
   pm : Int32,
 ) -> (Array[Array[Int32]], Int32, Int32) {
   let k = g.k
-  let dimsrc = b8_pow_int(k, n)
-  let dimdst = b8_pow_int(k, n + 1)
+  let dimsrc = pow_int(k, n)
+  let dimdst = pow_int(k, n + 1)
   let rows : Array[Array[Int32]] = []
   for _ in 0..<dimdst {
     let row : Array[Int32] = []

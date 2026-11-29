@@ -23,14 +23,14 @@ pub(all) struct ZpN {
 ///|
 /// 建構（自動約化）。
 pub fn b7_zp(p : Int64, n : Int32, x : Int64) -> ZpN {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   { p, n, v: (x % m + m) % m, }
 }
 
 ///|
 /// 模數 pⁿ。
 pub fn b7_zp_mod(a : ZpN) -> Int64 {
-  b7_ipow(a.p, a.n)
+  pow64(a.p, a.n)
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn b7_zp_inv(a : ZpN) -> (ZpN, Bool) {
 ///|
 /// 加法與乘法的環公理抽樣檢查（含分配律、單位元、加法逆元）。
 pub fn b7_zp_ring_ok(p : Int64, n : Int32) -> Bool {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let samples : Array[Int64] = [0L, 1L, p, 2L * p, m - 1L, p * p]
   for xa in samples {
     for yb in samples {
@@ -113,8 +113,8 @@ pub fn b7_zp_ring_ok(p : Int64, n : Int32) -> Bool {
 ///|
 /// 歐拉定理：單位 a 滿足 a^φ(pⁿ) ≡ 1 (mod pⁿ)，φ(pⁿ) = pⁿ⁻¹(p−1)。
 pub fn b7_zp_euler_ok(p : Int64, n : Int32) -> Bool {
-  let m = b7_ipow(p, n)
-  let phi = b7_ipow(p, n - 1) * (p - 1L)
+  let m = pow64(p, n)
+  let phi = pow64(p, n - 1) * (p - 1L)
   let mut a = 1L
   while a < m {
     if a % p != 0L {
@@ -136,7 +136,7 @@ pub fn b7_zp_euler_ok(p : Int64, n : Int32) -> Bool {
 ///|
 /// 單位群階數（與 φ(pⁿ) 對照）。
 pub fn b7_zp_unit_count(p : Int64, n : Int32) -> Int64 {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let mut c = 0L
   let mut a = 1L
   while a < m {
@@ -160,7 +160,7 @@ pub fn b7_hensel(
   let mut r = (r0 % p + p) % p
   let mut k = 1
   while k < n {
-    let m = b7_ipow(p, k + 1)
+    let m = pow64(p, k + 1)
     let f = b7_poly_eval(coeffs, r, m)
     let df = b7_poly_eval(b7_poly_deriv(coeffs), r, m)
     if df % p == 0L {
@@ -258,15 +258,9 @@ pub fn b7_newton_polygon(
 }
 
 ///|
-/// 最大公因數。
-pub fn b7_gcd_i(a : Int32, b : Int32) -> Int32 {
-  gcd_int(a, b)
-}
-
-///|
 /// 邊的格長 ℓ = gcd(|Δi|, |Δj|)。
 pub fn b7_lattice_length(e : (Int32, Int32)) -> Int32 {
-  b7_gcd_i(e.0, e.1)
+  gcd_int(e.0, e.1)
 }
 
 ///|
@@ -333,7 +327,7 @@ pub fn b7_pick_check(poly0 : Array[(Int32, Int32)]) -> (Int32, Int32, Bool) {
   for i in 0..<poly.length() {
     let a = poly[i]
     let b = poly[(i + 1) % poly.length()]
-    boundary = boundary + b7_gcd_i(b.0 - a.0, b.1 - a.1)
+    boundary = boundary + gcd_int(b.0 - a.0, b.1 - a.1)
   }
   // 暴力數內部格點
   let mut imax = 0

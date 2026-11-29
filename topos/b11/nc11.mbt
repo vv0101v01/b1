@@ -12,7 +12,7 @@
 /// 主 G-叢的分類：G-扭子同構類 ≅ H^1(X; G)。對常係數 ℤ/p：
 /// |Bun_G(X)| = p^{dim H^1(X; ℤ/p)}（分類定理，見 H11-4）。
 pub fn b11_bundle_classes(cv : B9Cover, pm : Int32) -> Int32 {
-  b8_pow_int(pm, b9_cech_h(cv, 1, pm))
+  pow_int(pm, b9_cech_h(cv, 1, pm))
 }
 
 ///|

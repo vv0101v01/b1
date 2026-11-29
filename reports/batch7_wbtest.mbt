@@ -155,7 +155,7 @@ test "p-adic arithmetic, Newton polygon, intersection form" {
   assert_eq(@b7.b7_zp_unit_count(5L, 3), 100L)
   let (root, ok) = b7_hensel([-2L, 0L, 1L], 7L, 4, 3L)
   assert_true(ok)
-  assert_eq(b7_poly_eval([-2L, 0L, 1L], root, b7_ipow(7L, 4)), 0L)
+  assert_eq(b7_poly_eval([-2L, 0L, 1L], root, pow64(7L, 4)), 0L)
   let poly : Array[(Int32, Int32)] = [(0, 4), (6, 0)]
   assert_eq(@b7.b7_lattice_length((6, 4)), 2)
   assert_eq(b7_blowup_count(b7_newton_polygon(poly)), 1)

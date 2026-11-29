@@ -146,8 +146,8 @@ pub fn b15_chain_groupoid_check(n : Int32) -> (Bool, Int32) {
   let mut cnt = 0
   let mut code = 0
   while code < total {
-    let rsel = code % b14_pow(nr, n)
-    let msel = code / b14_pow(nr, n)
+    let rsel = code % pow_int(nr, n)
+    let msel = code / pow_int(nr, n)
     // 解出每節點關係
     let rs : Array[Int32] = []
     let mut t = rsel
@@ -217,16 +217,6 @@ pub fn b15_chain_groupoid_check(n : Int32) -> (Bool, Int32) {
     }
   }
   (ok, cnt)
-}
-
-///|
-/// 整數冪（避免依賴浮點或外部函式庫）。
-pub fn b14_pow(base : Int32, e : Int32) -> Int32 {
-  let mut r = 1
-  for _ in 0..<e {
-    r = r * base
-  }
-  r
 }
 
 // ═════════ T487：批次十四缺口 3（∞-層化只做到度 1） ═════════
@@ -417,7 +407,7 @@ pub fn b15_shadow_gap() -> (Int32, Int32) {
   let rho1 : Array[Array[Int32]] = [[1]]
   let m1 = @b14.b14_mod(1, 1, rho1)
   let m2 = @b14.b14_mod(1, 1, rho1)
-  let shadow = @common.b_sh_pow_i32(2, 1) * @common.b_sh_pow_i32(2, 1)
+  let shadow = @core.pow_int(2, 1) * @core.pow_int(2, 1)
   let real = @b14.b14_mod_hom_count(m1, m2)
   (shadow, real)
 }

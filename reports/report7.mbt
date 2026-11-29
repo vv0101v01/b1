@@ -414,7 +414,7 @@ pub fn report7() -> String {
   s = s +
     fmt_b(
       "T229 Hensel 提升正確（f(root) ≡ 0 mod 7⁴）",
-      hok && b7_poly_eval([-2L, 0L, 1L], hen, b7_ipow(7L, 4)) == 0L,
+      hok && b7_poly_eval([-2L, 0L, 1L], hen, pow64(7L, 4)) == 0L,
     )
   let np_poly : Array[(Int32, Int32)] = [(0, 4), (6, 0)]
   let (pa, pb, pok2) = b7_pick_check(np_poly)

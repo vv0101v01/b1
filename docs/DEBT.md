@@ -115,15 +115,26 @@ pub fn b_sh_arr_eq(a, b) { @core.go_arr_eq(a, b) }
 3. **新增 `topos/b18`（層級 20）無環橋接拓撲斯與高階證明論**：
    - 同時重用 `@b9`（遺址覆蓋）、`@b10`（Čech $H^0$）、`@b13`（群胚疊）、`@b14`（空間拓撲、篩、鏈複形）、`@b16`（Mahlo / IIRD）與 `@b17`（$\Pi_n$-反射、Bagaria 衍生算子、Takeuti–Arai `B17Od`），零重複造輪子完成 `T556–T585` 與 `A146–A165`。
 
-## 八、驗收
+## 八、批次十九跨套件語義級去重、`@core.Rat` 升格與性能除錯
+
+1. **消除全倉 9 個跨套件語義重複算術／公因數輔助函式（統一收斂至 `@core`）**：
+   - 刪除 `common/shared.mbt`（`b_sh_pow_i32`）、`foundation/b8/catcore.mbt`（`b8_pow_int`）、`foundation/b8/welling.mbt`（`b8u_pow2_int`）、`topos/b15/g14a.mbt`（`b14_pow`）四份 `Int32` 冪次重造輪子，全倉 11 個套件統一改用 `@core.pow_int`；
+   - 刪除 `foundation/b7/ffcurve.mbt`（`b7_ipow`）與 `foundation/b7/padichodge.mbt`（`b7_ipow_pow_int`），統一改用 `@core.pow64`；
+   - 刪除 `foundation/b7/padicgeom.mbt`（`b7_gcd_i`）、`foundation/b8/toposw.mbt`（`b8w_gcd`）與 `topos/b18/mahlo_topos_landscape.mbt`（`b18_gcd_i32`）三份重複 `gcd`，統一改用 `@core.gcd_int`／`@core.gcd64`；
+   - 為 `@core.Rat` 補齊 `#derive(Eq, Debug)`（因 `Rat::make` 恆正規化分母為正且互質，結構相等即數學有理數相等），消除手寫分子分母比較樣板。
+2. **新增 `foundation/b19`（層級 21）無環統合朗蘭茲、拓撲斯與內部 Mahlo 對象化**：
+   - 新增 7 個模組檔案（`T586–T620`、`A166–A186`，`PASS = 56`），直接重用 `@b1`（`Adele`、`Idele`、`SplitBundle`、`QSeries`）、`@b2`（`satake_power_sums`、`sym2_satake`、`x011_curve`）、`@b3`（`RootDatum`、`aut_a_pj`、`galois_a_pj`、`cusp_basis_sl2`）、`@b6`（Shtuka 樹 Hecke）、`@b12`（`b12_lc_complete`）、`@b16`..`@b18` 與 `@axioms`；
+   - 性能除錯：將 `M_{24}(SL_2(Z))` Sturm 視界窮舉由 $3^6$ 對 `QSeries` 分配降維為 $5^3 = 125$ 組線性差分零空間判準，並控制大素數擴域 $GF(p^j)$ 點計數階數，使全套白盒測試於毫秒級完成。
+
+## 九、驗收
 
 | 檢查 | 結果 |
 |---|---|
 | `moon fmt --check` | 通過 |
 | `moon check --deny-warn` | 0 error、0 warning |
-| `moon test` | **258 / 258** |
-| `moon run cmd/main` | **754** 行 `[PASS]`、0 行 `[FAIL]`（批次十八 `PASS = 50`） |
+| `moon test` | **266 / 266** |
+| `moon run cmd/main` | **810** 行 `[PASS]`、0 行 `[FAIL]`（批次十九 `PASS = 56`） |
 | `moon run cmd/synth --target native -- --deep` | `[ALL PHASES PASS]`（合成 **199** 組演算法與宇宙規格） |
 | `deps --check` / `qualify --check` | 0 漂移 |
 | `audit`（含自遞迴死碼偵測） | **死碼 0** |
-| `dups`（及 `>= 25` 字元全倉掃描） | **重複 0**（已掃描 1,490 函式） |
+| `dups`（及 `>= 25` 字元全倉掃描） | **重複 0**（已掃描 1,538 函式） |

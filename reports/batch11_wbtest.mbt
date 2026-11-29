@@ -146,7 +146,7 @@ test "batch11_m5_bundles" {
     let st = b9_site(t)
     let cv = b10r_maxcover(st)
     let h1 = b9_cech_h(cv, 1, 5)
-    assert_eq(b11_bundle_classes(cv, 5), b8_pow_int(5, h1))
+    assert_eq(b11_bundle_classes(cv, 5), pow_int(5, h1))
     if b11_bundle_trivial(cv, 5) {
       trivial_cnt = trivial_cnt + 1
     }

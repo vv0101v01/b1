@@ -158,7 +158,7 @@ fn b11_ordered_basis(
   n : Int32,
 ) -> Array[Array[Int32]] {
   let k = cv.fam.length()
-  let total = b8_pow_int(k, n + 1)
+  let total = pow_int(k, n + 1)
   let out : Array[Array[Int32]] = []
   for code in 0..<total {
     let tup : Array[Int32] = []

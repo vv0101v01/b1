@@ -136,7 +136,7 @@ pub fn b11_min_subcover(t : B9Top, fam : Array[Int32]) -> Int32 {
   // 暴力搜尋最小子族
   let k = fam.length()
   let mut best = k
-  for mask in 0..<b8_pow_int(2, k) {
+  for mask in 0..<pow_int(2, k) {
     let mut cnt = 0
     let acc : Array[Bool] = []
     for _ in 0..<top {
@@ -177,7 +177,7 @@ pub fn b11_cover_stats(t : B9Top) -> (Int32, Int32, Int32) {
   let mut covers = 0
   let mut worst = 0
   let mut trivial = 0
-  for mask in 0..<b8_pow_int(2, n) {
+  for mask in 0..<pow_int(2, n) {
     let acc : Array[Bool] = []
     for _ in 0..<top {
       acc.push(false)

@@ -403,7 +403,7 @@ pub fn b7_cp_rand_tensor(
 ///|
 /// GHZ 型張量 T(i₁..i_N) = 1（若全部相等）否則 0，維度 d^N（平坦）。
 pub fn b7_ghz_tensor(d : Int32, n_modes : Int32) -> Array[Double] {
-  let total = b_sh_pow_i32(d, n_modes)
+  let total = pow_int(d, n_modes)
   let out : Array[Double] = []
   for idx in 0..<total {
     let mut same = true

@@ -61,7 +61,7 @@ pub fn b8mm_decode(code : Int32, n : Int32, p : Int32) -> Array[Int32] {
 /// 矩陣是否可逆（以窮舉配對乘法判定）。
 pub fn b8mm_invertible(a : Array[Int32], n : Int32, p : Int32) -> Bool {
   let id = b8mm_id(n)
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let mut ok = false
   for code in 0..<total {
     let b = b8mm_decode(code, n, p)
@@ -82,7 +82,7 @@ pub fn b8mm_invertible(a : Array[Int32], n : Int32, p : Int32) -> Bool {
 ///|
 /// 可逆矩陣之數（窮舉）。
 pub fn b8mm_units_bruteforce(n : Int32, p : Int32) -> Int32 {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let mut c = 0
   for code in 0..<total {
     if b8mm_invertible(b8mm_decode(code, n, p), n, p) {
@@ -96,9 +96,9 @@ pub fn b8mm_units_bruteforce(n : Int32, p : Int32) -> Int32 {
 /// |GL_n(F_p)| = Π (p^n − p^i)。
 pub fn b8mm_units_formula(n : Int32, p : Int32) -> Int32 {
   let mut r = 1
-  let pn = b8_pow_int(p, n)
+  let pn = pow_int(p, n)
   for i in 0..<n {
-    r = r * (pn - b8_pow_int(p, i))
+    r = r * (pn - pow_int(p, i))
   }
   r
 }
@@ -106,7 +106,7 @@ pub fn b8mm_units_formula(n : Int32, p : Int32) -> Int32 {
 ///|
 /// 冪等元之數（窮舉）。
 pub fn b8mm_idempotents(n : Int32, p : Int32) -> Int32 {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let mut c = 0
   for code in 0..<total {
     let a = b8mm_decode(code, n, p)
@@ -127,7 +127,7 @@ pub fn b8mm_idempotents(n : Int32, p : Int32) -> Int32 {
 ///|
 /// 元素 a 生成的雙邊理想（加法子群 + 左右乘法封閉），以位元遮罩表示。
 pub fn b8mm_ideal_of(a : Array[Int32], n : Int32, p : Int32) -> Int32 {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let mut mask = 0
   // 加法封閉：從 {a} 出發反覆加入 x·y 與 x+y
   let inmask : Array[Bool] = []
@@ -195,7 +195,7 @@ pub fn b8mm_ideal_of(a : Array[Int32], n : Int32, p : Int32) -> Int32 {
 ///|
 /// 雙邊理想之數（對每個元素求其生成理想，取相異者；並驗證 0 與全環）。
 pub fn b8mm_count_ideals(n : Int32, p : Int32) -> Int32 {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let ids : Array[Int32] = []
   for code in 0..<total {
     let mk = b8mm_ideal_of(b8mm_decode(code, n, p), n, p)
@@ -230,7 +230,7 @@ pub fn b8mm_transpose(a : Array[Int32], n : Int32) -> Array[Int32] {
 ///|
 /// 轉置是反同構：(AB)^T = B^T A^T（窮舉 p = 2, n = 2, 3）。
 pub fn b8mm_transpose_anti(n : Int32, p : Int32) -> Bool {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let mut ok = true
   for c1 in 0..<total {
     let a = b8mm_decode(c1, n, p)
@@ -305,7 +305,7 @@ fn b8mm_modinv(a : Int32, p : Int32) -> Int32 {
 ///|
 /// e A e 的元素個數（e 為冪等元）。
 pub fn b8mm_corner_size(e : Array[Int32], n : Int32, p : Int32) -> Int32 {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let seen : Array[Int32] = []
   for _ in 0..<total {
     seen.push(-1)
@@ -338,7 +338,7 @@ pub fn b8mm_corner_size(e : Array[Int32], n : Int32, p : Int32) -> Int32 {
 ///|
 /// 秩 r 的冪等元之數（窮舉）。
 pub fn b8mm_idempotents_rank(n : Int32, p : Int32, r : Int32) -> Int32 {
-  let total = b8_pow_int(p, n * n)
+  let total = pow_int(p, n * n)
   let mut c = 0
   for code in 0..<total {
     let a = b8mm_decode(code, n, p)

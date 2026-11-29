@@ -272,23 +272,6 @@ pub fn b18_subtopos_booleanization_and_geom_tower_theorem() -> (
 // ═════════ (∞,1)-拓撲斯 Postnikov 截斷視界與 Baez–Dolan 群胚宇宙基數（A161, T578–T579） ═════════
 
 ///|
-/// 最大公因數（用於精確有理數約分）。
-fn b18_gcd_i32(a : Int32, b : Int32) -> Int32 {
-  let mut x = if a < 0 { -a } else { a }
-  let mut y = if b < 0 { -b } else { b }
-  while y != 0 {
-    let r = x % y
-    x = y
-    y = r
-  }
-  if x == 0 {
-    1
-  } else {
-    x
-  }
-}
-
-///|
 /// 由邊清單 `(src, dst, is_inv)` 建構 `@b13.B13Groupoid`。
 pub fn b18_make_groupoid(
   n : Int32,
@@ -348,7 +331,8 @@ pub fn b18_groupoid_baez_dolan_card(gpd : @b13.B13Groupoid) -> (Int32, Int32) {
       if aut_x > 0 {
         let nn = num * aut_x + den
         let dd = den * aut_x
-        let g = b18_gcd_i32(nn, dd)
+        let g0 = @core.gcd_int(nn, dd)
+        let g = if g0 == 0 { 1 } else { g0 }
         num = nn / g
         den = dd / g
       }

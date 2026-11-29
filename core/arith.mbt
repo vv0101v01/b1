@@ -211,6 +211,7 @@ pub fn legendre(a : Int64, p : Int64) -> Int32 {
 
 ///|
 /// Rational number: normalized num/den with den > 0.
+#derive(Eq, Debug)
 pub(all) struct Rat(Int64, Int64)
 
 ///|

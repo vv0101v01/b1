@@ -171,7 +171,7 @@ test "w9 inverse image is local constant on preimage" {
     let u = b9_open_fun(fmap, spt, y)
     let f2 = b9_inverse(u, b9_groth_spatial(y), b8_ps_const(spt.cat, 2))
     for v in 0..<y.cat.nob {
-      assert_eq(f2.sz[v], b8_pow_int(2, b9_comp_count(y, v)))
+      assert_eq(f2.sz[v], pow_int(2, b9_comp_count(y, v)))
     }
   }
   let _ = gpt
@@ -589,7 +589,7 @@ test "w9 subobject counts in Set[G]" {
   for n in [1, 2, 3] {
     let (a, b) = b9_classifier(b9_gset_triv(g, n))
     assert_eq(a, b)
-    assert_eq(a, b8_pow_int(2, n))
+    assert_eq(a, pow_int(2, n))
   }
   let (a, b) = b9_classifier(b9_gset_reg(g))
   assert_eq(a, b)

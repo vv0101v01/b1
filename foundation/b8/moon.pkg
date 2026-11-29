@@ -1,5 +1,6 @@
 import {
   "arena/langlands/common",
+  "arena/langlands/core",
   "moonbitlang/core/bigint",
   "moonbitlang/core/math",
 }

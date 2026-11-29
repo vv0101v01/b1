@@ -24,7 +24,7 @@ pub fn b8u_level_sizes(nmax : Int32) -> Array[Int32] {
     if s >= 31 {
       s = -1
     } else {
-      s = b8u_pow2_int(s)
+      s = pow_int(2, s)
     }
   }
   out
@@ -64,7 +64,7 @@ pub fn b8u_cf(k : Int32) -> Int32 {
 pub fn b8u_reachable(k : Int32) -> Bool {
   let mut ok = false
   for lam in 0..<k {
-    if lam < 31 && k <= b8u_pow2_int(lam) {
+    if lam < 31 && k <= pow_int(2, lam) {
       ok = true
     }
   }

@@ -115,7 +115,7 @@ pub fn b10_subgroup_index_count(g : B9Group, n : Int32) -> Int32 {
   }
   let want = g.k / n
   let mut cnt = 0
-  let total = b8_pow_int(2, g.k)
+  let total = pow_int(2, g.k)
   for mask in 0..<total {
     // 必須含單位元 0
     if ((mask >> 0) & 1) == 1 {
@@ -154,7 +154,7 @@ pub fn b10_conj_class_count(g : B9Group, n : Int32) -> Int32 {
     return 0
   }
   let want = g.k / n
-  let total = b8_pow_int(2, g.k)
+  let total = pow_int(2, g.k)
   let subs : Array[Int32] = []
   for mask in 0..<total {
     if ((mask >> 0) & 1) == 1 {

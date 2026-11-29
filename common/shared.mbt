@@ -96,13 +96,3 @@ pub fn b_sh_yn(b : Bool) -> String {
     "否"
   }
 }
-
-///|
-/// Int32 整數冪（全倉共用單一實作，消除 b7／b13／b14 三份重複副本）。
-pub fn b_sh_pow_i32(base : Int32, exp : Int32) -> Int32 {
-  let mut r = 1
-  for _ in 0..<exp {
-    r = r * base
-  }
-  r
-}

@@ -193,7 +193,7 @@ pub fn b7_monodromy_nilpotent_ok() -> Bool {
 ///|
 /// Teichmüller 代表元：ω(a) = lim a^{p^m} mod pⁿ。
 pub fn b7_teichmuller(a : Int64, p : Int64, n : Int32) -> Int64 {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let mut x = (a % m + m) % m
   for _ in 0..<40 {
     let y = b7_mod_pow(x, p, m)
@@ -208,11 +208,11 @@ pub fn b7_teichmuller(a : Int64, p : Int64, n : Int32) -> Int64 {
 ///|
 /// Teichmüller 展開：把位數向量 (a_0, …, a_{n−1}) 送到 Σ p^i ω(a_i) mod pⁿ。
 pub fn b7_witt_encode(digits : Array[Int64], p : Int64, n : Int32) -> Int64 {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let mut s = 0L
   for i in 0..<n {
     let d = if i < digits.length() { digits[i] } else { 0L }
-    s = (s + b7_ipow(p, i) * b7_teichmuller(d, p, n)) % m
+    s = (s + pow64(p, i) * b7_teichmuller(d, p, n)) % m
   }
   (s % m + m) % m
 }
@@ -220,7 +220,7 @@ pub fn b7_witt_encode(digits : Array[Int64], p : Int64, n : Int32) -> Int64 {
 ///|
 /// 反解：x = Σ_{i<n} p^i ω(a_i) ⇒ a_i 逐位求得（a_i ≡ 當前值 mod p，再除以 p）。
 pub fn b7_witt_decode(x : Int64, p : Int64, n : Int32) -> Array[Int64] {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let mut y = (x % m + m) % m
   let out : Array[Int64] = []
   for i in 0..<n {
@@ -230,7 +230,7 @@ pub fn b7_witt_decode(x : Int64, p : Int64, n : Int32) -> Array[Int64] {
     // diff 必為 p 的倍數
     y = diff / p
     // 保持在 [0, p^{n−1−i}) 內
-    let modn = b7_ipow(p, n - i - 1)
+    let modn = pow64(p, n - i - 1)
     y = (y % modn + modn) % modn
   }
   out
@@ -239,7 +239,7 @@ pub fn b7_witt_decode(x : Int64, p : Int64, n : Int32) -> Array[Int64] {
 ///|
 /// 雙射檢定：W_n(F_p) ≅ Z/pⁿ（對所有元素 encode∘decode = id 且位數全覆蓋）。
 pub fn b7_witt_bijection_ok(p : Int64, n : Int32) -> Bool {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let seen : Array[Bool] = []
   for _ in 0..<m.to_int() {
     seen.push(false)
@@ -267,8 +267,8 @@ pub fn b7_ghost(digits : Array[Int64], p : Int64, i : Int32) -> Int64 {
   let mut s = 0L
   for j in 0..<(i + 1) {
     let aj = if j < digits.length() { digits[j] } else { 0L }
-    let e = b7_ipow_pow_int(p, i - j)
-    s = s + b7_ipow(p, j) * b7_ipow_pow_int(aj, e.to_int())
+    let e = pow64(p, i - j)
+    s = s + pow64(p, j) * pow64(aj, e.to_int())
   }
   s
 }
@@ -290,10 +290,10 @@ pub fn b7_witt_add_ghost(
     // a_i = (w_i − Σ_{j<i} p^j a_j^{p^{i−j}}) / p^i
     let mut acc = target[i]
     for j in 0..<i {
-      let e = b7_ipow_pow_int(p, i - j)
-      acc = acc - b7_ipow(p, j) * b7_ipow_pow_int(out[j], e.to_int())
+      let e = pow64(p, i - j)
+      acc = acc - pow64(p, j) * pow64(out[j], e.to_int())
     }
-    out.push(acc / b7_ipow(p, i) % p)
+    out.push(acc / pow64(p, i) % p)
   }
   out
 }
@@ -301,7 +301,7 @@ pub fn b7_witt_add_ghost(
 ///|
 /// Witt 加法與整數加法的相容性：encode(a) + encode(b) ≡ encode(a ⊕_W b) (mod pⁿ)。
 pub fn b7_witt_add_compatible_ok(p : Int64, n : Int32) -> Bool {
-  let m = b7_ipow(p, n)
+  let m = pow64(p, n)
   let mut x = 0L
   while x < m {
     let mut y = 0L
@@ -320,16 +320,6 @@ pub fn b7_witt_add_compatible_ok(p : Int64, n : Int32) -> Bool {
 }
 
 // ───────────────────────── 完美oid：完美性與 tilt ─────────────────────────
-
-///|
-/// 整數冪的 Int64 版（供 ghost 分量）。
-pub fn b7_ipow_pow_int(x : Int64, e : Int32) -> Int64 {
-  let mut r = 1L
-  for _ in 0..<e {
-    r = r * x
-  }
-  r
-}
 
 ///|
 /// 有限域 F_{p²} = F_p[t]/(t² + t + 1) 的 Frobenius 像大小。
@@ -412,7 +402,7 @@ pub fn b7_tilt_involution_ok(p : Int64, layers : Int32) -> Bool {
 /// 分歧指數 e = p^m 與剩餘次數 f = 1，故 |O/p| = p（兩邊相同）。
 /// 回傳 (e, f, |O_K/p|, |O_{K^♭}/p|)。
 pub fn b7_tilt_invariants(p : Int64, m : Int32) -> (Int64, Int64, Int64, Int64) {
-  let e = b7_ipow(p, m)
+  let e = pow64(p, m)
   (e, 1L, p, p)
 }
 

@@ -25,4 +25,7 @@ using @b9 {
 }
 
 ///|
-using @common {b_sh_arr_eq, b_sh_pow_i32}
+using @common {b_sh_arr_eq}
+
+///|
+using @core {pow_int}

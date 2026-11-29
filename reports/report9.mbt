@@ -395,7 +395,7 @@ pub fn report9() -> String {
     let row : Array[Int32] = []
     for v in 0..<y.cat.nob {
       row.push(f2.sz[v])
-      if f2.sz[v] != b8_pow_int(2, b9_comp_count(y, v)) {
+      if f2.sz[v] != pow_int(2, b9_comp_count(y, v)) {
         t316 = false
       }
     }

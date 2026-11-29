@@ -1,6 +1,7 @@
 import {
   "arena/langlands/axioms",
   "arena/langlands/common",
+  "arena/langlands/core",
   "arena/langlands/foundation/b16",
   "arena/langlands/foundation/b17",
   "arena/langlands/topos/b13",

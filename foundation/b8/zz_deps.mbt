@@ -3,3 +3,6 @@
 
 ///|
 using @common {b_sh_arr_eq}
+
+///|
+using @core {gcd64, pow_int}

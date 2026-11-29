@@ -60,16 +60,6 @@ pub fn b7_vp(x : Int64, p : Int64) -> Int32 {
   n
 }
 
-///|
-/// 整數冪 p^k。
-pub fn b7_ipow(p : Int64, k : Int32) -> Int64 {
-  let mut r = 1L
-  for _ in 0..<k {
-    r = r * p
-  }
-  r
-}
-
 // ───────────────────────── Weierstrass 曲線 ─────────────────────────
 
 ///|
@@ -284,7 +274,7 @@ pub fn b7_conductor(c : W7) -> (Int64, Bool) {
       if p < 5L && fe > 0 {
         wild = true
       }
-      n = n * b7_ipow(p, fe)
+      n = n * pow64(p, fe)
       while rest % p == 0L {
         rest = rest / p
       }
@@ -297,7 +287,7 @@ pub fn b7_conductor(c : W7) -> (Int64, Bool) {
     if rest < 5L && fe > 0 {
       wild = true
     }
-    n = n * b7_ipow(rest, fe)
+    n = n * pow64(rest, fe)
   }
   (n, wild)
 }
@@ -317,7 +307,7 @@ pub fn b7_ff_curve_minimal(p : Int64, k : Int32) -> W7 {
   if kk >= 6 {
     b7_short(0L, 1L)
   } else {
-    b7_short(0L, b7_ipow(p, kk))
+    b7_short(0L, pow64(p, kk))
   }
 }
 

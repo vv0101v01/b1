@@ -440,7 +440,7 @@ pub fn report11() -> String {
     let st = b9_site(t)
     let cv = b10r_maxcover(st)
     let bun = b11_bundle_classes(cv, 5)
-    if !(bun == b8_pow_int(5, b9_cech_h(cv, 1, 5))) {
+    if !(bun == pow_int(5, b9_cech_h(cv, 1, 5))) {
       bun_ok = false
     }
     let cst = b8_ps_const(st.cat, 2)

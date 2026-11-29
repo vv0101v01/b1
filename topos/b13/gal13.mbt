@@ -392,7 +392,7 @@ pub fn b13_hom_gset_count(a : B9GSet, b : B9GSet) -> Int32 {
   let k = a.grp.k
   let mut count = 0
   // 以「每個元素獨立選擇像」的窮舉上限：b.n ^ a.n，對小集合可行
-  let total = b_sh_pow_i32(b.n, a.n)
+  let total = pow_int(b.n, a.n)
   for code in 0..<total {
     let map : Array[Int32] = []
     let mut t = code
