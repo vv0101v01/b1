@@ -5,12 +5,12 @@
 ///   deps [--check]   維護／檢查 zz_deps.mbt 與 moon.pkg（取代 tools/regen_deps.py）
 ///   qualify [--check] 把「只在 test 區塊使用」的名稱改成 @als.name（取代 tools/qualify_test_uses.py）
 ///   audit            死碼與未使用宣告清單（減債用）
-///   dups             逐字重複的函式體（去重用）
+///   dups [--short]   逐字重複的函式體（預設 ≥120 字元；--short 掃描 ≥25 字元）
 ///   stats            行數／宣告數統計
 ///   synthesize       合成判準守門（批次二十一判據，CI 用）
 
 ///|
-const USAGE : String = "用法: moon run cmd/tools --target native -- deps|qualify|audit|dups|stats|why <套件>|synthesize [--check]"
+const USAGE : String = "用法: moon run cmd/tools --target native -- deps|qualify|audit|dups [--short]|stats|why <套件>|synthesize [--check]"
 
 ///|
 fn main {
@@ -37,7 +37,7 @@ fn main {
     "deps" => run_deps(root, check_only)
     "qualify" => run_qualify(root, check_only)
     "audit" => run_audit(root)
-    "dups" => run_dups(root)
+    "dups" => run_dups(root, arg1 == "--short")
     "stats" => run_stats(root)
     "why" => run_why(root, arg1)
     "synthesize" => {
@@ -412,7 +412,8 @@ fn body_key(src : Source, start : Int32) -> String? {
 }
 
 ///|
-fn run_dups(root : String) -> Unit {
+fn run_dups(root : String, short_mode : Bool) -> Unit {
+  let min_len = if short_mode { 25 } else { 120 }
   let idx = build_index(root)
   let entries : Map[String, Array[String]] = Map([])
   let mut total = 0
@@ -426,7 +427,7 @@ fn run_dups(root : String) -> Unit {
         }
         match body_key(src, d.pos) {
           Some(key) =>
-            if key.length() >= 120 {
+            if key.length() >= min_len {
               total = total + 1
               let tag = f + ":" + d.name
               match entries.get(key) {
@@ -440,7 +441,9 @@ fn run_dups(root : String) -> Unit {
     }
   }
   println(
-    "=== 逐字重複的函式體（token 正規化後完全相同，長度 ≥ 120） ===",
+    "=== 逐字重複的函式體（token 正規化後完全相同，長度 ≥ " +
+    min_len.to_string() +
+    "） ===",
   )
   let mut groups = 0
   let mut extra = 0

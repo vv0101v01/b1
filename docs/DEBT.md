@@ -178,3 +178,15 @@ pub fn b_sh_arr_eq(a, b) { @core.go_arr_eq(a, b) }
 5. **修正批次二十殘留**：`model_synthesis.mbt` 的 T625b docstring 由 `−48` 改為實算 `1`（並註明初版誤填）。
 6. **驗收**：`moon test` **285 / 285**、`moon run cmd/main` `[PASS] = 849` / `[FAIL] = 0`、
    `stats` 28 套件 / 210 檔案 / 72,510 行。
+
+## 十一、批次二十二：十二拼圖相變—湧現社會、跨批次語義去重與兩處幾何耦合實算修正
+
+1. **新增套件層級**：`pkg_rank("foundation/b22") = 24`、`reports = 25`、`cmd/main = 26`、`cmd/tools = 27`、`cmd/synth = 28`、`cmd/emerg = 29`；`deps --check` 與 `qualify --check` 全程 0 漂移。
+2. **兩處被實算糾正的幾何直覺**：
+   * `T645` 雙三角共邊複形 `(0,1,2) ∪ (0,2,3)`：初版以為只在單邊 `(0,1)` 加 `+3` 即可由單錐 `(0,1,2)` 清零調和分量，實算發現共邊 `(0,2)` 的上邊界耦合使調和能量為 `27/8` 且殘留外環投影；改以局部上邊界渦旋 `[+1, +1, -1, 0, ...]` 見證，實算調和能量精確為 `3/1 → 0/1`。
+   * `T647` 捏合複形 `pinch(5)` 消奇異手術：初版一次刪去所有含 `edge_deg > 2` 的三角面，實算發現子午輻條 `(i, 5)` 因同時鄰接兩枚北殼面與一枚貫軸面而具 `edge_deg = 3`，誤刪全部 15 面使 `b₂ = 0`；改為「迭代切除最大重數奇異軸（`max_deg = 5` 極軸 `(5,6)`）」，第一輪切去 5 枚貫軸面後全部子午邊重數自動降回 `2`，精確恢復 `(b₀,b₁,b₂) = (1,0,1)` 真流形。
+3. **跨批次深度去重與減債（擴充 `cmd/tools dups --short` 全倉掃描 `≥ 25` 字元）**：
+   * `sheaf_hodge_laplacian.mbt` 之 `b22_hodge_decompose_1form` 一階梯度投影直接委派 `b22_game_hodge_decompose_rat`，消除重複組裝 $L_0 = d_0^\top d_0$；`b22_game_hodge_orthogonality_theorem` 直接呼叫 `b22_coupled_game_flow`（`0/1` 與 `1/1`）；刪除 `b22_desingularize_pinch` 未使用參數 `nv`、消除 `egraph_ocf_grokking.mbt` 多餘 `ENPow2` 包裝分支與 `cmd/emerg` 未使用 `StringBuilder`；
+   * 刪除 `foundation/b21/perm_sync.mbt` 重複函式 `b21_s3`（及 `b20_nonabelian_obstruction_count`、`b21_burnside_witness` 內手抄 `S₃` 陣列與 `let _ = s3` 死綁定），全倉統一重用 `@b20.b20_s3_perms()`，並把 `b21_burnside_witness` 由手填常數改為實際遍歷 `S₃` 計算不動點和；
+   * 將 `foundation/b1/hitchin.mbt` 之 `spectral_genus` 由與 `hitchin_base_dim_closed` 逐字相同的閉式改為獨立 Riemann–Hurwitz 分枝覆蓋公式，使 `T26` 成為非循環數學檢驗，同時使全倉 `dups --short`（`≥ 25` 字元，掃描 **2,176** 函式）與預設 `dups`（`≥ 120` 字元，掃描 **1,660** 函式）雙雙達到 **重複群組 = 0**！
+4. **驗收**：`moon test` **293 / 293**（WASM 與 native 雙目標全過）、`moon run cmd/main` `[PASS] = 879` / `[FAIL] = 0`、`cmd/emerg --check --sweep --society` 全綠、`audit` 死碼 = 0、`stats` **30 套件 / 219 檔案 / 75,736 行 / 2,367 頂層宣告（公開 2,120）**。

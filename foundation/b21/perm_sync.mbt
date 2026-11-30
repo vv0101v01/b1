@@ -22,14 +22,8 @@
 /// 環 `Z/m` 上的置換同步模型：n 個模型、邊 = 環相鄰對。
 pub(all) struct B21RingSync {
   n : Int32
-  /// 每條邊 `(i, i+1 mod n)` 的群元素編號（`S₃` 的 0..5，見 `b21_s3`）
+  /// 每條邊 `(i, i+1 mod n)` 的群元素編號（`S₃` 的 0..5，見 `@b20.b20_s3_perms`）
   vals : Array[Int32]
-}
-
-///|
-/// `S₃` 的 6 個置換（`p[k]` = 位置 k 的像）。
-pub fn b21_s3() -> Array[Array[Int32]] {
-  [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
 }
 
 ///|
@@ -51,7 +45,7 @@ pub fn b21_s3_inv(a : Array[Int32]) -> Array[Int32] {
 ///|
 /// 群元素編號（找不到回 -1）。
 pub fn b21_s3_idx(a : Array[Int32]) -> Int32 {
-  let s3 = b21_s3()
+  let s3 = @b20.b20_s3_perms()
   for i in 0..<6 {
     if s3[i] == a {
       return i
@@ -64,11 +58,9 @@ pub fn b21_s3_idx(a : Array[Int32]) -> Int32 {
 /// `g` 的 `k` 次冪。
 pub fn b21_s3_pow(g : Array[Int32], k : Int32) -> Array[Int32] {
   let mut r = [0, 1, 2]
-  let s3 = b21_s3()
   for _ in 0..<k {
     r = b21_s3_mul(g, r)
   }
-  let _ = s3
   r
 }
 
@@ -79,7 +71,7 @@ pub fn b21_s3_pow(g : Array[Int32], k : Int32) -> Array[Int32] {
 /// 而「不一致且三邊皆不為單位」的組數 = 24（乘法通道 `Σ_g (6 − |C(g)|)` 的閉路封裝）。
 /// 回傳 `(total, consistent, inconsistent, nonunit_triples)`。
 pub fn b21_cycle_inconsistency_w3() -> (Int32, Int32, Int32, Int32) {
-  let s3 = b21_s3()
+  let s3 = @b20.b20_s3_perms()
   let mut consistent = 0
   let mut nonunit = 0
   for i in 0..<6 {
@@ -105,7 +97,7 @@ pub fn b21_cycle_inconsistency_w3() -> (Int32, Int32, Int32, Int32) {
 /// ⇒ 障礙的**分類**比「階數比值」精細，與 T627 的非阿貝爾軌道計數一致。
 /// 回傳 `(classes, identity_class_size, rest, one)`。
 pub fn b21_cycle_conjugacy_classes() -> (Int32, Int32, Int32, Int32) {
-  let s3 = b21_s3()
+  let s3 = @b20.b20_s3_perms()
   // 收集 36 個閉 3-循環，按共軛軌道分類
   let marked : Array[Bool] = []
   for _ in 0..<216 {
@@ -344,7 +336,6 @@ pub fn b21_perm_table(w : Int32) -> Array[Array[Int32]] {
     }
     fact.push(f)
   }
-  let _ = total
   for code in 0..<total {
     let available : Array[Int32] = []
     for i in 0..<w {

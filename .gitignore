@@ -10,6 +10,7 @@ _build/
 *.tmp
 report_ci.txt
 synth_ci.txt
+*_ci.txt
 
 # MoonBit dependencies cache
 .mooncakes/

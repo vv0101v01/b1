@@ -233,4 +233,13 @@ fn main {
   )
   println("")
   println(@reports.report21())
+  println("")
+  println(
+    "批次二十二：層霍奇拉普拉斯與錐手術 → 博弈霍奇紅皇后相變 → 主動認識論視界滲流與 B₄ 容錯",
+  )
+  println(
+    "        → 遺址重整化群與自組織臨界（SOC）→ E-Graph OCF 符號頓悟與多項式對齊 → 拓撲 MAP-Elites 與開放 Mahlo 湧現社會",
+  )
+  println("")
+  println(@reports.report22())
 }

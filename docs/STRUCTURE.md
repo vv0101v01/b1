@@ -39,6 +39,11 @@ foundation/      算術與表示論地基（批次一至八）
        四層觀測等效、伽羅瓦對應計數與 Burnside、RP² 升維、分層障礙譜（障礙搬遷）、
        證據分類帳與哥德爾殘餘分離、六判準 CI 閘門（6 檔：perm_sync／view_axis／galois_action／
        stratified_barrier／axiom_align／synthesis_criteria）
+  b22/ 批次二十二：十二拼圖相變—湧現智能體社會——精確有理細胞層霍奇拉普拉斯、任意圖 (w!)^{-b₁} 同步與二維鏈環消奇異、
+       博弈霍奇分解與紅皇后極限環相變 α_c=1/3 及同調旋度稅、主動認識論自由能推論與視界滲流結晶及 B₄ 拜占庭隔離、
+       遺址區塊重整化群與自組織臨界恆溫器（SOC）及臨界變慢二階奴役、E-Graph 等式飽和 OCF 坍縮與集體符號頓悟及 w=10 多項式對齊、
+       拓撲 MAP-Elites 踏腳石與開放內部 Mahlo 跨世代自舉及哥德爾誠實閉環
+       （6 檔：sheaf_hodge_laplacian／game_hodge_mechanism／active_epistemic_horizon／rg_soc_criticality／egraph_ocf_grokking／coevolution_mahlo_society）
   b19/ 批次十九：馬洛函子性反射（Sym^m 迴文對偶、Clebsch–Gordan、Plethysm）、自守商空間 G(F)\G(A_F) 小性框架（精確有理 Tamagawa 質量）、
        多宇宙橋接與 Langlands 語義網（四域閉迴路零單值性誤差、緊生成 Kan Resize）、對偶側範疇反射映射（IndCoh_N→QCoh、Ramanujan 缺陷）、
        反射與對偶雙向視角（Pontryagin 子商互換、反單調伽羅瓦概念格、Satake 雙向整矩陣）、局部到全域反射貫通（Sturm 視界、Čech H^1 阻礙）、
@@ -68,19 +73,20 @@ topos/           拓撲斯與高階範疇（批次九至十五、十八）
 axioms/          全域公理與自洽性審計（批次十二的 GA-1／GA-2／GA-3）
   axioms.mbt     LCT／Mahlo／LC 公理清單、有限模型檢核、三完備與哥德爾殘餘標記
 
-reports/         二十批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
-cmd/main/        可執行入口：依序印出批次一至十九的完整報告
+reports/         二十二批可執行報告（`render_report*` / `report*`）與白盒測試（`*_wbtest.mbt`）
+cmd/main/        可執行入口：依序印出批次一至二十二的完整報告
 cmd/synth/       自主演算法合成與深度檢證戰役 CLI（`--deep` 模式自動合成 199 組演算法與宇宙規格）
+cmd/emerg/       相變掃描、跨世代湧現智能體社會與 RTX 6000 戰役規格匯出 CLI（`--check` / `--sweep` / `--society` / `--export-spec`）
 cmd/tools/       維護工具（見下）
 docs/
-  theorems/      各批定理全集 THEOREMS*.md（批次十三至十九見 THEOREMS13.md … THEOREMS19.md）
+  theorems/      各批定理全集 THEOREMS*.md（批次十三至二十二見 THEOREMS13.md … THEOREMS22.md）
   reports/       各批報告的歷史輸出快照 REPORT*_output.txt
 ```
 
 ## 套件依賴方向（無環）
 
 ```
-core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → foundation/b19 → foundation/b20 → reports → cmd/main → cmd/synth
+core → common → foundation/b1 … b8 → topos/b9 → b10 → b11 → b13 → b14 → b15 → foundation/b12 → axioms → foundation/b16 → foundation/b17 → topos/b18 → foundation/b19 → foundation/b20 → foundation/b21 → foundation/b22 → reports → cmd/main → cmd/tools → cmd/synth → cmd/emerg
 ```
 
 `reports` 依賴所有前置套件，`cmd/main` 只依賴 `reports`；反向依賴一律禁止
@@ -105,14 +111,15 @@ moon run cmd/tools --target native -- deps --check
 moon run cmd/tools --target native -- qualify   # 只在 test 中使用的名稱 → @alias.name
 moon run cmd/tools --target native -- qualify --check
 moon run cmd/tools --target native -- audit     # 死碼清單（減債用）
-moon run cmd/tools --target native -- dups      # 逐字重複的函式體（去重用）
+moon run cmd/tools --target native -- dups      # 逐字重複的函式體（≥120 字元；加 --short 掃描 ≥25 字元）
 moon run cmd/tools --target native -- stats     # 行數／宣告數
-moon run cmd/tools --target native -- why topos/b14   # 為何要 import 某套件
+moon run cmd/tools --target native -- synthesize --check  # 合成判準守門 S1–S5
+moon run cmd/tools --target native -- why topos/b14       # 為何要 import 某套件
 ```
 
 `deps` 的兩條設計約束：
 1. **層級即契約**：`pkg_rank()` 明列 core → common → b1 … b8 → b9 … b15 → b12 → axioms
-   → b16 → b17 → topos/b18 → reports → cmd/main → cmd/synth；只允許由高 rank 指向低 rank，因此 import 圖**不可能有環**。
+   → b16 → b17 → topos/b18 → b19 → b20 → b21 → b22 → reports → cmd/main → cmd/tools → cmd/synth → cmd/emerg；只允許由高 rank 指向低 rank，因此 import 圖**不可能有環**。
 2. **語義比較**：`--check` 比較的是「alias＋名稱」的集合與「路徑＋別名」的集合，
    不是文字，所以 `moon fmt` 要怎麼斷行都不會造成假漂移。
 

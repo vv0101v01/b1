@@ -1,0 +1,90 @@
+批次二十二實驗報告（T645–T664、A201–A210）
+====================================
+PASS = 30（20 條定理檢證 + 10 條引擎／負見證里程碑），FAIL = 0；精確整數與 @core.Rat 見證、零浮點、零回填批次二十一
+
+── 模組一  層霍奇—拉普拉斯、任意圖同步與分層鏈環消奇異（T645–T647、A201–A202） ──
+[PASS] T645  【計算推導定理 · 層霍奇正交分解與錐手術自由能相變】ω = d₀Φ ⊕ d₁ᵀψ ⊕ ω_harm 三重內積全為 0；樹枝尾巴調和投影 = 0（零假警報）；未填洞渦旋能量 ‖ω_harm‖² = 3/1 → 定點補面後歸 0；耦合跨越 J_c = μ_cone 一階相變成立
+[PASS] A201  【演算法引擎 · 精確有理數層霍奇分解器】`b22_hodge_decompose_1form` 在任意連通胞腔複形上精確分離梯度、局部旋度與全域 H¹ 渦旋
+[PASS] T646  【計算推導定理 · 任意圖非阿貝爾同步普適律】落實批次二十一建議 #2：P(solvable) = (w!)^{-(E-V+c)} 於樹（216/216 = 1）、菱形雙環 b₁=2（216/7776 = 1/36）、不連通圖 E=4,c=2,b₁=1（216/1296 = 1/6）全數精確吻合
+[PASS] T647  【計算推導定理 · 二維頂點鏈環同調三分類與消奇異】落實批次二十一建議 #1：RP² 全頂點鏈環 (1,1)；S²∨S² 黏合點 (b₀,b₁)=(2,2)；pinch(5) 極點 b₁=5、赤道 b₁=2；切除 5 貫軸奇異面後同調 (1,0,5) → (1,0,1) 恢復真流形
+[PASS] A202  【演算法引擎 · 鏈環奇異檢測與爆破修復器】`b22_vertex_link_homology` + `b22_desingularize_pinch` 自動定位超度奇異軸並恢復局部圓鏈環
+
+── 模組二  博弈論霍奇分解、紅皇后極限環相變與同調機制設計（T648–T650、A203–A204） ──
+[PASS] T648  【計算推導定理 · 博弈圖霍奇正交分解與純調和失穩】ω_G = ω_pot ⊕ ω_harm 滿足畢氏能量恆等式；純位勢分量收斂至純納什均衡，純調和分量納什數 = 0 且陷入長度 4 永久極限環（負見證 N22-1）
+[PASS] A203  【演算法引擎 · 精確有理數博弈霍奇分解器】`b22_game_hodge_decompose_rat` 零浮點分離任意雙智能體局部邊收益流之位勢場與調和旋度
+[PASS] T649  【計算推導定理 · 紅皇后極限環相變臨界值 α_c = 1/3】當 α < 1/3（如 3/10）全初態收斂至唯一純納什均衡；跨越 α > 1/3（如 2/5）納什均衡瞬間湮滅並躍入長度 4 紅皇后追逐相，諧波組挫單調遞增
+[PASS] T650  【計算推導定理 · 同調旋度稅機制設計逆轉紅皇后震盪】對超臨界 α=3/4 紅皇后博弈課徵同調旋度稅 τ = ω_harm 後，閉迴路旋度精確歸零，極限環瞬間坍縮回唯一純納什均衡（數目=1）
+[PASS] A204  【演算法引擎 · 同調旋度稅對齊器】`b22_cohomological_tax_alignment_theorem` 不改動節點局部獎勵下精確消除非保守博弈渦旋
+
+── 模組三  主動認識論推論、視界滲流結晶與副協調 B₄ 容錯（T651–T653、A205–A206） ──
+[PASS] T651  【框架對齊 · 有限精確見證 · 主動認識論推論擊穿偽碰撞】M₂₄(SL₂(Z)) 125 假設池：被動欠視界盲探殘留 25 個偽碰撞解（負見證 N22-2）；主動認識論碰撞熵最小化僅用 1 步鎖定唯一真解並於 q³..q¹² 零誤差外推
+[PASS] A205  【演算法引擎 · 離散期望自由能主動探針】`b22_active_epistemic_foraging` 自動繞開零資訊空洞槽位並最大化版本空間分裂率
+[PASS] T652  【計算推導定理 · 認識論視界滲流結晶相變】5 智能體素數視界 [2,3,5,7,11]：孤立歧義度 1155 → 亞臨界森林 385 → 跨越滲流橋接邊瞬間坍縮至唯一截面 |Γ| = 1（協同增益 1155×，新素數 13,17,19 外推 100% 精確）
+[PASS] A206  【演算法引擎 · 多智能體視界滲流黏合器】`b22_horizon_percolation_gluing` 量化局部無知智能體連通湧現全域真知之一階相變
+[PASS] T653  【計算推導定理 · Belnap B₄ 雙格 + 衝突度隔離拜占庭容錯相變】天真匯聚陷入 Both 爆炸（負見證 N22-3）；隔離器吸收未知態 Nn 並於污染數 f=1,2 (<5/2) 100% 還原 Tt，跨過 f=3 翻轉
+
+── 模組四  遺址區塊重整化群、自組織臨界恆溫器與快慢譜隙奴役（T654–T656、A207） ──
+[PASS] T654  【框架對齊 · 精確有理 RG 流 · 區塊多數決不動點與相分離】R₃(p)=3p²-2p³ 具精確不動點 {0, 1/2, 1}，臨界排斥斜率 R₃'(1/2) = 3/2 > 1；p₀=1/3 與 2/3 經 3 步粗粒化雙向奔赴 <1/10 與 >9/10
+[PASS] T655  【計算推導定理 · 自組織臨界（SOC）雪崩刀鋒釘選】固定過冷雪崩 = 1（凍結）、固定過熱雪崩 = 12（飽和鎖死，負見證 N22-4）；SOC 恆溫器自冷熱雙端皆自動釘選至臨界雪崩規模 = 4 ∈ [4,8]
+[PASS] A207  【演算法引擎 · 自組織臨界回饋恆溫器】`b22_soc_thermostat_run` 無需人工調溫即維持群體於長程傳播且非飽和之混沌邊緣
+[PASS] T656  【計算推導定理 · 臨界變慢與精確有理數絕熱奴役二階收斂】舒爾補 S(1/2)=-3/8；當譜隙比 ε 由 1/2 降至 1/10，Sylvester 不變流形殘差由 3/32 暴降至 19/4000（O(ε²) 壓縮 >18×）
+
+── 模組五  E-Graph 等式飽和、集體符號頓悟相變與多項式置換對齊（T657–T659、A208–A209） ──
+[PASS] T657  【計算推導定理 · E-Graph 同餘閉包飽和與 Mahlo-OCF 跨階坍縮】含冗餘與遞迴草稿（成本 11、OCF ≥ ω）經飽和提取自動降階為無遞迴閉式（成本 6、OCF < ω），k=0..16 逐點 100% 全等
+[PASS] A208  【演算法引擎 · Mahlo-OCF 引導等式飽和引擎】`B22EGraph` + `b22_eg_extract_min_ocf` 消除順序依賴局部重寫死胡同
+[PASS] T658  【計算推導定理 · 黏合截面臨界『集體符號頓悟（Grokking）』相變】欠臨界截面 m=2 命中等差偽解，視界外命中 0/10（負見證 N22-5）；黏合跨過 m=4 瞬間頓悟 < ω 真指數閉式，視界外命中 8/8（100%）
+[PASS] A209  【演算法引擎 · 層黏合驅動符號頓悟合成管線】連接多智能體截面滲流與 `@b16.b16_synth_ocf_guided` 超優化器
+[PASS] T659  【計算推導定理 · 多項式時間 S_w 對齊突破 w=10 階乘牆】寬度 w=10（10! = 3,628,800）：未對齊中點權重融合失配 16/16 → `b22_poly_perm_align` 對齊後失配 0/16，且抗 [-1,+1] 局部微擾 100% 精確恢復
+
+── 模組六  拓撲 MAP-Elites、開放內部 Mahlo 社會攀升與誠實閉環（T660–T664、A210） ──
+[PASS] T660  【計算推導定理 · 拓撲 MAP-Elites 踏腳石保留定理】單目標貪婪演化陷落欺騙性局部近似（殘餘誤差 884）；拓撲分艙檔案館（填滿 4 格生態位）保留高同調踏腳石並交配達成誤差 0
+[PASS] T661  【計算推導定理 · 開放內部 Mahlo 跨世代技能對象化攀升】4 世代 UMahloSub(f) 往返全無損，子宇宙容量嚴格攀升 [5 < 22 < 80 < 682]；開放消去安全且全域自指越界叛變被 Palmgren–Setzer 守衛 100% 攔截（負見證 N22-6）
+[PASS] A210  【演算法引擎 · 開放內部 Mahlo 跨世代工具庫編譯器】連接群體頓悟算子與 `@b19.b19_objectify_refl_system` 自舉鏈
+[PASS] T662  【計算推導定理 · 十二塊拼圖端到端湧現大統一匯流】E1–E8 全鏈路里程碑通過數 = 8/8（精確見證校驗和 = 2060）
+[PASS] T663  【計算推導定理 · 證據分類帳與六組負見證全檢】總計 20 條（Computed=17、Framework=2、Residual=1）；N22-1..N22-6 六組負見證全數真實觸發拒絕（非恆真檢驗）
+[PASS] T664  【誠實殘餘定理 · 全域三公理對齊與哥德爾 G2 開放邊界】GA-1 邏輯鏈有界、GA-3 完備成立，且開放湧現社會誠實保留 GA-2 馬洛無窮性與 G2 自證不可得殘餘（Residual = 1）
+
+── 誠實框架假設與負見證摘要 ──
+  * 框架假設（Framework = 2）：T651 任意權模形式 Sturm 無窮延拓上界引用文獻；T654 熱力學極限連續臨界指數引用重整化群理論，本引擎驗有限精確有理流。
+  * 負見證（Negative Witnesses = 6）：N22-1 純調和紅皇后無納什均衡、N22-2 被動欠視界偽碰撞、N22-3 未隔離 B₄ 矛盾爆炸、N22-4 亞臨界凍結與超臨界飽和、N22-5 欠視界過擬合外推歸零、N22-6 封閉全域自指消去越界攔截。
+  * 零回填承諾：批次一至二十一既有程式碼零語義改動，全程零浮點。
+[cmd/emerg] Batch 22 Emergence & Phase-Transition Verification Gate
+  report22: PASS=30, FAIL=0 | MasterUnification=8/8 (checksum=2060)
+  Ledger: total=20 (Computed=17, Framework=2, Residual=1), NegWitnessesAllActive=true
+=== [SWEEP 1/4] 認識論視界滲流結晶曲線（primes=[2,3,5,7,11], M=2310, x*=1729） ===
+  edges=0 | cluster_V=1 | compatible_global_sections |Γ|=1155 | synergy_compression=1x
+  edges=1 | cluster_V=2 | compatible_global_sections |Γ|=385 | synergy_compression=3x
+  edges=2 | cluster_V=3 | compatible_global_sections |Γ|=77 | synergy_compression=15x
+  edges=3 | cluster_V=4 | compatible_global_sections |Γ|=11 | synergy_compression=105x
+  edges=4 | cluster_V=5 | compatible_global_sections |Γ|=1 | synergy_compression=1155x
+=== [SWEEP 2/4] 博弈論霍奇旋度比例 α 相變曲線（理論臨界點 α_c = 1/3） ===
+  alpha=0 | pure_Nash=1 | max_limit_cycle=0 | phase=POTENTIAL_CONVERGENT
+  alpha=1/5 | pure_Nash=1 | max_limit_cycle=0 | phase=POTENTIAL_CONVERGENT
+  alpha=3/10 | pure_Nash=1 | max_limit_cycle=0 | phase=POTENTIAL_CONVERGENT
+  alpha=33/100 | pure_Nash=1 | max_limit_cycle=0 | phase=POTENTIAL_CONVERGENT
+  alpha=17/50 | pure_Nash=0 | max_limit_cycle=4 | phase=RED_QUEEN_VORTEX
+  alpha=2/5 | pure_Nash=0 | max_limit_cycle=4 | phase=RED_QUEEN_VORTEX
+  alpha=4/5 | pure_Nash=0 | max_limit_cycle=4 | phase=RED_QUEEN_VORTEX
+=== [SWEEP 3/4] 離散雪崩增益掃描 vs 自組織臨界恆溫器（V=12） ===
+  fixed_gain K=2 -> avalanche_size=1/12
+  fixed_gain K=4 -> avalanche_size=1/12
+  fixed_gain K=6 -> avalanche_size=1/12
+  fixed_gain K=8 -> avalanche_size=1/12
+  fixed_gain K=10 -> avalanche_size=1/12
+  fixed_gain K=14 -> avalanche_size=12/12
+  fixed_gain K=20 -> avalanche_size=12/12
+  SOC_thermostat -> pinned K*=11, critical_avalanche=4/12, edge_of_chaos=true
+=== [SWEEP 4/4] 黏合視界長度 m 驅動『集體符號頓悟（Grokking）』曲線 ===
+  glued_horizon m=3 | ocf_rank=5 | formula=(k * (k - 1)) | OOD_exact=0/9
+  glued_horizon m=4 | ocf_rank=8 | formula=(3^(k) + (1 - (2^(k) << 1))) | OOD_exact=8/8
+  glued_horizon m=5 | ocf_rank=8 | formula=(3^(k) + (1 - (2^(k) << 1))) | OOD_exact=7/7
+  glued_horizon m=6 | ocf_rank=8 | formula=(3^(k) + (1 - (2^(k) << 1))) | OOD_exact=6/6
+  glued_horizon m=7 | ocf_rank=8 | formula=(3^(k) + (1 - (2^(k) << 1))) | OOD_exact=5/5
+=== [SOCIETY] 拓撲 MAP-Elites + 開放內部 Mahlo 宇宙四世代自舉社會追蹤 ===
+  MAP-Elites vs Greedy EA: greedy_stuck_err=884, map_elites_err=0, active_niches=4
+  Generation G0 -> UMahloSub(f_0) decoded_El_M_capacity=5 (roundtrip_verified=true)
+  Generation G1 -> UMahloSub(f_1) decoded_El_M_capacity=22 (roundtrip_verified=true)
+  Generation G2 -> UMahloSub(f_2) decoded_El_M_capacity=80 (roundtrip_verified=true)
+  Generation G3 -> UMahloSub(f_3) decoded_El_M_capacity=682 (roundtrip_verified=true)
+  Palmgren-Setzer Guard: open_elim_safe=true, closed_self_ref_rebel_blocked=true
+[OK] All Batch 22 emergence & phase-transition checks green.

@@ -645,14 +645,7 @@ pub fn b20_group_h1_dichotomy(
 /// 同一 |Hom| = 3 卻給出不同障礙計數 ⇒ 「階數比值法」在非阿貝爾係數下失效。
 /// 回傳 `(s3_classes, a3_classes, ratio_method_fails)`。
 pub fn b20_nonabelian_obstruction_count() -> (Int32, Int32, Bool) {
-  let perms : Array[Array[Int32]] = [
-    [0, 1, 2],
-    [0, 2, 1],
-    [1, 0, 2],
-    [1, 2, 0],
-    [2, 0, 1],
-    [2, 1, 0],
-  ]
+  let perms = b20_s3_perms()
   let mul = fn(a : Array[Int32], b : Array[Int32]) -> Array[Int32] {
     [a[b[0]], a[b[1]], a[b[2]]]
   }

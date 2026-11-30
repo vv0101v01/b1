@@ -63,13 +63,24 @@ pub fn b21_galois_s3_witness() -> (Int32, Int32, Bool, Bool) {
 /// 以 `S₃` 作用在 `X = {1,2,3}`（自然作用）與 `X = S₃`（正則作用）驗證。
 /// 回傳 `(nat_orbits, reg_orbits, nat_burnside, reg_burnside)`。
 pub fn b21_burnside_witness() -> (Int32, Int32, Int32, Int32) {
-  let s3 = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
-  // 自然作用在 3 點：Fix(e)=3、Fix(3 個對換)=1、Fix(2 個 3-循環)=0
-  let nat = (3 + 1 + 1 + 1 + 0 + 0) / 6
-  // 正則作用在 S₃ 自身：Fix(e)=6，其餘 0
-  let reg = (6 + 0 + 0 + 0 + 0 + 0) / 6
-  let _ = s3
-  (nat, reg, (3 + 1 + 1 + 1) / 6, 6 / 6)
+  let s3 = @b20.b20_s3_perms()
+  let mut fix_nat_sum = 0
+  let mut fix_reg_sum = 0
+  for g in s3 {
+    for x in 0..<3 {
+      if g[x] == x {
+        fix_nat_sum = fix_nat_sum + 1
+      }
+    }
+    for h in s3 {
+      if b21_s3_mul(g, h) == h {
+        fix_reg_sum = fix_reg_sum + 1
+      }
+    }
+  }
+  let nat = fix_nat_sum / s3.length()
+  let reg = fix_reg_sum / s3.length()
+  (nat, reg, fix_nat_sum / 6, fix_reg_sum / 6)
 }
 
 ///|

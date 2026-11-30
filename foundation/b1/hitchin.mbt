@@ -46,9 +46,12 @@ pub fn higgs_total_dim(n : Int32, g : Int32) -> Int32 {
 }
 
 ///|
-/// Genus of the spectral curve for GL_n: g_s = n²(g−1)+1.
+/// Genus of the spectral curve for GL_n via Riemann–Hurwitz on an n-sheeted cover
+/// of a genus-g curve with discriminant ramification degree n(n−1)(2g−2):
+/// 2g_s − 2 = n(2g − 2) + n(n − 1)(2g − 2).
 pub fn spectral_genus(n : Int32, g : Int32) -> Int32 {
-  n * n * (g - 1) + 1
+  let two_g_minus_2 = 2 * g - 2
+  1 + (n * two_g_minus_2 + n * (n - 1) * two_g_minus_2) / 2
 }
 
 ///|

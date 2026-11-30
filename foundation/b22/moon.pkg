@@ -1,0 +1,13 @@
+import {
+  "arena/langlands/axioms",
+  "arena/langlands/common",
+  "arena/langlands/core",
+  "arena/langlands/foundation/b1",
+  "arena/langlands/foundation/b12",
+  "arena/langlands/foundation/b16",
+  "arena/langlands/foundation/b19",
+  "arena/langlands/foundation/b20",
+  "arena/langlands/foundation/b21",
+  "arena/langlands/foundation/b7",
+  "arena/langlands/topos/b18",
+}
