@@ -221,7 +221,13 @@ fn main {
   let mut mode_sweep = false
   let mut mode_society = false
   let mut mode_report = false
+  let mut mode_report23 = false
   let mut export_path = ""
+  let mut export_dast_path = ""
+  let mut denoise_in_path = ""
+  let mut denoise_out_path = ""
+  let mut exact_in_path = ""
+  let mut exact_out_path = ""
   let mut i = 1
   while i < args.length() {
     let a = args[i]
@@ -231,17 +237,90 @@ fn main {
       mode_society = true
     } else if a == "--report" {
       mode_report = true
+    } else if a == "--report23" {
+      mode_report23 = true
     } else if a == "--export-spec" && i + 1 < args.length() {
       export_path = args[i + 1]
       i = i + 1
+    } else if a == "--export-dast-corpus" && i + 1 < args.length() {
+      export_dast_path = args[i + 1]
+      i = i + 1
+    } else if a == "--denoise-batch" && i + 2 < args.length() {
+      denoise_in_path = args[i + 1]
+      denoise_out_path = args[i + 2]
+      i = i + 2
+    } else if a == "--eval-exact-batch" && i + 2 < args.length() {
+      exact_in_path = args[i + 1]
+      exact_out_path = args[i + 2]
+      i = i + 2
     }
     i = i + 1
   }
 
+  if exact_in_path != "" && exact_out_path != "" {
+    let raw_tsv = @fs.read_file_to_string(exact_in_path) catch {
+      _ => {
+        println("[FAIL] eval-exact-batch read error: " + exact_in_path)
+        panic()
+      }
+    }
+    let out_json = @b23.b23_run_tsv_exact_eval(raw_tsv)
+    @fs.write_string_to_file(exact_out_path, out_json) catch {
+      _ => {
+        println("[FAIL] eval-exact-batch write error: " + exact_out_path)
+        panic()
+      }
+    }
+    println("[OK] Batch 23 exact TIR kernel evaluated -> " + exact_out_path)
+    return
+  }
+
+  if denoise_in_path != "" && denoise_out_path != "" {
+    let raw_tsv = @fs.read_file_to_string(denoise_in_path) catch {
+      _ => {
+        println("[FAIL] denoise-batch read error: " + denoise_in_path)
+        panic()
+      }
+    }
+    let out_json = @b23.b23_run_tsv_batch_denoise(raw_tsv)
+    @fs.write_string_to_file(denoise_out_path, out_json) catch {
+      _ => {
+        println("[FAIL] denoise-batch write error: " + denoise_out_path)
+        panic()
+      }
+    }
+    println("[OK] Batch 23 dAST kernel verified -> " + denoise_out_path)
+    return
+  }
+
+  if export_dast_path != "" {
+    let corpus_json = @b23.b23_export_corpus_json()
+    @fs.write_string_to_file(export_dast_path, corpus_json) catch {
+      _ => {
+        println("[FAIL] export-dast-corpus write error: " + export_dast_path)
+        panic()
+      }
+    }
+    println("[OK] Exported Batch 23 dAST corpus -> " + export_dast_path)
+    if !mode_report &&
+      !mode_report23 &&
+      !mode_sweep &&
+      !mode_society &&
+      export_path == "" {
+      return
+    }
+  }
+
   let rep22 = @reports.report22()
+  let rep23 = @reports.report23()
   if mode_report {
     println(rep22)
   }
+  if mode_report23 {
+    println(rep23)
+  }
+  let pass23 = @common.b_sh_count_sub(rep23, "[PASS]")
+  let fail23 = @common.b_sh_count_sub(rep23, "[FAIL]")
   let pass_cnt = @common.b_sh_count_sub(rep22, "[PASS]")
   let fail_cnt = @common.b_sh_count_sub(rep22, "[FAIL]")
   let (u_all, u_cnt, u_chk) = @b22.b22_twelve_puzzle_master_unification()
@@ -272,7 +351,15 @@ fn main {
     l_neg.to_string(),
   )
 
-  let mut ok = pass_cnt == 30 && fail_cnt == 0 && u_all && l_neg
+  let mut ok = pass_cnt == 30 &&
+    fail_cnt == 0 &&
+    pass23 == 23 &&
+    fail23 == 0 &&
+    u_all &&
+    l_neg
+  println(
+    "  report23: PASS=" + pass23.to_string() + ", FAIL=" + fail23.to_string(),
+  )
   if mode_sweep {
     ok = run_phase_sweeps() && ok
   }

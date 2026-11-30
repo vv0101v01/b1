@@ -52,10 +52,10 @@ jobs:
           moon run cmd/tools --target native -- stats
           moon run cmd/tools --target native -- audit | tee audit_ci.txt
           grep -q '死碼合計：0' audit_ci.txt
-          moon run cmd/tools --target native -- dups | tee dups_ci.txt
+          moon run cmd/tools --target native -- dups --short | tee dups_ci.txt
           grep -q '重複群組：0' dups_ci.txt
 
-      - name: Report smoke run (must contain zero FAIL and all 22 batches)
+      - name: Report smoke run (must contain zero FAIL and all 23 batches)
         run: |
           moon run cmd/main --target native | tee report_ci.txt
           if grep -q '\[FAIL\]' report_ci.txt; then
@@ -64,10 +64,11 @@ jobs:
           fi
           pass_cnt=$(grep -c '\[PASS\]' report_ci.txt)
           echo "Total [PASS] lines: $pass_cnt"
-          test "$pass_cnt" -eq 879
+          test "$pass_cnt" -eq 902
           grep -q '批次十九實驗報告' report_ci.txt
           grep -q '批次二十一實驗報告' report_ci.txt
           grep -q '批次二十二實驗報告' report_ci.txt
+          grep -q '批次二十三實驗報告' report_ci.txt
           for n in 37 64 65 51 49 30 33 23 48 50 56 75 15 24 30; do
             grep -q "PASS = $n" report_ci.txt || echo "::warning::expected PASS = $n not found"
           done

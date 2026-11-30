@@ -3,6 +3,7 @@ import {
   "arena/langlands/core",
   "arena/langlands/foundation/b16",
   "arena/langlands/foundation/b22",
+  "arena/langlands/foundation/b23",
   "arena/langlands/reports",
   "moonbitlang/core/env",
   "moonbitlang/x/fs",

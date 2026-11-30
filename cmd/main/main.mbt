@@ -242,4 +242,12 @@ fn main {
   )
   println("")
   println(@reports.report22())
+  println("")
+  println(
+    "批次二十三：樹張量算子網路（TTN / Tucker / MERA）→ GQA 花環積置換層與零開銷摺疊 → 三級去噪語法樹（dAST）與 <2B 三角融合自蒸餾",
+  )
+  println("")
+  println(@reports.report23())
+  // 2026-11-30 維護備忘：HF Space 與 Bucket 已回滾清理至批次二十三（Phase 3 / Theorem 23）乾淨狀態；
+  // 原 Phase 4（Batch 24）因 tie_word_embeddings=False 與 force 快取未清導致權重崩盤，相關檔案已全數移除（詳見 docs/NOTES.md）。
 }

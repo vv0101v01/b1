@@ -41,3 +41,9 @@
 - **`b15_qs_finite_check` 的子集數是 `2^npts`**（不是 `npts+1`）；位址用 `t % nsub` 解碼。
 - `reports/report15.mbt` 內勿用 `fn`／`hn`／`cn`／`sn2` 當變數名（保留字或未使用警告），
   一律 `fnum`／`hnum`／`cnum`／`_`；多行字串拼接每個分支都要以 `)` 收尾並在最後補 `,`。
+
+## 2026-11-30 HF Space（Phase 4 / Batch 24）回滾事故簡記
+
+- **經過**：前一手代理於 Phase 4（Theorem 24 / Batch 24）尾段因 tool call 達上限中止，接手代理未能收尾並連發 8 個修補 commit 仍全面 0.00%。
+- **根因**：(1) 初版將 Qwen2.5-Math-1.5B `tie_word_embeddings` 設為 `False`，存檔遺失綁定 `lm_head`，重載變隨機權重導致生成退化；(2) `build_rope_gauge_fusion` 遇 `config.json` 存在即提前 return，忽略 `force=True`，持續重用壞掉的 checkpoint。
+- **處置**：已將 HF Space `Transynergy/CSE-Mahlo`（git 強制回退至 Phase 3 / Batch 23 `1817f75` 並清除 `__pycache__`）與 Bucket `Transynergy/CSE-Mahlo-storage`（刪除 25 個 Phase 4 檔及 3.55 GB `.tmpWuvVUN` 殘留檔）全數清理至 **Theorem 23 / Phase 3** 乾淨狀態，並將 Batch 23 同步複製回本專案。日後重啟 Phase 4 / Batch 24 時務必確保 `tie_word_embeddings=True` 且 `force=True` 真正清除舊目錄。

@@ -176,3 +176,20 @@ test "batch22_report" {
   assert_true(@common.b_sh_contains(r, "A210"))
   assert_true(@common.b_sh_contains(r, "零回填批次二十一"))
 }
+
+///|
+/// 批次二十三報告：零 FAIL、PASS = 23、標題與誠實閉環正確。
+test "batch23_report" {
+  let r = report23()
+  assert_eq(b_sh_count_sub(r, "[FAIL]"), 0)
+  assert_eq(b_sh_count_sub(r, "[PASS]"), 23)
+  assert_true(
+    @common.b_sh_contains(
+      r, "批次二十三實驗報告（T665–T679、A211–A218）",
+    ),
+  )
+  assert_true(@common.b_sh_contains(r, "PASS = 23"))
+  assert_true(@common.b_sh_contains(r, "T679"))
+  assert_true(@common.b_sh_contains(r, "A218"))
+  assert_true(@common.b_sh_contains(r, "零回填批次二十二"))
+}
