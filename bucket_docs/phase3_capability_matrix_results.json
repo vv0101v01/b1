@@ -1,0 +1,439 @@
+{
+  "project": "Transynergy/CSE-Mahlo",
+  "phase": "Phase 3 (Pure Option A) — Full-Spectrum Capability Diagnostic & Failure-Mode Taxonomy",
+  "b1_commit": "4cc6d45",
+  "hle_reserved_untouched": true,
+  "completed_at_utc": "2026-11-30T06:30:29.449375+00:00",
+  "total_elapsed_sec": 577.96,
+  "vram_peak_gb": 18.18,
+  "hardware": {
+    "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "12.0",
+    "vram_total_gb": 95.03
+  },
+  "benchmark_sizes": {
+    "gsm8k": 120,
+    "humaneval": 164,
+    "oeis_real": 80,
+    "math500_stratified": 140,
+    "aime_2024": 30,
+    "rope_max_tokens": 4096
+  },
+  "scoreboard": {
+    "math_15b": {
+      "gsm8k_hits": 78,
+      "gsm8k_pct": 65.0,
+      "humaneval_hits": 30,
+      "humaneval_pct": 18.29,
+      "oeis80_hits": 7,
+      "oeis80_pct": 8.75,
+      "math500_hits": 65,
+      "math500_pct": 46.43,
+      "aime2024_hits": 1,
+      "aime2024_pct": 3.33,
+      "macro_avg_pct": 28.36,
+      "eval_sec": 87.49
+    },
+    "coder_15b": {
+      "gsm8k_hits": 56,
+      "gsm8k_pct": 46.67,
+      "humaneval_hits": 103,
+      "humaneval_pct": 62.8,
+      "oeis80_hits": 3,
+      "oeis80_pct": 3.75,
+      "math500_hits": 37,
+      "math500_pct": 26.43,
+      "aime2024_hits": 0,
+      "aime2024_pct": 0.0,
+      "macro_avg_pct": 27.93,
+      "eval_sec": 73.71
+    },
+    "r1_15b": {
+      "gsm8k_hits": 77,
+      "gsm8k_pct": 64.17,
+      "humaneval_hits": 2,
+      "humaneval_pct": 1.22,
+      "oeis80_hits": 1,
+      "oeis80_pct": 1.25,
+      "math500_hits": 26,
+      "math500_pct": 18.57,
+      "aime2024_hits": 0,
+      "aime2024_pct": 0.0,
+      "macro_avg_pct": 17.04,
+      "eval_sec": 102.27
+    },
+    "naive_soup_15b": {
+      "gsm8k_hits": 64,
+      "gsm8k_pct": 53.33,
+      "humaneval_hits": 20,
+      "humaneval_pct": 12.2,
+      "oeis80_hits": 2,
+      "oeis80_pct": 2.5,
+      "math500_hits": 45,
+      "math500_pct": 32.14,
+      "aime2024_hits": 1,
+      "aime2024_pct": 3.33,
+      "macro_avg_pct": 20.7,
+      "eval_sec": 71.53
+    },
+    "cse_fused_neural": {
+      "gsm8k_hits": 53,
+      "gsm8k_pct": 44.17,
+      "humaneval_hits": 12,
+      "humaneval_pct": 7.32,
+      "oeis80_hits": 2,
+      "oeis80_pct": 2.5,
+      "math500_hits": 27,
+      "math500_pct": 19.29,
+      "aime2024_hits": 0,
+      "aime2024_pct": 0.0,
+      "macro_avg_pct": 14.66,
+      "eval_sec": 72.12
+    },
+    "cse_neuro_symbolic": {
+      "gsm8k_hits": 45,
+      "gsm8k_pct": 37.5,
+      "humaneval_hits": 22,
+      "humaneval_pct": 13.41,
+      "oeis80_hits": 25,
+      "oeis80_pct": 31.25,
+      "math500_hits": 28,
+      "math500_pct": 20.0,
+      "aime2024_hits": 0,
+      "aime2024_pct": 0.0,
+      "macro_avg_pct": 20.43,
+      "eval_sec": 86.48
+    }
+  },
+  "rope_horizon_nll": {
+    "math_15b": {
+      "16_64": 2.8707,
+      "64_256": 0.9292,
+      "256_512": 0.2279,
+      "512_1024": 0.2236,
+      "1024_2048": 0.2075,
+      "2048_4096": 0.2293
+    },
+    "coder_15b": {
+      "16_64": 2.3598,
+      "64_256": 0.6549,
+      "256_512": 0.0632,
+      "512_1024": 0.0638,
+      "1024_2048": 0.0393,
+      "2048_4096": 0.039
+    },
+    "r1_15b": {
+      "16_64": 2.9185,
+      "64_256": 0.7625,
+      "256_512": 0.0722,
+      "512_1024": 0.0769,
+      "1024_2048": 0.0595,
+      "2048_4096": 0.048
+    },
+    "naive_soup_15b": {
+      "16_64": 2.7149,
+      "64_256": 0.8794,
+      "256_512": 0.1123,
+      "512_1024": 0.1127,
+      "1024_2048": 0.096,
+      "2048_4096": 0.102
+    },
+    "cse_fused_neural": {
+      "16_64": 2.8782,
+      "64_256": 1.0879,
+      "256_512": 0.3238,
+      "512_1024": 0.3239,
+      "1024_2048": 0.3137,
+      "2048_4096": 0.3224
+    }
+  },
+  "oeis80_by_family": {
+    "math_15b": {
+      "oeis_poly_int": 30.0,
+      "oeis_exp_affine": 40.0,
+      "oeis_poly_exp": 0.0,
+      "oeis_rat_comb": 0.0,
+      "oeis_cfinite_rec": 0.0,
+      "oeis_super_exp": 0.0,
+      "oeis_mod_periodic": 0.0,
+      "oeis_num_theory": 0.0
+    },
+    "coder_15b": {
+      "oeis_poly_int": 10.0,
+      "oeis_exp_affine": 0.0,
+      "oeis_poly_exp": 20.0,
+      "oeis_rat_comb": 0.0,
+      "oeis_cfinite_rec": 0.0,
+      "oeis_super_exp": 0.0,
+      "oeis_mod_periodic": 0.0,
+      "oeis_num_theory": 0.0
+    },
+    "r1_15b": {
+      "oeis_poly_int": 0.0,
+      "oeis_exp_affine": 0.0,
+      "oeis_poly_exp": 10.0,
+      "oeis_rat_comb": 0.0,
+      "oeis_cfinite_rec": 0.0,
+      "oeis_super_exp": 0.0,
+      "oeis_mod_periodic": 0.0,
+      "oeis_num_theory": 0.0
+    },
+    "naive_soup_15b": {
+      "oeis_poly_int": 0.0,
+      "oeis_exp_affine": 10.0,
+      "oeis_poly_exp": 10.0,
+      "oeis_rat_comb": 0.0,
+      "oeis_cfinite_rec": 0.0,
+      "oeis_super_exp": 0.0,
+      "oeis_mod_periodic": 0.0,
+      "oeis_num_theory": 0.0
+    },
+    "cse_fused_neural": {
+      "oeis_poly_int": 0.0,
+      "oeis_exp_affine": 10.0,
+      "oeis_poly_exp": 10.0,
+      "oeis_rat_comb": 0.0,
+      "oeis_cfinite_rec": 0.0,
+      "oeis_super_exp": 0.0,
+      "oeis_mod_periodic": 0.0,
+      "oeis_num_theory": 0.0
+    },
+    "cse_neuro_symbolic": {
+      "oeis_poly_int": 90.0,
+      "oeis_exp_affine": 80.0,
+      "oeis_poly_exp": 70.0,
+      "oeis_rat_comb": 0.0,
+      "oeis_cfinite_rec": 0.0,
+      "oeis_super_exp": 0.0,
+      "oeis_mod_periodic": 10.0,
+      "oeis_num_theory": 0.0
+    }
+  },
+  "math500_by_subject": {
+    "math_15b": {
+      "Algebra": 60.0,
+      "Counting & Probability": 55.0,
+      "Geometry": 40.0,
+      "Intermediate Algebra": 20.0,
+      "Number Theory": 55.0,
+      "Prealgebra": 65.0,
+      "Precalculus": 30.0
+    },
+    "coder_15b": {
+      "Algebra": 35.0,
+      "Counting & Probability": 25.0,
+      "Geometry": 25.0,
+      "Intermediate Algebra": 10.0,
+      "Number Theory": 25.0,
+      "Prealgebra": 50.0,
+      "Precalculus": 15.0
+    },
+    "r1_15b": {
+      "Algebra": 30.0,
+      "Counting & Probability": 25.0,
+      "Geometry": 10.0,
+      "Intermediate Algebra": 0.0,
+      "Number Theory": 15.0,
+      "Prealgebra": 35.0,
+      "Precalculus": 15.0
+    },
+    "naive_soup_15b": {
+      "Algebra": 40.0,
+      "Counting & Probability": 25.0,
+      "Geometry": 50.0,
+      "Intermediate Algebra": 5.0,
+      "Number Theory": 40.0,
+      "Prealgebra": 45.0,
+      "Precalculus": 20.0
+    },
+    "cse_fused_neural": {
+      "Algebra": 15.0,
+      "Counting & Probability": 15.0,
+      "Geometry": 25.0,
+      "Intermediate Algebra": 0.0,
+      "Number Theory": 15.0,
+      "Prealgebra": 55.0,
+      "Precalculus": 10.0
+    },
+    "cse_neuro_symbolic": {
+      "Algebra": 15.0,
+      "Counting & Probability": 10.0,
+      "Geometry": 25.0,
+      "Intermediate Algebra": 0.0,
+      "Number Theory": 25.0,
+      "Prealgebra": 50.0,
+      "Precalculus": 15.0
+    }
+  },
+  "math500_by_level": {
+    "math_15b": {
+      "1": 78.6,
+      "2": 79.2,
+      "3": 60.7,
+      "4": 32.4,
+      "5": 16.2
+    },
+    "coder_15b": {
+      "1": 71.4,
+      "2": 66.7,
+      "3": 17.9,
+      "4": 5.4,
+      "5": 10.8
+    },
+    "r1_15b": {
+      "1": 50.0,
+      "2": 41.7,
+      "3": 17.9,
+      "4": 8.1,
+      "5": 2.7
+    },
+    "naive_soup_15b": {
+      "1": 71.4,
+      "2": 58.3,
+      "3": 42.9,
+      "4": 16.2,
+      "5": 8.1
+    },
+    "cse_fused_neural": {
+      "1": 57.1,
+      "2": 37.5,
+      "3": 25.0,
+      "4": 5.4,
+      "5": 2.7
+    },
+    "cse_neuro_symbolic": {
+      "1": 42.9,
+      "2": 33.3,
+      "3": 28.6,
+      "4": 13.5,
+      "5": 2.7
+    }
+  },
+  "failure_taxonomy_math500_aime": {
+    "math_15b": {
+      "F1_GENERATION_COLLAPSE_OR_UNBOXED": 85,
+      "F5_DEEP_COMBINATORIAL_HORIZON": 10,
+      "F3_ALGEBRAIC_COEFF_OR_SIGN_DRIFT": 4,
+      "F4_MISSING_IRRATIONAL_OR_GEOM_OP": 3,
+      "F6_NL_PROBLEM_FORMULATION_GAP": 2
+    },
+    "coder_15b": {
+      "F1_GENERATION_COLLAPSE_OR_UNBOXED": 81,
+      "F3_ALGEBRAIC_COEFF_OR_SIGN_DRIFT": 7,
+      "F6_NL_PROBLEM_FORMULATION_GAP": 7,
+      "F2_ARITHMETIC_EXECUTION_SLIP": 8,
+      "F5_DEEP_COMBINATORIAL_HORIZON": 20,
+      "F4_MISSING_IRRATIONAL_OR_GEOM_OP": 10
+    },
+    "r1_15b": {
+      "F1_GENERATION_COLLAPSE_OR_UNBOXED": 140,
+      "F6_NL_PROBLEM_FORMULATION_GAP": 2,
+      "F5_DEEP_COMBINATORIAL_HORIZON": 2
+    },
+    "naive_soup_15b": {
+      "F1_GENERATION_COLLAPSE_OR_UNBOXED": 99,
+      "F6_NL_PROBLEM_FORMULATION_GAP": 3,
+      "F5_DEEP_COMBINATORIAL_HORIZON": 7,
+      "F2_ARITHMETIC_EXECUTION_SLIP": 6,
+      "F4_MISSING_IRRATIONAL_OR_GEOM_OP": 5,
+      "F3_ALGEBRAIC_COEFF_OR_SIGN_DRIFT": 4
+    },
+    "cse_fused_neural": {
+      "F1_GENERATION_COLLAPSE_OR_UNBOXED": 99,
+      "F6_NL_PROBLEM_FORMULATION_GAP": 8,
+      "F3_ALGEBRAIC_COEFF_OR_SIGN_DRIFT": 6,
+      "F5_DEEP_COMBINATORIAL_HORIZON": 12,
+      "F4_MISSING_IRRATIONAL_OR_GEOM_OP": 13,
+      "F2_ARITHMETIC_EXECUTION_SLIP": 5
+    },
+    "cse_neuro_symbolic": {
+      "F6_NL_PROBLEM_FORMULATION_GAP": 11,
+      "F1_GENERATION_COLLAPSE_OR_UNBOXED": 100,
+      "F5_DEEP_COMBINATORIAL_HORIZON": 13,
+      "F4_MISSING_IRRATIONAL_OR_GEOM_OP": 10,
+      "F3_ALGEBRAIC_COEFF_OR_SIGN_DRIFT": 2,
+      "F2_ARITHMETIC_EXECUTION_SLIP": 6
+    }
+  },
+  "tir_bridge_telemetry": {
+    "kernel": "moonbit-b23-exact-rat-tir",
+    "total_kernel_ms": 5.25,
+    "evaluated_expressions": 121,
+    "rescued_problems": 22
+  },
+  "sample_diagnosed_failures": [
+    {
+      "source": "MATH-500 (Algebra, L1)",
+      "bucket": "F6_NL_PROBLEM_FORMULATION_GAP",
+      "gold": "2000",
+      "pred_boxed": "380"
+    },
+    {
+      "source": "MATH-500 (Algebra, L1)",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "1",
+      "pred_boxed": null
+    },
+    {
+      "source": "MATH-500 (Algebra, L2)",
+      "bucket": "F6_NL_PROBLEM_FORMULATION_GAP",
+      "gold": "\\frac{3}{2}",
+      "pred_boxed": "2"
+    },
+    {
+      "source": "MATH-500 (Algebra, L2)",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "2",
+      "pred_boxed": null
+    },
+    {
+      "source": "MATH-500 (Algebra, L2)",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "\\frac{11+9a}{20}",
+      "pred_boxed": null
+    },
+    {
+      "source": "MATH-500 (Algebra, L3)",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "3",
+      "pred_boxed": null
+    },
+    {
+      "source": "MATH-500 (Algebra, L3)",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "6r^2-4r-24",
+      "pred_boxed": null
+    },
+    {
+      "source": "MATH-500 (Algebra, L3)",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "x^3+3x-6",
+      "pred_boxed": null
+    },
+    {
+      "source": "2024_AIME_I",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "204",
+      "pred_boxed": null
+    },
+    {
+      "source": "2024_AIME_I",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "113",
+      "pred_boxed": null
+    },
+    {
+      "source": "2024_AIME_I",
+      "bucket": "F5_DEEP_COMBINATORIAL_HORIZON",
+      "gold": "371",
+      "pred_boxed": "3"
+    },
+    {
+      "source": "2024_AIME_I",
+      "bucket": "F1_GENERATION_COLLAPSE_OR_UNBOXED",
+      "gold": "385",
+      "pred_boxed": null
+    }
+  ],
+  "sha256_digest": "26eadc6056cd2408daee1e200945948b950725e58617c3dff2a2d2179ad62291"
+}

@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  moonbit:
+    name: moonbit-stable
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install MoonBit (latest stable)
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain versions
+        run: moon version --all
+
+      - name: Refresh mooncakes registry
+        run: moon update
+
+      - name: Format check
+        run: moon fmt --check
+
+      - name: Dependency plumbing check (zz_deps / moon.pkg)
+        run: |
+          moon run cmd/tools --target native -- deps --check
+          moon run cmd/tools --target native -- qualify --check
+
+      - name: Static check (deny warnings)
+        run: moon check --deny-warn
+
+      - name: Unit tests
+        run: moon test
+
+      - name: Debt audit (zero dead code & zero duplicate bodies)
+        run: |
+          moon run cmd/tools --target native -- stats
+          moon run cmd/tools --target native -- audit | tee audit_ci.txt
+          grep -q '死碼合計：0' audit_ci.txt
+          moon run cmd/tools --target native -- dups --short | tee dups_ci.txt
+          grep -q '重複群組：0' dups_ci.txt
+
+      - name: Report smoke run (must contain zero FAIL and all 23 batches)
+        run: |
+          moon run cmd/main --target native | tee report_ci.txt
+          if grep -q '\[FAIL\]' report_ci.txt; then
+            echo "::error::report contains [FAIL] lines"
+            exit 1
+          fi
+          pass_cnt=$(grep -c '\[PASS\]' report_ci.txt)
+          echo "Total [PASS] lines: $pass_cnt"
+          test "$pass_cnt" -eq 902
+          grep -q '批次十九實驗報告' report_ci.txt
+          grep -q '批次二十一實驗報告' report_ci.txt
+          grep -q '批次二十二實驗報告' report_ci.txt
+          grep -q '批次二十三實驗報告' report_ci.txt
+          for n in 37 64 65 51 49 30 33 23 48 50 56 75 15 24 30; do
+            grep -q "PASS = $n" report_ci.txt || echo "::warning::expected PASS = $n not found"
+          done
+
+      - name: Synthesis gate (batch 21 criteria S1–S5)
+        run: |
+          moon run cmd/tools --target native -- synthesize --check | tee synthgate_ci.txt
+          grep -q '=== 全部通過 ===' synthgate_ci.txt
+
+      - name: Autonomous synthesis engine check
+        run: |
+          moon run cmd/synth --target native | tee synth_ci.txt
+          grep -q '\[ALL PHASES PASS\]' synth_ci.txt
+
+      - name: Synthesis spec check (batch 21 I1–I4)
+        run: |
+          moon run cmd/synth --target native -- --specs | tee spec_ci.txt
+          grep -q 'spec failures = 0' spec_ci.txt
+
+      - name: Emergence & Phase-Transition engine check (batch 22)
+        run: |
+          moon run cmd/emerg --target native -- --check --sweep --society | tee emerg_ci.txt
+          grep -q '\[OK\] All Batch 22 emergence & phase-transition checks green.' emerg_ci.txt
