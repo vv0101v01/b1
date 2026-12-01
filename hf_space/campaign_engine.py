@@ -1627,6 +1627,119 @@ def execute_phase3_campaign(force: bool = True) -> Dict[str, Any]:
             STATE.finished_at = datetime.now(timezone.utc).isoformat()
 
 
+def execute_phase4a_campaign(force: bool = True) -> Dict[str, Any]:
+    """Plan B (Phase 4A): Exact RoPE-Aligned Fusion + Post-Reload Smoke-Test Gate + 5-Axis Bench."""
+    with STATE.lock:
+        if STATE.running:
+            return {"status": "already_running"}
+        STATE.running = True
+        STATE.started_at = datetime.now(timezone.utc).isoformat()
+        STATE.finished_at = None
+        STATE.last_error = None
+    try:
+        try_restore_from_bucket()
+        import cse_rope_fusion_bench as crf
+
+        def _phase_cb(p: str, pct: float) -> None:
+            STATE.set_phase(p, pct)
+
+        res = crf.run_phase4a_rope_fusion_bench(
+            data_dir=DATA_DIR,
+            hf_token=os.environ.get("HF_TOKEN"),
+            force=force,
+            log_fn=STATE.log,
+            phase_fn=_phase_cb,
+        )
+        return res
+    except Exception as exc:
+        tb = traceback.format_exc()
+        STATE.log(f"[ERROR] Phase 4A failed: {exc}\n{tb}")
+        with STATE.lock:
+            STATE.last_error = str(exc)
+            STATE.phase = f"ERROR: {exc}"
+        raise
+    finally:
+        with STATE.lock:
+            STATE.running = False
+            STATE.finished_at = datetime.now(timezone.utc).isoformat()
+
+
+def execute_phase4b_campaign(force: bool = False) -> Dict[str, Any]:
+    """Phase 4B: 2-Model Head-to-Head (Math-1.5B vs CSE-1.5B-RoPE + MoonBit B24 Kernel)."""
+    with STATE.lock:
+        if STATE.running:
+            return {"status": "already_running"}
+        STATE.running = True
+        STATE.started_at = datetime.now(timezone.utc).isoformat()
+        STATE.finished_at = None
+        STATE.last_error = None
+    try:
+        try_restore_from_bucket()
+        import cse_rope_fusion_bench as crf
+
+        def _phase_cb(p: str, pct: float) -> None:
+            STATE.set_phase(p, pct)
+
+        res = crf.run_phase4b_two_model_kernel_bench(
+            data_dir=DATA_DIR,
+            b1_dir=B1_DIR,
+            hf_token=os.environ.get("HF_TOKEN"),
+            force=force,
+            log_fn=STATE.log,
+            phase_fn=_phase_cb,
+        )
+        return res
+    except Exception as exc:
+        tb = traceback.format_exc()
+        STATE.log(f"[ERROR] Phase 4B failed: {exc}\n{tb}")
+        with STATE.lock:
+            STATE.last_error = str(exc)
+            STATE.phase = f"ERROR: {exc}"
+        raise
+    finally:
+        with STATE.lock:
+            STATE.running = False
+            STATE.finished_at = datetime.now(timezone.utc).isoformat()
+
+
+def execute_phase5_campaign(force: bool = True) -> Dict[str, Any]:
+    """Phase 5: Qwen3.8-27B + Math-1.5B Reverse-KL Distillation (256 prompts, 384 steps) & 4-Model Grand Bench."""
+    with STATE.lock:
+        if STATE.running:
+            return {"status": "already_running"}
+        STATE.running = True
+        STATE.started_at = datetime.now(timezone.utc).isoformat()
+        STATE.finished_at = None
+        STATE.last_error = None
+    try:
+        try_restore_from_bucket()
+        import cse_phase5_distill_bench as cp5
+
+        def _phase_cb(p: str, pct: float) -> None:
+            STATE.set_phase(p, pct)
+
+        res = cp5.run_phase5_distill_and_grand_bench(
+            data_dir=DATA_DIR,
+            b1_dir=B1_DIR,
+            hf_token=os.environ.get("HF_TOKEN"),
+            force=force,
+            log_fn=STATE.log,
+            phase_fn=_phase_cb,
+        )
+        return res
+    except Exception as exc:
+        tb = traceback.format_exc()
+        STATE.log(f"[ERROR] Phase 5 failed: {exc}\n{tb}")
+        with STATE.lock:
+            STATE.last_error = str(exc)
+            STATE.phase = f"ERROR: {exc}"
+        raise
+    finally:
+        with STATE.lock:
+            STATE.running = False
+            STATE.finished_at = datetime.now(timezone.utc).isoformat()
+
+
 def run_live_dast_sandbox(prefix_csv: str, ood_csv: str, candidates_multiline: str) -> str:
     """Interactive live call into compiled zero-float MoonBit `foundation/b23` dAST kernel."""
     import cse_tensor_ast as cta

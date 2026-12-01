@@ -94,7 +94,7 @@ USER root
 RUN uv pip install --system --break-system-packages pyarrow
 USER user
 
-COPY --chown=user:user campaign_engine.py cse_tensor_ast.py cse_capability_bench.py server.py /home/user/app/
+COPY --chown=user:user campaign_engine.py cse_tensor_ast.py cse_capability_bench.py cse_rope_fusion_bench.py cse_phase5_distill_bench.py server.py /home/user/app/
 
 EXPOSE 7860
 

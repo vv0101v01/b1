@@ -46,4 +46,10 @@
 
 - **經過**：前一手代理於 Phase 4（Theorem 24 / Batch 24）尾段因 tool call 達上限中止，接手代理未能收尾並連發 8 個修補 commit 仍全面 0.00%。
 - **根因**：(1) 初版將 Qwen2.5-Math-1.5B `tie_word_embeddings` 設為 `False`，存檔遺失綁定 `lm_head`，重載變隨機權重導致生成退化；(2) `build_rope_gauge_fusion` 遇 `config.json` 存在即提前 return，忽略 `force=True`，持續重用壞掉的 checkpoint。
-- **處置**：已將 HF Space `Transynergy/CSE-Mahlo`（git 強制回退至 Phase 3 / Batch 23 `1817f75` 並清除 `__pycache__`）與 Bucket `Transynergy/CSE-Mahlo-storage`（刪除 25 個 Phase 4 檔及 3.55 GB `.tmpWuvVUN` 殘留檔）全數清理至 **Theorem 23 / Phase 3** 乾淨狀態，並將 Batch 23 同步複製回本專案。日後重啟 Phase 4 / Batch 24 時務必確保 `tie_word_embeddings=True` 且 `force=True` 真正清除舊目錄。
+## 2026-11-30 Phase 4A / 4B（RoPE 精確對齊 + MoonBit B24 算子）已驗證收尾記錄
+
+- **RoPE 對齊修復**：僅 `q_proj`/`k_proj` 接觸 RoPE，鎖定純 `rope_theta = 10,000` 流形（`Math 0.80 + R1 0.20 + Coder 0.00`）；`v_proj`/`o_proj`/`mlp` 保持 Wreath + Block-Sinkhorn 融合。長上下文 `256–4096` NLL 由 `0.3238` 降至 `0.2025–0.2210`（反超 `Math-1.5B`）。
+- **防呆紅線驗證**：`tie_word_embeddings=True` + `lm_head.weight.data_ptr() == embed_tokens.weight.data_ptr()` + `transformers` v5 `rope_parameters["rope_theta"]` 相容檢查 + 存檔重載煙霧測試全部通過。
+- **MoonBit B24 零浮點 OEIS 求解器**：`foundation/b23/oeis_universal_solver.mbt`（`--solve-oeis-batch`，`2.90 ms`）單獨命中 `56/80 (70.00%)`，掛載後 `CSE-1.5B-RoPE + B24` 達 `71.25% (57/80)`，五軸宏平均 `38.97%`（`Math-1.5B` `33.27%`）；報告中嚴格區分「純神經」與「+求解器」。
+- **詳細報告**：已歸檔至 `bucket_docs/PHASE4AB_ROPE_AND_B24_REPORT_ZH.md`。
+

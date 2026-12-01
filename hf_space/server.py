@@ -30,11 +30,24 @@ app = FastAPI(
 )
 
 
-def _start_bg_campaign(force: bool = False, phase2_only: bool = False, phase3_only: bool = False) -> bool:
+def _start_bg_campaign(
+    force: bool = False,
+    phase2_only: bool = False,
+    phase3_only: bool = False,
+    phase4a_only: bool = False,
+    phase4b_only: bool = False,
+    phase5_only: bool = False,
+) -> bool:
     snap = ce.STATE.snapshot()
     if snap["running"]:
         return False
-    if phase3_only:
+    if phase5_only:
+        target_fn = ce.execute_phase5_campaign
+    elif phase4b_only:
+        target_fn = ce.execute_phase4b_campaign
+    elif phase4a_only:
+        target_fn = ce.execute_phase4a_campaign
+    elif phase3_only:
         target_fn = ce.execute_phase3_campaign
     elif phase2_only:
         target_fn = ce.execute_phase2_campaign
@@ -153,6 +166,36 @@ def api_phase3_results() -> JSONResponse:
     return JSONResponse(json.loads(res_file.read_text(encoding="utf-8")))
 
 
+@app.get("/api/phase4a_results")
+def api_phase4a_results() -> JSONResponse:
+    res_file = ce.DATA_DIR / "phase4a_rope_fusion_results.json"
+    if not res_file.exists():
+        ce.try_restore_from_bucket()
+    if not res_file.exists():
+        return JSONResponse({"ready": False, "state": ce.STATE.snapshot()}, status_code=202)
+    return JSONResponse(json.loads(res_file.read_text(encoding="utf-8")))
+
+
+@app.get("/api/phase4b_results")
+def api_phase4b_results() -> JSONResponse:
+    res_file = ce.DATA_DIR / "phase4b_two_model_results.json"
+    if not res_file.exists():
+        ce.try_restore_from_bucket()
+    if not res_file.exists():
+        return JSONResponse({"ready": False, "state": ce.STATE.snapshot()}, status_code=202)
+    return JSONResponse(json.loads(res_file.read_text(encoding="utf-8")))
+
+
+@app.get("/api/phase5_results")
+def api_phase5_results() -> JSONResponse:
+    res_file = ce.DATA_DIR / "phase5_grand_bench_results.json"
+    if not res_file.exists():
+        ce.try_restore_from_bucket()
+    if not res_file.exists():
+        return JSONResponse({"ready": False, "state": ce.STATE.snapshot()}, status_code=202)
+    return JSONResponse(json.loads(res_file.read_text(encoding="utf-8")))
+
+
 @app.get("/api/artifact/{filename}")
 def api_artifact(filename: str):
     safe_name = Path(filename).name
@@ -179,6 +222,24 @@ def api_trigger_phase2(force: bool = True) -> Dict[str, Any]:
 @app.post("/api/trigger_phase3")
 def api_trigger_phase3(force: bool = True) -> Dict[str, Any]:
     started = _start_bg_campaign(force=force, phase3_only=True)
+    return {"started": started, "state": ce.STATE.snapshot()}
+
+
+@app.post("/api/trigger_phase4a")
+def api_trigger_phase4a(force: bool = True) -> Dict[str, Any]:
+    started = _start_bg_campaign(force=force, phase4a_only=True)
+    return {"started": started, "state": ce.STATE.snapshot()}
+
+
+@app.post("/api/trigger_phase4b")
+def api_trigger_phase4b(force: bool = False) -> Dict[str, Any]:
+    started = _start_bg_campaign(force=force, phase4b_only=True)
+    return {"started": started, "state": ce.STATE.snapshot()}
+
+
+@app.post("/api/trigger_phase5")
+def api_trigger_phase5(force: bool = True) -> Dict[str, Any]:
+    started = _start_bg_campaign(force=force, phase5_only=True)
     return {"started": started, "state": ce.STATE.snapshot()}
 
 

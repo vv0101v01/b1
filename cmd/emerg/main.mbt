@@ -228,6 +228,8 @@ fn main {
   let mut denoise_out_path = ""
   let mut exact_in_path = ""
   let mut exact_out_path = ""
+  let mut oeis_in_path = ""
+  let mut oeis_out_path = ""
   let mut i = 1
   while i < args.length() {
     let a = args[i]
@@ -253,8 +255,30 @@ fn main {
       exact_in_path = args[i + 1]
       exact_out_path = args[i + 2]
       i = i + 2
+    } else if a == "--solve-oeis-batch" && i + 2 < args.length() {
+      oeis_in_path = args[i + 1]
+      oeis_out_path = args[i + 2]
+      i = i + 2
     }
     i = i + 1
+  }
+
+  if oeis_in_path != "" && oeis_out_path != "" {
+    let raw_tsv = @fs.read_file_to_string(oeis_in_path) catch {
+      _ => {
+        println("[FAIL] solve-oeis-batch read error: " + oeis_in_path)
+        panic()
+      }
+    }
+    let out_json = @b23.b24_run_tsv_oeis_batch(raw_tsv)
+    @fs.write_string_to_file(oeis_out_path, out_json) catch {
+      _ => {
+        println("[FAIL] solve-oeis-batch write error: " + oeis_out_path)
+        panic()
+      }
+    }
+    println("[OK] Batch 24 universal OEIS kernel solved -> " + oeis_out_path)
+    return
   }
 
   if exact_in_path != "" && exact_out_path != "" {
